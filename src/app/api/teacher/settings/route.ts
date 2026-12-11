@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { guard } from "@/lib/teacherApi";
+import { getSettings, saveSettings } from "@/lib/store";
+import { getBackend } from "@/lib/backend";
+import { SECTIONS } from "@/lib/sections";
+import type { Settings } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req: Request) {
+  const g = await guard(req);
+  if (g) return g;
+  return NextResponse.json({ settings: await getSettings(), sections: SECTIONS, backend: getBackend().kind });
+}
+
+export async function PUT(req: Request) {
+  const g = await guard(req, true);
+  if (g) return g;
+  try {
+    const body = (await req.json()) as Settings;
+    const saved = await saveSettings(body);
+    return NextResponse.json({ settings: saved });
+  } catch (e) {
+    return NextResponse.json({ error: `Сақтау мүмкін болмады: ${(e as Error).message}` }, { status: 500 });
+  }
+}
+
+/** Бір нұсқаны жариялау/жасыру */
+export async function PATCH(req: Request) {
+  const g = await guard(req, true);
+  if (g) return g;
+  const { key, published } = (await req.json()) as { key: string; published: boolean };
+  if (!/^(4|9)-\d{1,2}$/.test(key)) return NextResponse.json({ error: "Кілт қате." }, { status: 400 });
+  const s = await getSettings();
+  const saved = await saveSettings({ ...s, published: { ...s.published, [key]: Boolean(published) } });
+  return NextResponse.json({ settings: saved });
+}

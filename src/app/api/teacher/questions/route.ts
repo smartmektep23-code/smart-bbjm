@@ -1,0 +1,87 @@
+import { NextResponse } from "next/server";
+import { guard } from "@/lib/teacherApi";
+import { allPassages, builtinQuestions, getBank } from "@/lib/bank";
+import { getCustomQuestions, getSettings, saveCustomQuestions } from "@/lib/store";
+import { validateBank, validateQuestion } from "@/lib/validate";
+import type { Question } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req: Request) {
+  const g = await guard(req);
+  if (g) return g;
+  const url = new URL(req.url);
+  const grade = Number(url.searchParams.get("grade") || 4);
+  const variant = Number(url.searchParams.get("variant") || 1);
+  const bank = await getBank();
+  const builtinIds = new Set(builtinQuestions().map((q) => q.id));
+  const passages = allPassages();
+  const report = validateBank(bank, passages);
+  const qs = bank.filter((q) => q.grade === grade && q.variant === variant).sort((a, b) => a.id.localeCompare(b.id));
+  const ids = new Set(qs.map((q) => q.id));
+  const settings = await getSettings();
+  const counts: Record<string, number> = {};
+  for (const q of bank) counts[`${q.grade}-${q.variant}`] = (counts[`${q.grade}-${q.variant}`] || 0) + (q.disabled ? 0 : 1);
+  return NextResponse.json({
+    questions: qs.map((q) => ({ ...q, builtin: builtinIds.has(q.id) })),
+    passages: passages.filter((p) => qs.some((q) => q.passageId === p.id)),
+    issues: report.issues.filter((i) => ids.has(i.id)),
+    totals: { all: bank.length, issues: report.issues.filter((i) => i.level === "error").length, duplicates: report.duplicates.length },
+    counts,
+    published: settings.published,
+  });
+}
+
+/** Сұрақты қосу немесе өзгерту (мұғалім өзгерісі ретінде сақталады) */
+export async function POST(req: Request) {
+  const g = await guard(req, true);
+  if (g) return g;
+  const body = (await req.json()) as Partial<Question>;
+  const bank = await getBank();
+  const existing = body.id ? bank.find((q) => q.id === body.id) : undefined;
+  const grade = (existing?.grade ?? Number(body.grade)) as 4 | 9;
+  const variant = existing?.variant ?? Number(body.variant);
+  let id = body.id;
+  if (!existing) {
+    const pfx = `G${grade}-V${String(variant).padStart(2, "0")}-T`;
+    const n = bank.filter((q) => q.id.startsWith(pfx)).length + 1;
+    id = `${pfx}${String(n).padStart(3, "0")}`;
+  }
+  const q: Question = {
+    ...(existing || {}),
+    id: id!,
+    grade,
+    variant,
+    section: String(body.section ?? existing?.section ?? ""),
+    subject: String(body.subject ?? existing?.subject ?? ""),
+    topic: String(body.topic ?? "").trim(),
+    objective: String(body.objective ?? "").trim(),
+    difficulty: (body.difficulty ?? "medium") as Question["difficulty"],
+    question: String(body.question ?? "").trim(),
+    options: (body.options ?? []).map((o) => String(o).trim()),
+    correctAnswer: Number(body.correctAnswer),
+    explanation: String(body.explanation ?? "").trim(),
+    points: Number(body.points ?? 1) || 1,
+    source: body.source === "official" ? "official" : "authored",
+    sourceRef: body.sourceRef ? String(body.sourceRef) : undefined,
+    calc: body.calc ? String(body.calc) : undefined,
+    passageId: body.passageId || existing?.passageId || undefined,
+    disabled: Boolean(body.disabled),
+  };
+  const errors = validateQuestion(q, new Map(allPassages().map((p) => [p.id, p]))).filter((i) => i.level === "error");
+  if (errors.length && !q.disabled) return NextResponse.json({ error: errors.map((e) => e.message).join(" ") }, { status: 400 });
+  const custom = (await getCustomQuestions()).filter((x) => x.id !== q.id);
+  custom.push(q);
+  await saveCustomQuestions(custom);
+  return NextResponse.json({ question: q });
+}
+
+/** Мұғалім өзгерісін жою: кіріктірілген сұрақ бастапқы күйге қайтады, мұғалім қосқан сұрақ өшіріледі */
+export async function DELETE(req: Request) {
+  const g = await guard(req, true);
+  if (g) return g;
+  const id = new URL(req.url).searchParams.get("id");
+  const custom = await getCustomQuestions();
+  await saveCustomQuestions(custom.filter((x) => x.id !== id));
+  return NextResponse.json({ ok: true });
+}

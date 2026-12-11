@@ -1,0 +1,84 @@
+"use client";
+import { useEffect, useState } from "react";
+import type { Section, Settings } from "@/lib/types";
+import { BACKEND_NAMES } from "@/components/teacher/useResults";
+
+export default function SettingsPage() {
+  const [s, setS] = useState<Settings | null>(null);
+  const [sections, setSections] = useState<Section[]>([]);
+  const [backend, setBackend] = useState("");
+  const [msg, setMsg] = useState("");
+  useEffect(() => {
+    fetch("/api/teacher/settings", { cache: "no-store" }).then(async (r) => {
+      const d = await r.json();
+      if (!r.ok) return setMsg(d.error);
+      setS(d.settings);
+      setSections(d.sections);
+      setBackend(d.backend);
+    });
+  }, []);
+  if (!s) return <div className="py-20 text-center text-slate-400">{msg || "Жүктелуде…"}</div>;
+
+  const upd = (g: "4" | "9", id: string, k: "enabled" | "count" | "minutes", v: boolean | number) =>
+    setS({ ...s, grades: { ...s.grades, [g]: { ...s.grades[g], sections: { ...s.grades[g].sections, [id]: { ...s.grades[g].sections[id], [k]: v } } } } });
+  const updG = (g: "4" | "9", k: "finalOneAttempt" | "finalShowAnswers", v: boolean) => setS({ ...s, grades: { ...s.grades, [g]: { ...s.grades[g], [k]: v } } });
+
+  function resetSpec() {
+    const next = structuredClone(s!);
+    for (const sec of sections) next.grades[String(sec.grade) as "4" | "9"].sections[sec.id] = { enabled: true, count: sec.count, minutes: sec.minutes };
+    next.format = "ББЖМ 2021–2022 спецификациясы (4-сынып: 30 тапсырма / 75 мин; 9-сынып: 75 тапсырма / 150 мин)";
+    setS(next);
+  }
+  async function save() {
+    setMsg("Сақталуда…");
+    const r = await fetch("/api/teacher/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
+    const d = await r.json();
+    if (!r.ok) return setMsg(d.error);
+    setS(d.settings);
+    setMsg("✓ Сақталды");
+  }
+
+  return (
+    <div className="space-y-5">
+      <h1 className="text-2xl font-black">Баптаулар</h1>
+      <div className="card space-y-2 p-5 text-sm">
+        <div><b>Деректер қоймасы:</b> {BACKEND_NAMES[backend] || backend}</div>
+        <label className="label mt-3">Тест форматының атауы</label>
+        <input className="input" value={s.format} onChange={(e) => setS({ ...s, format: e.target.value })} />
+        <p className="text-slate-500">Әдепкі мәндер 2021 жылы бекітілген ББЖМ спецификациясынан алынған. Ресми формат өзгерсе, бөлімдердің сұрақ саны мен уақытын төменде өзгертіңіз. Сұрақ саны азайса, әр бөлімнен ID ретімен алғашқы тапсырмалар алынады.</p>
+        <button className="btn-ghost" onClick={resetSpec}>2022 форматына қайтару</button>
+      </div>
+      {(["4", "9"] as const).map((g) => {
+        const secs = sections.filter((x) => String(x.grade) === g);
+        const total = secs.reduce((a, x) => a + (s.grades[g].sections[x.id].enabled ? s.grades[g].sections[x.id].count : 0), 0);
+        const mins = secs.reduce((a, x) => a + (s.grades[g].sections[x.id].enabled ? s.grades[g].sections[x.id].minutes : 0), 0);
+        return (
+          <div key={g} className="card overflow-x-auto p-5">
+            <h2 className="font-bold">{g}-сынып · барлығы {total} тапсырма · {mins} минут</h2>
+            <table className="mt-3 w-full min-w-[520px] text-sm">
+              <thead className="text-left text-xs text-slate-500"><tr><th>Бөлім</th><th>Қосулы</th><th>Сұрақ саны</th><th>Уақыты (мин)</th></tr></thead>
+              <tbody>
+                {secs.map((x) => {
+                  const v = s.grades[g].sections[x.id];
+                  return (
+                    <tr key={x.id} className="border-t border-slate-100 dark:border-slate-800">
+                      <td className="py-2">{x.name}</td>
+                      <td><input type="checkbox" checked={v.enabled} onChange={(e) => upd(g, x.id, "enabled", e.target.checked)} /></td>
+                      <td><input type="number" min={1} max={100} className="input w-24" value={v.count} onChange={(e) => upd(g, x.id, "count", Number(e.target.value))} /></td>
+                      <td><input type="number" min={1} max={300} className="input w-24" value={v.minutes} onChange={(e) => upd(g, x.id, "minutes", Number(e.target.value))} /></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <div className="mt-3 flex flex-wrap gap-5 text-sm">
+              <label className="flex items-center gap-2"><input type="checkbox" checked={s.grades[g].finalOneAttempt} onChange={(e) => updG(g, "finalOneAttempt", e.target.checked)} /> Қорытынды сынақты әр нұсқа бойынша бір рет қана тапсыруға рұқсат</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={s.grades[g].finalShowAnswers} onChange={(e) => updG(g, "finalShowAnswers", e.target.checked)} /> Қорытынды сынақтан кейін дұрыс жауаптарды көрсету</label>
+            </div>
+          </div>
+        );
+      })}
+      <div className="flex items-center gap-3"><button className="btn-primary" onClick={save}>Сақтау</button><span className="text-sm">{msg}</span></div>
+    </div>
+  );
+}

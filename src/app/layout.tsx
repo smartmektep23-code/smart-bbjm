@@ -1,0 +1,27 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import ThemeProvider from "@/components/ThemeProvider";
+import Header from "@/components/Header";
+
+export const metadata: Metadata = {
+  title: "SMART ББЖМ — 4 және 9-сыныпқа дайындық",
+  description: "Білім алушылардың білім жетістіктерінің мониторингіне (ББЖМ) дайындалуға арналған онлайн тест платформасы.",
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="kk" suppressHydrationWarning>
+      <body className="min-h-screen">
+        <ThemeProvider>
+          <Header />
+          <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10">{children}</main>
+          <footer className="no-print mx-auto max-w-7xl px-4 pb-8 text-center text-xs text-slate-400">
+            SMART ББЖМ · Тапсырмалар авторлық, ресми ББЖМ спецификациясы (2021–2022) негізінде құрастырылған.
+          </footer>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

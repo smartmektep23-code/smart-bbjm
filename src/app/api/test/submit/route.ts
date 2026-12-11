@@ -1,0 +1,118 @@
+import { NextResponse } from "next/server";
+import { verifyAttempt, formatDate, formatDuration } from "@/lib/attempt";
+import { getBank } from "@/lib/bank";
+import { sectionOf, sectionsOf, VARIANT_TITLES } from "@/lib/sections";
+import { appendResult, getSettings } from "@/lib/store";
+import { MODES, type ReviewItem, type SectionScore, type TestResult, type TopicScore } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function POST(req: Request) {
+  let body: { token?: string; answers?: Record<string, unknown> };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Сұрау пішімі қате." }, { status: 400 });
+  }
+  const att = body.token ? await verifyAttempt(body.token) : null;
+  if (!att) return NextResponse.json({ error: "Тест сессиясы жарамсыз немесе мерзімі өтіп кеткен. Тестті қайта бастаңыз." }, { status: 401 });
+
+  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+  const bank = new Map((await getBank()).map((q) => [q.id, q]));
+  const settings = await getSettings();
+
+  const secStats = new Map<string, { correct: number; total: number }>();
+  const topicStats = new Map<string, TopicScore>();
+  const review: ReviewItem[] = [];
+  let correct = 0, wrong = 0, unanswered = 0, score = 0, maxScore = 0;
+  const wrongIds: string[] = [];
+
+  att.q.forEach((qid, index) => {
+    const q = bank.get(qid);
+    if (!q) return;
+    const pts = q.points ?? 1;
+    maxScore += pts;
+    const raw = answers[qid];
+    const chosen = typeof raw === "number" && Number.isInteger(raw) && raw >= 0 && raw < q.options.length ? raw : null;
+    const ok = chosen === q.correctAnswer;
+    if (chosen === null) unanswered++;
+    if (ok) {
+      correct++;
+      score += pts;
+    } else {
+      wrong++;
+      wrongIds.push(qid);
+    }
+    const ss = secStats.get(q.section) || { correct: 0, total: 0 };
+    ss.total++;
+    if (ok) ss.correct++;
+    secStats.set(q.section, ss);
+    const tk = `${q.section}|${q.topic}`;
+    const ts = topicStats.get(tk) || { section: q.section, topic: q.topic, correct: 0, total: 0 };
+    ts.total++;
+    if (ok) ts.correct++;
+    topicStats.set(tk, ts);
+    review.push({
+      id: q.id, index: index + 1, section: q.section, topic: q.topic, question: q.question, options: q.options,
+      chosen, correctAnswer: q.correctAnswer, correct: ok, explanation: q.explanation,
+    });
+  });
+
+  const total = review.length;
+  const percent = maxScore ? Math.round((score / maxScore) * 1000) / 10 : 0;
+  const now = Date.now();
+  const limit = att.m === "practice" ? Infinity : Math.round((att.dl - att.st) / 1000);
+  const timeSpentSec = Math.max(0, Math.min(Math.round((now - att.st) / 1000), limit));
+
+  const sections: SectionScore[] = sectionsOf(att.g)
+    .filter((s) => secStats.has(s.id))
+    .map((s) => {
+      const st = secStats.get(s.id)!;
+      return { id: s.id, name: s.name, correct: st.correct, total: st.total, percent: Math.round((st.correct / st.total) * 100) };
+    });
+  const topics = [...topicStats.values()];
+
+  const recommendations: string[] = [];
+  for (const s of sections) {
+    if (s.percent < 70) {
+      const weak = topics.filter((t) => t.section === s.id && t.correct < t.total).map((t) => t.topic);
+      recommendations.push(
+        `${s.name} (${s.percent}%): ${sectionOf(att.g, s.id)!.tip}${weak.length ? ` Қайталайтын тақырыптар: ${[...new Set(weak)].join(", ")}.` : ""}`,
+      );
+    }
+  }
+  if (unanswered > 0) recommendations.push(`${unanswered} сұраққа жауап берілмеді. Алдымен сенімді сұрақтарға жауап беріп, қиындарына кейін оралыңыз.`);
+  if (recommendations.length === 0) recommendations.push("Өте жақсы нәтиже! Деңгейіңізді сақтау үшін келесі нұсқаларды орындаңыз.");
+
+  const modeName = MODES.find((m) => m.id === att.m)!.name;
+  const testTitle = `${att.g}-сынып, ${att.v}-нұсқа: ${VARIANT_TITLES[att.v]}`;
+  const scopeName = att.sc === "all" ? "Толық тест" : sectionOf(att.g, att.sc)?.name || att.sc;
+  const date = formatDate(new Date(now));
+  const sectionsText = sections.map((s) => `${s.name}: ${s.correct}/${s.total} (${s.percent}%)`).join("; ");
+  const topicsText = topics.map((t) => `${sectionOf(att.g, t.section)?.short || t.section} — ${t.topic}: ${t.correct}/${t.total}`).join("; ");
+
+  let saved: TestResult["saved"] = "ok";
+  let saveError: string | undefined;
+  try {
+    saved = await appendResult({
+      date, studentId: att.sid, name: att.n, className: att.c, variant: att.v, testTitle, mode: modeName, scope: scopeName,
+      total, correct, wrong, score, maxScore, percent, time: formatDuration(timeSpentSec), timeSec: timeSpentSec,
+      sectionsText, topicsText, wrongIds, attemptId: att.aid,
+    });
+  } catch (e) {
+    saved = "error";
+    saveError = "Нәтиже кестеге сақталмады. Мұғаліміңізге хабарлаңыз.";
+    console.error("Нәтижені сақтау қатесі:", (e as Error).message);
+  }
+
+  const answersHidden = att.m === "final" && !settings.grades[String(att.g) as "4" | "9"].finalShowAnswers;
+  const result: TestResult = {
+    attemptId: att.aid, studentId: att.sid, name: att.n, className: att.c, grade: att.g, variant: att.v, testTitle,
+    mode: att.m, modeName, scopeName, correct, wrong, unanswered, total, score, maxScore, percent, timeSpentSec, date,
+    sections, topics, recommendations, answersHidden, saved, saveError,
+    review: answersHidden
+      ? review.map((r) => ({ ...r, correctAnswer: null, explanation: "" }))
+      : review,
+  };
+  return NextResponse.json(result);
+}

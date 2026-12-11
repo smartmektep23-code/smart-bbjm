@@ -1,0 +1,177 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { ATTEMPT_KEY } from "@/lib/client";
+import { CLASSES, type Mode } from "@/lib/types";
+
+interface VariantInfo {
+  variant: number;
+  title: string;
+  available: boolean;
+  questionCount: number;
+  minutes: number;
+  sections: { id: string; name: string; count: number; minutes: number }[];
+}
+interface Config {
+  grades: { grade: 4 | 9; variants: VariantInfo[] }[];
+  modes: { id: Mode; name: string; desc: string }[];
+  format: string;
+}
+
+export default function StartPage() {
+  const router = useRouter();
+  const [cfg, setCfg] = useState<Config | null>(null);
+  const [loadErr, setLoadErr] = useState("");
+  const [name, setName] = useState("");
+  const [className, setClassName] = useState("");
+  const [code, setCode] = useState("");
+  const [variant, setVariant] = useState<number | null>(null);
+  const [scope, setScope] = useState("all");
+  const [mode, setMode] = useState<Mode>("control");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/config")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setCfg)
+      .catch(() => setLoadErr("Баптауларды жүктеу мүмкін болмады. Бетті жаңартыңыз."));
+  }, []);
+
+  const grade = className ? (className.startsWith("4") ? 4 : 9) : null;
+  const variants = useMemo(() => cfg?.grades.find((g) => g.grade === grade)?.variants ?? [], [cfg, grade]);
+  const current = variants.find((v) => v.variant === variant);
+
+  useEffect(() => {
+    setVariant(null);
+    setScope("all");
+  }, [grade]);
+  useEffect(() => {
+    if (mode === "final") setScope("all");
+  }, [mode]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const n = name.trim().replace(/\s+/g, " ");
+    if (n.split(" ").length < 2) return setError("Аты-жөніңізді толық жазыңыз (тегі мен аты).");
+    if (!className) return setError("Сыныбыңызды таңдаңыз.");
+    if (!/^[A-Za-z0-9]{3,12}$/.test(code.trim())) return setError("Оқушы коды 3–12 латын әрпі немесе цифр болуы керек.");
+    if (!variant) return setError("Тест нұсқасын таңдаңыз.");
+    setBusy(true);
+    try {
+      const res = await fetch("/api/test/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Қате");
+      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(data));
+      router.push("/test");
+    } catch (err) {
+      setError((err as Error).message);
+      setBusy(false);
+    }
+  }
+
+  const minutes = current ? (scope === "all" ? current.minutes : current.sections.find((s) => s.id === scope)?.minutes ?? 0) : 0;
+  const count = current ? (scope === "all" ? current.questionCount : current.sections.find((s) => s.id === scope)?.count ?? 0) : 0;
+
+  return (
+    <div className="mx-auto max-w-4xl animate-fade-up">
+      <h1 className="text-3xl font-black tracking-tight">Тест нұсқалары</h1>
+      <p className="mt-1 text-slate-500">Мәліметтеріңізді толтырып, нұсқа мен режимді таңдаңыз.</p>
+      {loadErr && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{loadErr}</p>}
+
+      <form onSubmit={submit} className="mt-6 space-y-6">
+        <div className="card grid gap-4 p-5 sm:grid-cols-3">
+          <div className="sm:col-span-3">
+            <label className="label" htmlFor="name">1. Аты-жөні</label>
+            <input id="name" className="input" placeholder="Мысалы: Сәрсенов Әли" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
+          </div>
+          <div>
+            <label className="label" htmlFor="cls">2. Сыныбы</label>
+            <select id="cls" className="input" value={className} onChange={(e) => setClassName(e.target.value)}>
+              <option value="">Таңдаңыз</option>
+              {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div className="sm:col-span-2">
+            <label className="label" htmlFor="code">Оқушы коды</label>
+            <input id="code" className="input font-mono uppercase" placeholder="Мұғалім берген код, мысалы 4A017" value={code} onChange={(e) => setCode(e.target.value)} maxLength={12} />
+            <p className="mt-1 text-xs text-slate-400">Код сізді басқа оқушылардан ажыратады: әр тапсырғанда бірдей кодты енгізіңіз.</p>
+          </div>
+        </div>
+
+        <div className="card p-5">
+          <div className="label">3. Тест нұсқасы {grade ? `(${grade}-сынып)` : ""}</div>
+          {!grade ? (
+            <p className="text-sm text-slate-400">Алдымен сыныпты таңдаңыз.</p>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {variants.map((v) => (
+                <button
+                  type="button"
+                  key={v.variant}
+                  disabled={!v.available}
+                  onClick={() => setVariant(v.variant)}
+                  className={`rounded-xl border p-3 text-left transition ${
+                    variant === v.variant
+                      ? "border-indigo-500 bg-indigo-50 ring-4 ring-indigo-500/20 dark:bg-indigo-500/10"
+                      : "border-slate-200 hover:border-indigo-300 dark:border-slate-700"
+                  } disabled:cursor-not-allowed disabled:opacity-40`}
+                >
+                  <div className="text-xl font-black">{v.variant}</div>
+                  <div className="text-xs leading-tight text-slate-500">{v.title}</div>
+                  {!v.available && <div className="mt-1 text-[10px] font-semibold text-slate-400">жарияланбаған</div>}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card p-5">
+          <div className="label">Режим</div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {cfg?.modes.map((m) => (
+              <button
+                type="button"
+                key={m.id}
+                onClick={() => setMode(m.id)}
+                className={`rounded-xl border p-4 text-left transition ${
+                  mode === m.id ? "border-violet-500 bg-violet-50 ring-4 ring-violet-500/20 dark:bg-violet-500/10" : "border-slate-200 dark:border-slate-700"
+                }`}
+              >
+                <div className="font-bold">{m.name}</div>
+                <div className="mt-1 text-xs text-slate-500">{m.desc}</div>
+              </button>
+            ))}
+          </div>
+          {current && mode !== "final" && (
+            <div className="mt-4">
+              <label className="label" htmlFor="scope">Бөлім</label>
+              <select id="scope" className="input" value={scope} onChange={(e) => setScope(e.target.value)}>
+                <option value="all">Толық тест ({current.questionCount} тапсырма)</option>
+                {current.sections.map((s) => (
+                  <option key={s.id} value={s.id}>{s.name} ({s.count} тапсырма)</option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+
+        {current && (
+          <div className="flex flex-wrap gap-3 text-sm">
+            <span className="chip bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">{count} тапсырма</span>
+            <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{mode === "practice" ? "уақыт шектелмейді" : `${minutes} минут`}</span>
+          </div>
+        )}
+        {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
+        <button className="btn-primary w-full py-3.5 text-base sm:w-auto sm:px-10" disabled={busy || !cfg}>
+          {busy ? "Жүктелуде…" : "Тестті бастау"}
+        </button>
+      </form>
+    </div>
+  );
+}
