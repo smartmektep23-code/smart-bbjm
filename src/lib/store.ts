@@ -121,15 +121,32 @@ export async function getSettings(): Promise<Settings> {
   } catch (e) {
     console.error("Баптауларды оқу қатесі:", (e as Error).message);
   }
+  data = applyEnvPublished(data);
   sCache = { at: Date.now(), data };
   return data;
+}
+
+/**
+ * PUBLISHED_VARIANTS орта айнымалысы: мұғалім панелінен тыс жариялау.
+ * "all" — барлық нұсқа; немесе "4-1,4-2,9-1" түріндегі тізім. Бұл нұсқалар әрқашан ашық тұрады.
+ */
+function applyEnvPublished(s: Settings): Settings {
+  const raw = (process.env.PUBLISHED_VARIANTS || "").trim();
+  if (!raw) return s;
+  const published = { ...s.published };
+  if (raw.toLowerCase() === "all") {
+    for (const g of [4, 9]) for (let v = 1; v <= 10; v++) published[`${g}-${v}`] = true;
+  } else {
+    for (const k of raw.split(/[\s,;]+/)) if (/^(4|9)-\d{1,2}$/.test(k)) published[k] = true;
+  }
+  return { ...s, published };
 }
 
 export async function saveSettings(s: Settings) {
   const clean = sanitizeSettings(s);
   await getBackend().overwrite(TABS.settings, [["Кілт", "JSON"], ["settings", JSON.stringify(clean)]]);
   sCache = null;
-  return clean;
+  return applyEnvPublished(clean);
 }
 
 // ---------------- Оқушылар тізімі (міндетті емес) ----------------

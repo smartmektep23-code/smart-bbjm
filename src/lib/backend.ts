@@ -148,7 +148,8 @@ class AppsScriptBackend implements TabBackend {
 // ====================== Жергілікті JSON файлдар (тек әзірлеу) ======================
 class LocalBackend implements TabBackend {
   kind = "local" as const;
-  private dir = path.join(process.cwd(), "data");
+  // Vercel-де жобаның қалтасы тек оқуға арналған, сондықтан уақытша /tmp қолданылады (деректер ұзақ сақталмайды).
+  private dir = process.env.VERCEL ? "/tmp/smart-bbjm-data" : path.join(process.cwd(), "data");
   private file(tab: string) {
     const safe = Buffer.from(tab).toString("hex");
     return path.join(this.dir, `tab-${safe}.json`);
