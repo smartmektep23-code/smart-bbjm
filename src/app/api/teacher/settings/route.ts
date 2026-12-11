@@ -30,7 +30,7 @@ export async function PATCH(req: Request) {
   const g = await guard(req, true);
   if (g) return g;
   const { key, published } = (await req.json()) as { key: string; published: boolean };
-  if (!/^(4|9)-\d{1,2}$/.test(key)) return NextResponse.json({ error: "Кілт қате." }, { status: 400 });
+  if (!/^(4|9)-\d{1,2}(-ru)?$/.test(key)) return NextResponse.json({ error: "Кілт қате." }, { status: 400 });
   const s = await getSettings();
   const saved = await saveSettings({ ...s, published: { ...s.published, [key]: Boolean(published) } });
   return NextResponse.json({ settings: saved });

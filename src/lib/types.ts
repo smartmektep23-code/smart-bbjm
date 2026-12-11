@@ -1,6 +1,16 @@
 export type Grade = 4 | 9;
 export type Difficulty = "easy" | "medium" | "hard";
 export type Mode = "practice" | "control" | "final";
+/** Тест тілі: kk — қазақ сыныптары, ru — орыс сыныптары */
+export type Lang = "kk" | "ru";
+export const LANGS: Lang[] = ["kk", "ru"];
+export function asLang(x: unknown): Lang {
+  return x === "ru" ? "ru" : "kk";
+}
+/** Нұсқаны жариялау кілті: "4-1" (қазақша), "4-1-ru" (орысша) */
+export function publishKey(grade: number, variant: number, lang: Lang = "kk") {
+  return lang === "ru" ? `${grade}-${variant}-ru` : `${grade}-${variant}`;
+}
 
 export const MODES: { id: Mode; name: string; desc: string }[] = [
   { id: "practice", name: "Дайындық", desc: "Уақыт шектелмейді. Әр сұрақтың жауабын бірден тексеріп, түсіндірмесін көруге болады." },
@@ -8,10 +18,17 @@ export const MODES: { id: Mode; name: string; desc: string }[] = [
   { id: "final", name: "Қорытынды сынақ", desc: "ББЖМ жағдайына жақын: ресми уақыт, әр нұсқаны бір рет қана тапсыруға болады." },
 ];
 
+export const MODES_RU: Record<Mode, { name: string; desc: string }> = {
+  practice: { name: "Подготовка", desc: "Без ограничения времени. Ответ на каждый вопрос можно сразу проверить и прочитать объяснение." },
+  control: { name: "Контроль", desc: "По официальному времени. В конце — полный разбор с объяснениями." },
+  final: { name: "Итоговый тест", desc: "Как на МОДО: официальное время, каждый вариант можно сдать только один раз." },
+};
+
 export interface Section {
   id: string;
   grade: Grade;
   name: string;
+  nameRu: string;
   short: string;
   /** Нәтижені біріктіру тобы: Оқу сауаттылығы / Математикалық сауаттылық / Жаратылыстану */
   group: string;
@@ -19,6 +36,7 @@ export interface Section {
   count: number;
   minutes: number;
   tip: string;
+  tipRu: string;
 }
 
 export interface Passage {
@@ -53,12 +71,15 @@ export interface Question {
   calc?: string;
   disabled?: boolean;
   custom?: boolean;
+  /** Тест тілі (жоқ болса — kk) */
+  lang?: Lang;
 }
 
 export interface VariantFile {
   grade: Grade;
   variant: number;
   title: string;
+  lang?: Lang;
   focus: string;
   passages: Passage[];
   questions: Question[];
@@ -91,7 +112,7 @@ export interface GradeSettings {
 export interface Settings {
   format: string;
   grades: Record<"4" | "9", GradeSettings>;
-  /** "4-1" түріндегі кілт: нұсқа жарияланған ба */
+  /** "4-1" (қазақша) немесе "4-1-ru" (орысша) кілті: нұсқа жарияланған ба */
   published: Record<string, boolean>;
 }
 
@@ -176,8 +197,18 @@ export interface ResultRow {
 }
 
 export const CLASSES = ["4А", "4Ә", "4Б", "9А", "9Ә", "9Б"] as const;
-export function gradeOfClass(c: string): Grade | null {
-  if (!(CLASSES as readonly string[]).includes(c)) return null;
+/** Орыс сыныптары. Атаулары қазақ сыныптарымен сәйкес келетіндіктен, кестеге «4А (орыс)» түрінде жазылады. */
+export const CLASSES_RU = ["4А", "4Б", "9А", "9Б"] as const;
+export const RU_SUFFIX = " (орыс)";
+export function classesOf(lang: Lang): readonly string[] {
+  return lang === "ru" ? CLASSES_RU : CLASSES;
+}
+/** Оқушы таңдаған сынып → кестеде сақталатын атау */
+export function storedClassName(c: string, lang: Lang) {
+  return lang === "ru" ? c + RU_SUFFIX : c;
+}
+export function gradeOfClass(c: string, lang: Lang = "kk"): Grade | null {
+  if (!classesOf(lang).includes(c)) return null;
   return c.startsWith("4") ? 4 : 9;
 }
 

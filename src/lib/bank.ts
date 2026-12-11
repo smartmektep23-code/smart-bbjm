@@ -1,11 +1,11 @@
 import "server-only";
 import { VARIANTS } from "@/data/variants";
 import { getCustomQuestions } from "./store";
-import type { Grade, Passage, PublicQuestion, Question, Settings, VariantFile } from "./types";
+import type { Grade, Lang, Passage, PublicQuestion, Question, Settings, VariantFile } from "./types";
 import { sectionsOf } from "./sections";
 
-export function variantFile(grade: Grade, variant: number): VariantFile | undefined {
-  return VARIANTS.find((v) => v.grade === grade && v.variant === variant);
+export function variantFile(grade: Grade, variant: number, lang: Lang = "kk"): VariantFile | undefined {
+  return VARIANTS.find((v) => v.grade === grade && v.variant === variant && (v.lang ?? "kk") === lang);
 }
 
 export function builtinQuestions(): Question[] {
@@ -35,7 +35,7 @@ export async function getBank(): Promise<Question[]> {
  * scope = "all" — толық тест; әйтпесе тек бір бөлім.
  * Әр бөлімнен ID ретімен алғашқы count тапсырма алынады (белсенді емес тапсырмалар өткізіледі).
  */
-export function pickQuestions(bank: Question[], grade: Grade, variant: number, scope: string, settings: Settings) {
+export function pickQuestions(bank: Question[], grade: Grade, variant: number, scope: string, settings: Settings, lang: Lang = "kk") {
   const gs = settings.grades[String(grade) as "4" | "9"];
   const out: Question[] = [];
   let minutes = 0;
@@ -44,7 +44,7 @@ export function pickQuestions(bank: Question[], grade: Grade, variant: number, s
     if (!ss?.enabled) continue;
     if (scope !== "all" && scope !== s.id) continue;
     const list = bank
-      .filter((q) => q.grade === grade && q.variant === variant && q.section === s.id && !q.disabled)
+      .filter((q) => q.grade === grade && q.variant === variant && (q.lang ?? "kk") === lang && q.section === s.id && !q.disabled)
       .sort((a, b) => a.id.localeCompare(b.id))
       .slice(0, ss.count);
     if (list.length) {

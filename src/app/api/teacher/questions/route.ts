@@ -3,7 +3,7 @@ import { guard } from "@/lib/teacherApi";
 import { allPassages, builtinQuestions, getBank } from "@/lib/bank";
 import { getCustomQuestions, getSettings, saveCustomQuestions } from "@/lib/store";
 import { validateBank, validateQuestion } from "@/lib/validate";
-import type { Question } from "@/lib/types";
+import { asLang, publishKey, type Question } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -13,15 +13,19 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const grade = Number(url.searchParams.get("grade") || 4);
   const variant = Number(url.searchParams.get("variant") || 1);
+  const lang = asLang(url.searchParams.get("lang"));
   const bank = await getBank();
   const builtinIds = new Set(builtinQuestions().map((q) => q.id));
   const passages = allPassages();
   const report = validateBank(bank, passages);
-  const qs = bank.filter((q) => q.grade === grade && q.variant === variant).sort((a, b) => a.id.localeCompare(b.id));
+  const qs = bank.filter((q) => q.grade === grade && q.variant === variant && (q.lang ?? "kk") === lang).sort((a, b) => a.id.localeCompare(b.id));
   const ids = new Set(qs.map((q) => q.id));
   const settings = await getSettings();
   const counts: Record<string, number> = {};
-  for (const q of bank) counts[`${q.grade}-${q.variant}`] = (counts[`${q.grade}-${q.variant}`] || 0) + (q.disabled ? 0 : 1);
+  for (const q of bank) {
+    const k = publishKey(q.grade, q.variant, q.lang ?? "kk");
+    counts[k] = (counts[k] || 0) + (q.disabled ? 0 : 1);
+  }
   return NextResponse.json({
     questions: qs.map((q) => ({ ...q, builtin: builtinIds.has(q.id) })),
     passages: passages.filter((p) => qs.some((q) => q.passageId === p.id)),
@@ -41,9 +45,10 @@ export async function POST(req: Request) {
   const existing = body.id ? bank.find((q) => q.id === body.id) : undefined;
   const grade = (existing?.grade ?? Number(body.grade)) as 4 | 9;
   const variant = existing?.variant ?? Number(body.variant);
+  const lang = existing?.lang ?? asLang(body.lang);
   let id = body.id;
   if (!existing) {
-    const pfx = `G${grade}-V${String(variant).padStart(2, "0")}-T`;
+    const pfx = `G${grade}-V${String(variant).padStart(2, "0")}${lang === "ru" ? "-RU" : ""}-T`;
     const n = bank.filter((q) => q.id.startsWith(pfx)).length + 1;
     id = `${pfx}${String(n).padStart(3, "0")}`;
   }
@@ -67,6 +72,7 @@ export async function POST(req: Request) {
     calc: body.calc ? String(body.calc) : undefined,
     passageId: body.passageId || existing?.passageId || undefined,
     disabled: Boolean(body.disabled),
+    ...(lang === "ru" ? { lang } : {}),
   };
   const errors = validateQuestion(q, new Map(allPassages().map((p) => [p.id, p]))).filter((i) => i.level === "error");
   if (errors.length && !q.disabled) return NextResponse.json({ error: errors.map((e) => e.message).join(" ") }, { status: 400 });

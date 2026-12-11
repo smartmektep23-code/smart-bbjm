@@ -14,10 +14,11 @@ export async function POST(req: Request) {
   }
   const att = body.token ? await verifyAttempt(body.token) : null;
   if (!att) return NextResponse.json({ error: "Тест сессиясы жарамсыз." }, { status: 401 });
-  if (att.m !== "practice") return NextResponse.json({ error: "Жауапты тексеру тек дайындық режимінде қолжетімді." }, { status: 403 });
-  if (!body.id || !att.q.includes(body.id)) return NextResponse.json({ error: "Сұрақ бұл тестке жатпайды." }, { status: 400 });
-  if (typeof body.answer !== "number") return NextResponse.json({ error: "Алдымен жауапты таңдаңыз." }, { status: 400 });
+  const T = (kk: string, ru: string) => (att.l === "ru" ? ru : kk);
+  if (att.m !== "practice") return NextResponse.json({ error: T("Жауапты тексеру тек дайындық режимінде қолжетімді.", "Проверка ответа доступна только в режиме подготовки.") }, { status: 403 });
+  if (!body.id || !att.q.includes(body.id)) return NextResponse.json({ error: T("Сұрақ бұл тестке жатпайды.", "Вопрос не относится к этому тесту.") }, { status: 400 });
+  if (typeof body.answer !== "number") return NextResponse.json({ error: T("Алдымен жауапты таңдаңыз.", "Сначала выберите ответ.") }, { status: 400 });
   const q = (await getBank()).find((x) => x.id === body.id);
-  if (!q) return NextResponse.json({ error: "Сұрақ табылмады." }, { status: 404 });
+  if (!q) return NextResponse.json({ error: T("Сұрақ табылмады.", "Вопрос не найден.") }, { status: 404 });
   return NextResponse.json({ correct: body.answer === q.correctAnswer, correctAnswer: q.correctAnswer, explanation: q.explanation });
 }

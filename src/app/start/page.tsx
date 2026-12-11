@@ -2,12 +2,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ATTEMPT_KEY } from "@/lib/client";
-import { CLASSES, type Mode } from "@/lib/types";
+import { classesOf, type Mode } from "@/lib/types";
+import { useLang } from "@/components/LangProvider";
 
 interface VariantInfo {
   variant: number;
   title: string;
   available: boolean;
+  ready: boolean;
   questionCount: number;
   minutes: number;
   sections: { id: string; name: string; count: number; minutes: number }[];
@@ -20,6 +22,7 @@ interface Config {
 
 export default function StartPage() {
   const router = useRouter();
+  const { lang, t } = useLang();
   const [cfg, setCfg] = useState<Config | null>(null);
   const [loadErr, setLoadErr] = useState("");
   const [name, setName] = useState("");
@@ -32,11 +35,15 @@ export default function StartPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch("/api/config")
+    setLoadErr("");
+    fetch(`/api/config?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setCfg)
-      .catch(() => setLoadErr("Баптауларды жүктеу мүмкін болмады. Бетті жаңартыңыз."));
-  }, []);
+      .catch(() => setLoadErr(t("Баптауларды жүктеу мүмкін болмады. Бетті жаңартыңыз.", "Не удалось загрузить настройки. Обновите страницу.")));
+    setVariant(null);
+    setScope("all");
+    setClassName("");
+  }, [lang, t]);
 
   const grade = className ? (className.startsWith("4") ? 4 : 9) : null;
   const variants = useMemo(() => cfg?.grades.find((g) => g.grade === grade)?.variants ?? [], [cfg, grade]);
@@ -54,19 +61,19 @@ export default function StartPage() {
     e.preventDefault();
     setError("");
     const n = name.trim().replace(/\s+/g, " ");
-    if (n.split(" ").length < 2) return setError("Аты-жөніңізді толық жазыңыз (тегі мен аты).");
-    if (!className) return setError("Сыныбыңызды таңдаңыз.");
-    if (!/^[A-Za-z0-9]{3,12}$/.test(code.trim())) return setError("Оқушы коды 3–12 латын әрпі немесе цифр болуы керек.");
-    if (!variant) return setError("Тест нұсқасын таңдаңыз.");
+    if (n.split(" ").length < 2) return setError(t("Аты-жөніңізді толық жазыңыз (тегі мен аты).", "Напишите фамилию и имя полностью."));
+    if (!className) return setError(t("Сыныбыңызды таңдаңыз.", "Выберите класс."));
+    if (!/^[A-Za-z0-9]{3,12}$/.test(code.trim())) return setError(t("Оқушы коды 3–12 латын әрпі немесе цифр болуы керек.", "Код ученика: 3–12 латинских букв или цифр."));
+    if (!variant) return setError(t("Тест нұсқасын таңдаңыз.", "Выберите вариант теста."));
     setBusy(true);
     try {
       const res = await fetch("/api/test/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode }),
+        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode, lang }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Қате");
+      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
       sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(data));
       router.push("/test");
     } catch (err) {
@@ -80,39 +87,45 @@ export default function StartPage() {
 
   return (
     <div className="mx-auto max-w-4xl animate-fade-up">
-      <h1 className="text-3xl font-black tracking-tight">Тест нұсқалары</h1>
-      <p className="mt-1 text-slate-500">Мәліметтеріңізді толтырып, нұсқа мен режимді таңдаңыз.</p>
+      <h1 className="text-3xl font-black tracking-tight">{t("Тест нұсқалары", "Варианты теста")}</h1>
+      <p className="mt-1 text-slate-500">{t("Мәліметтеріңізді толтырып, нұсқа мен режимді таңдаңыз.", "Заполните данные, выберите вариант и режим.")}</p>
+      <p className="mt-2 text-sm text-indigo-700 dark:text-indigo-300">
+        {t("Тест тілі: қазақша. Орыс сыныптары үшін жоғарыдағы «РУС» батырмасын басыңыз.", "Язык теста: русский. Для казахских классов нажмите «ҚАЗ» вверху.")}
+      </p>
       {loadErr && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{loadErr}</p>}
 
       <form onSubmit={submit} className="mt-6 space-y-6">
         <div className="card grid gap-4 p-5 sm:grid-cols-3">
           <div className="sm:col-span-3">
-            <label className="label" htmlFor="name">1. Аты-жөні</label>
-            <input id="name" className="input" placeholder="Мысалы: Сәрсенов Әли" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
+            <label className="label" htmlFor="name">{t("1. Аты-жөні", "1. Фамилия и имя")}</label>
+            <input id="name" className="input" placeholder={t("Мысалы: Сәрсенов Әли", "Например: Иванов Артём")} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
           </div>
           <div>
-            <label className="label" htmlFor="cls">2. Сыныбы</label>
+            <label className="label" htmlFor="cls">{t("2. Сыныбы", "2. Класс")}</label>
             <select id="cls" className="input" value={className} onChange={(e) => setClassName(e.target.value)}>
-              <option value="">Таңдаңыз</option>
-              {CLASSES.map((c) => <option key={c} value={c}>{c}</option>)}
+              <option value="">{t("Таңдаңыз", "Выберите")}</option>
+              {classesOf(lang).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="label" htmlFor="code">Оқушы коды</label>
-            <input id="code" className="input font-mono uppercase" placeholder="Мұғалім берген код, мысалы 4A017" value={code} onChange={(e) => setCode(e.target.value)} maxLength={12} />
-            <p className="mt-1 text-xs text-slate-400">Код сізді басқа оқушылардан ажыратады: әр тапсырғанда бірдей кодты енгізіңіз.</p>
+            <label className="label" htmlFor="code">{t("Оқушы коды", "Код ученика")}</label>
+            <input id="code" className="input font-mono uppercase" placeholder={t("Мұғалім берген код, мысалы 4A017", "Код от учителя, например 4A017")} value={code} onChange={(e) => setCode(e.target.value)} maxLength={12} />
+            <p className="mt-1 text-xs text-slate-400">{t("Код сізді басқа оқушылардан ажыратады: әр тапсырғанда бірдей кодты енгізіңіз.", "Код отличает вас от других учеников: вводите один и тот же код при каждой попытке.")}</p>
           </div>
         </div>
 
         <div className="card p-5">
-          <div className="label">3. Тест нұсқасы {grade ? `(${grade}-сынып)` : ""}</div>
+          <div className="label">{t("3. Тест нұсқасы", "3. Вариант теста")} {grade ? t(`(${grade}-сынып)`, `(${grade} класс)`) : ""}</div>
           {!grade ? (
-            <p className="text-sm text-slate-400">Алдымен сыныпты таңдаңыз.</p>
+            <p className="text-sm text-slate-400">{t("Алдымен сыныпты таңдаңыз.", "Сначала выберите класс.")}</p>
           ) : (
             <>
             {variants.length > 0 && !variants.some((v) => v.available) && (
               <p className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
-                Бұл сыныпқа әзірге бірде-бір нұсқа жарияланбаған. Мұғалім панеліндегі «Сұрақтар базасы» бетінде нұсқаны таңдап, «Жариялау» батырмасын басқаннан кейін ғана оны таңдауға болады.
+                {t(
+                  "Бұл сыныпқа әзірге бірде-бір нұсқа жарияланбаған. Мұғалім панеліндегі «Сұрақтар базасы» бетінде нұсқаны таңдап, «Жариялау» батырмасын басқаннан кейін ғана оны таңдауға болады.",
+                  "Для этого класса пока не опубликован ни один вариант. Вариант станет доступен после того, как учитель нажмёт «Опубликовать» в панели учителя.",
+                )}
               </p>
             )}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
@@ -130,7 +143,7 @@ export default function StartPage() {
                 >
                   <div className="text-xl font-black">{v.variant}</div>
                   <div className="text-xs leading-tight text-slate-500">{v.title}</div>
-                  {!v.available && <div className="mt-1 text-[10px] font-semibold text-slate-400">жарияланбаған</div>}
+                  {!v.available && <div className="mt-1 text-[10px] font-semibold text-slate-400">{v.ready ? t("жарияланбаған", "не опубликован") : t("дайындалуда", "готовится")}</div>}
                 </button>
               ))}
             </div>
@@ -139,7 +152,7 @@ export default function StartPage() {
         </div>
 
         <div className="card p-5">
-          <div className="label">Режим</div>
+          <div className="label">{t("Режим", "Режим")}</div>
           <div className="grid gap-3 sm:grid-cols-3">
             {cfg?.modes.map((m) => (
               <button
@@ -157,11 +170,11 @@ export default function StartPage() {
           </div>
           {current && mode !== "final" && (
             <div className="mt-4">
-              <label className="label" htmlFor="scope">Бөлім</label>
+              <label className="label" htmlFor="scope">{t("Бөлім", "Раздел")}</label>
               <select id="scope" className="input" value={scope} onChange={(e) => setScope(e.target.value)}>
-                <option value="all">Толық тест ({current.questionCount} тапсырма)</option>
+                <option value="all">{t("Толық тест", "Полный тест")} ({current.questionCount} {t("тапсырма", "заданий")})</option>
                 {current.sections.map((s) => (
-                  <option key={s.id} value={s.id}>{s.name} ({s.count} тапсырма)</option>
+                  <option key={s.id} value={s.id}>{s.name} ({s.count} {t("тапсырма", "заданий")})</option>
                 ))}
               </select>
             </div>
@@ -170,13 +183,13 @@ export default function StartPage() {
 
         {current && (
           <div className="flex flex-wrap gap-3 text-sm">
-            <span className="chip bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">{count} тапсырма</span>
-            <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{mode === "practice" ? "уақыт шектелмейді" : `${minutes} минут`}</span>
+            <span className="chip bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">{count} {t("тапсырма", "заданий")}</span>
+            <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{mode === "practice" ? t("уақыт шектелмейді", "без ограничения времени") : `${minutes} ${t("минут", "мин")}`}</span>
           </div>
         )}
         {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
         <button className="btn-primary w-full py-3.5 text-base sm:w-auto sm:px-10" disabled={busy || !cfg}>
-          {busy ? "Жүктелуде…" : "Тестті бастау"}
+          {busy ? t("Жүктелуде…", "Загрузка…") : t("Тестті бастау", "Начать тест")}
         </button>
       </form>
     </div>

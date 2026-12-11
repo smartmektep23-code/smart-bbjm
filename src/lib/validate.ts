@@ -116,7 +116,7 @@ export function validateBank(questions: Question[], passages: Passage[]): BankRe
   const sh = questions.map((q) => ({ q, s: shingles(`${q.question} ${q.options.join(" ")}`), key: norm(q.question) }));
   for (let i = 0; i < sh.length; i++) {
     for (let j = i + 1; j < sh.length; j++) {
-      if (sh[i].q.grade !== sh[j].q.grade) continue;
+      if (sh[i].q.grade !== sh[j].q.grade || (sh[i].q.lang ?? "kk") !== (sh[j].q.lang ?? "kk")) continue;
       const same = sh[i].key === sh[j].key && sh[i].q.passageId === sh[j].q.passageId;
       const sim = same ? 1 : jaccard(sh[i].s, sh[j].s);
       if (sim >= 0.8) duplicates.push({ a: sh[i].q.id, b: sh[j].q.id, similarity: Math.round(sim * 100) / 100 });
@@ -128,7 +128,7 @@ export function validateBank(questions: Question[], passages: Passage[]): BankRe
 
   const byVariant: BankReport["stats"]["byVariant"] = {};
   for (const q of questions) {
-    const k = `${q.grade}-${q.variant}`;
+    const k = `${q.grade}-${q.variant}${q.lang === "ru" ? "-ru" : ""}`;
     byVariant[k] ||= { total: 0, easy: 0, medium: 0, hard: 0, sections: {} };
     const b = byVariant[k];
     b.total++;

@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ATTEMPT_KEY, RESULT_KEY, answersKey, checksKey, fmtTime, load, type AttemptState } from "@/lib/client";
 import { LETTERS } from "@/lib/types";
+import { useLang } from "@/components/LangProvider";
 
 type Check = { correct: boolean; correctAnswer: number; explanation: string };
 
 export default function TestPage() {
   const router = useRouter();
+  const { t } = useLang();
   const [att, setAtt] = useState<AttemptState | null>(null);
   const [missing, setMissing] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -47,7 +49,7 @@ export default function TestPage() {
         body: JSON.stringify({ token: att.token, answers }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Қате");
+      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
       sessionStorage.setItem(RESULT_KEY, JSON.stringify(data));
       sessionStorage.removeItem(ATTEMPT_KEY);
       localStorage.removeItem(answersKey(att.attemptId));
@@ -56,9 +58,9 @@ export default function TestPage() {
     } catch (e) {
       submitted.current = false;
       setSubmitting(false);
-      setError(`${(e as Error).message} Интернет байланысын тексеріп, «Аяқтау» батырмасын қайта басыңыз. Жауаптарыңыз сақталған.`);
+      setError(`${(e as Error).message} ${t("Интернет байланысын тексеріп, «Аяқтау» батырмасын қайта басыңыз. Жауаптарыңыз сақталған.", "Проверьте интернет и снова нажмите «Завершить». Ваши ответы сохранены.")}`);
     }
-  }, [att, answers, router]);
+  }, [att, answers, router, t]);
 
   const timed = att ? att.mode !== "practice" : false;
   const remaining = att ? Math.round((att.deadline - now) / 1000) : 0;
@@ -82,11 +84,11 @@ export default function TestPage() {
   if (missing)
     return (
       <div className="card mx-auto max-w-md p-8 text-center">
-        <p className="text-lg font-semibold">Белсенді тест жоқ</p>
-        <Link href="/start" className="btn-primary mt-4">Тестті бастау</Link>
+        <p className="text-lg font-semibold">{t("Белсенді тест жоқ", "Нет активного теста")}</p>
+        <Link href="/start" className="btn-primary mt-4">{t("Тестті бастау", "Начать тест")}</Link>
       </div>
     );
-  if (!att) return <div className="py-20 text-center text-slate-400">Жүктелуде…</div>;
+  if (!att) return <div className="py-20 text-center text-slate-400">{t("Жүктелуде…", "Загрузка…")}</div>;
 
   const q = att.questions[idx];
   const passage = q.passageId ? passages.get(q.passageId) : undefined;
@@ -130,7 +132,7 @@ export default function TestPage() {
         </div>
         <button className="btn-ghost lg:hidden" onClick={() => setShowNav((s) => !s)}>№ {idx + 1}/{att.questions.length}</button>
         <div className="w-full">
-          <div className="flex justify-between text-xs text-slate-500"><span>Орындалуы</span><span>{answered}/{att.questions.length} · {progress}%</span></div>
+          <div className="flex justify-between text-xs text-slate-500"><span>{t("Орындалуы", "Выполнено")}</span><span>{answered}/{att.questions.length} · {progress}%</span></div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all" style={{ width: `${progress}%` }} />
           </div>
@@ -147,7 +149,7 @@ export default function TestPage() {
           )}
           <div key={q.id} className="card animate-pop p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="chip bg-indigo-600 text-white">{idx + 1}-сұрақ</span>
+              <span className="chip bg-indigo-600 text-white">{t(`${idx + 1}-сұрақ`, `Вопрос ${idx + 1}`)}</span>
               {sectionName && <span className="chip bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{sectionName}</span>}
               <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{q.topic}</span>
             </div>
@@ -177,10 +179,10 @@ export default function TestPage() {
             {att.mode === "practice" && (
               <div className="mt-4">
                 {!check ? (
-                  <button className="btn-ghost" onClick={doCheck} disabled={answers[q.id] === undefined}>✔ Жауапты тексеру</button>
+                  <button className="btn-ghost" onClick={doCheck} disabled={answers[q.id] === undefined}>✔ {t("Жауапты тексеру", "Проверить ответ")}</button>
                 ) : (
                   <div className={`rounded-xl p-4 text-sm ${check.correct ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-rose-50 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300"}`}>
-                    <b>{check.correct ? "Дұрыс!" : `Қате. Дұрыс жауап: ${LETTERS[check.correctAnswer]}`}</b>
+                    <b>{check.correct ? t("Дұрыс!", "Верно!") : `${t("Қате. Дұрыс жауап", "Неверно. Правильный ответ")}: ${LETTERS[check.correctAnswer]}`}</b>
                     <p className="mt-1">{check.explanation}</p>
                   </div>
                 )}
@@ -189,11 +191,11 @@ export default function TestPage() {
           </div>
           {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
           <div className="flex items-center justify-between gap-3">
-            <button className="btn-ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} disabled={idx === 0}>← Алдыңғы</button>
+            <button className="btn-ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} disabled={idx === 0}>← {t("Алдыңғы", "Назад")}</button>
             {idx < att.questions.length - 1 ? (
-              <button className="btn-primary" onClick={() => setIdx((i) => i + 1)}>Келесі →</button>
+              <button className="btn-primary" onClick={() => setIdx((i) => i + 1)}>{t("Келесі", "Далее")} →</button>
             ) : (
-              <button className="btn-primary" onClick={() => setConfirm(true)}>Тестті аяқтау</button>
+              <button className="btn-primary" onClick={() => setConfirm(true)}>{t("Тестті аяқтау", "Завершить тест")}</button>
             )}
           </div>
         </div>
@@ -223,7 +225,7 @@ export default function TestPage() {
                 </div>
               </div>
             ))}
-            <button className="btn-primary w-full" onClick={() => setConfirm(true)}>Тестті аяқтау</button>
+            <button className="btn-primary w-full" onClick={() => setConfirm(true)}>{t("Тестті аяқтау", "Завершить тест")}</button>
           </div>
         </aside>
       </div>
@@ -231,19 +233,19 @@ export default function TestPage() {
       {confirm && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
           <div className="card w-full max-w-sm animate-pop p-6">
-            <h2 className="text-lg font-bold">Тестті аяқтайсыз ба?</h2>
+            <h2 className="text-lg font-bold">{t("Тестті аяқтайсыз ба?", "Завершить тест?")}</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-              Жауап берілді: {answered}/{att.questions.length}.{" "}
-              {answered < att.questions.length && <b className="text-rose-600">{att.questions.length - answered} сұрақ жауапсыз қалды.</b>}
+              {t("Жауап берілді", "Отвечено")}: {answered}/{att.questions.length}.{" "}
+              {answered < att.questions.length && <b className="text-rose-600">{t(`${att.questions.length - answered} сұрақ жауапсыз қалды.`, `Без ответа: ${att.questions.length - answered}.`)}</b>}
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button className="btn-ghost" onClick={() => setConfirm(false)} disabled={submitting}>Оралу</button>
-              <button className="btn-primary" onClick={submit} disabled={submitting}>{submitting ? "Жіберілуде…" : "Аяқтау"}</button>
+              <button className="btn-ghost" onClick={() => setConfirm(false)} disabled={submitting}>{t("Оралу", "Вернуться")}</button>
+              <button className="btn-primary" onClick={submit} disabled={submitting}>{submitting ? t("Жіберілуде…", "Отправка…") : t("Аяқтау", "Завершить")}</button>
             </div>
           </div>
         </div>
       )}
-      {submitting && !confirm && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 text-white">Уақыт аяқталды. Жауаптар жіберілуде…</div>}
+      {submitting && !confirm && <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 text-white">{t("Уақыт аяқталды. Жауаптар жіберілуде…", "Время вышло. Ответы отправляются…")}</div>}
     </div>
   );
 }

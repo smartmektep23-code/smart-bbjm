@@ -106,7 +106,7 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
   }
   if (typeof input.format === "string" && input.format.trim()) d.format = input.format.trim().slice(0, 200);
   if (input.published && typeof input.published === "object") {
-    for (const [k, v] of Object.entries(input.published)) if (/^(4|9)-\d{1,2}$/.test(k)) d.published[k] = Boolean(v);
+    for (const [k, v] of Object.entries(input.published)) if (/^(4|9)-\d{1,2}(-ru)?$/.test(k)) d.published[k] = Boolean(v);
   }
   return d;
 }
@@ -135,9 +135,12 @@ function applyEnvPublished(s: Settings): Settings {
   if (!raw) return s;
   const published = { ...s.published };
   if (raw.toLowerCase() === "all") {
-    for (const g of [4, 9]) for (let v = 1; v <= 10; v++) published[`${g}-${v}`] = true;
+    for (const g of [4, 9]) for (let v = 1; v <= 10; v++) {
+      published[`${g}-${v}`] = true;
+      published[`${g}-${v}-ru`] = true;
+    }
   } else {
-    for (const k of raw.split(/[\s,;]+/)) if (/^(4|9)-\d{1,2}$/.test(k)) published[k] = true;
+    for (const k of raw.split(/[\s,;]+/)) if (/^(4|9)-\d{1,2}(-ru)?$/.test(k)) published[k] = true;
   }
   return { ...s, published };
 }

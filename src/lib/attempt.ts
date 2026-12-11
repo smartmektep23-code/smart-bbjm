@@ -1,7 +1,7 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { getSecretKey } from "./secret";
-import type { Grade, Mode } from "./types";
+import type { Grade, Lang, Mode } from "./types";
 
 export interface AttemptPayload {
   aid: string; // әрекет ID
@@ -15,6 +15,7 @@ export interface AttemptPayload {
   q: string[];
   st: number; // басталған уақыт (ms)
   dl: number; // аяқталу мерзімі (ms)
+  l?: Lang; // тест тілі
 }
 
 export async function signAttempt(p: AttemptPayload) {

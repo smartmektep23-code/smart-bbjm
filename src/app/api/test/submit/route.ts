@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { verifyAttempt, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
-import { sectionOf, sectionsOf, VARIANT_TITLES } from "@/lib/sections";
+import { sectionOf, sectionsOf } from "@/lib/sections";
+import { displayTitle, storedTitle } from "@/lib/titles";
 import { appendResult, getSettings } from "@/lib/store";
-import { MODES, type ReviewItem, type SectionScore, type TestResult, type TopicScore } from "@/lib/types";
+import { MODES, MODES_RU, type ReviewItem, type SectionScore, type TestResult, type TopicScore } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +16,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Сұрау пішімі қате." }, { status: 400 });
   }
   const att = body.token ? await verifyAttempt(body.token) : null;
-  if (!att) return NextResponse.json({ error: "Тест сессиясы жарамсыз немесе мерзімі өтіп кеткен. Тестті қайта бастаңыз." }, { status: 401 });
+  if (!att) return NextResponse.json({ error: "Тест сессиясы жарамсыз немесе мерзімі өтіп кеткен. Тестті қайта бастаңыз. / Сессия теста недействительна или истекла. Начните тест заново." }, { status: 401 });
 
+  const lang = att.l === "ru" ? "ru" : "kk";
+  const T = (kk: string, ru: string) => (lang === "ru" ? ru : kk);
   const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
   const bank = new Map((await getBank()).map((q) => [q.id, q]));
   const settings = await getSettings();
@@ -68,7 +71,7 @@ export async function POST(req: Request) {
     .filter((s) => secStats.has(s.id))
     .map((s) => {
       const st = secStats.get(s.id)!;
-      return { id: s.id, name: s.name, correct: st.correct, total: st.total, percent: Math.round((st.correct / st.total) * 100) };
+      return { id: s.id, name: T(s.name, s.nameRu), correct: st.correct, total: st.total, percent: Math.round((st.correct / st.total) * 100) };
     });
   const topics = [...topicStats.values()];
 
@@ -77,18 +80,23 @@ export async function POST(req: Request) {
     if (s.percent < 70) {
       const weak = topics.filter((t) => t.section === s.id && t.correct < t.total).map((t) => t.topic);
       recommendations.push(
-        `${s.name} (${s.percent}%): ${sectionOf(att.g, s.id)!.tip}${weak.length ? ` Қайталайтын тақырыптар: ${[...new Set(weak)].join(", ")}.` : ""}`,
+        `${s.name} (${s.percent}%): ${T(sectionOf(att.g, s.id)!.tip, sectionOf(att.g, s.id)!.tipRu)}${weak.length ? ` ${T("Қайталайтын тақырыптар", "Темы для повторения")}: ${[...new Set(weak)].join(", ")}.` : ""}`,
       );
     }
   }
-  if (unanswered > 0) recommendations.push(`${unanswered} сұраққа жауап берілмеді. Алдымен сенімді сұрақтарға жауап беріп, қиындарына кейін оралыңыз.`);
-  if (recommendations.length === 0) recommendations.push("Өте жақсы нәтиже! Деңгейіңізді сақтау үшін келесі нұсқаларды орындаңыз.");
+  if (unanswered > 0)
+    recommendations.push(T(
+      `${unanswered} сұраққа жауап берілмеді. Алдымен сенімді сұрақтарға жауап беріп, қиындарына кейін оралыңыз.`,
+      `Без ответа осталось вопросов: ${unanswered}. Сначала отвечайте на вопросы, в которых уверены, к трудным возвращайтесь позже.`,
+    ));
+  if (recommendations.length === 0) recommendations.push(T("Өте жақсы нәтиже! Деңгейіңізді сақтау үшін келесі нұсқаларды орындаңыз.", "Отличный результат! Чтобы сохранить уровень, выполните следующие варианты."));
 
+  // Кестеге қазақша жазылады (мұғалім панелі үшін), оқушыға өз тілінде қайтарылады
   const modeName = MODES.find((m) => m.id === att.m)!.name;
-  const testTitle = `${att.g}-сынып, ${att.v}-нұсқа: ${VARIANT_TITLES[att.v]}`;
+  const testTitle = storedTitle(att.g, att.v, lang);
   const scopeName = att.sc === "all" ? "Толық тест" : sectionOf(att.g, att.sc)?.name || att.sc;
   const date = formatDate(new Date(now));
-  const sectionsText = sections.map((s) => `${s.name}: ${s.correct}/${s.total} (${s.percent}%)`).join("; ");
+  const sectionsText = sections.map((s) => `${sectionOf(att.g, s.id)!.name}: ${s.correct}/${s.total} (${s.percent}%)`).join("; ");
   const topicsText = topics.map((t) => `${sectionOf(att.g, t.section)?.short || t.section} — ${t.topic}: ${t.correct}/${t.total}`).join("; ");
 
   let saved: TestResult["saved"] = "ok";
@@ -101,14 +109,16 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     saved = "error";
-    saveError = "Нәтиже кестеге сақталмады. Мұғаліміңізге хабарлаңыз.";
+    saveError = T("Нәтиже кестеге сақталмады. Мұғаліміңізге хабарлаңыз.", "Результат не сохранился в таблицу. Сообщите учителю.");
     console.error("Нәтижені сақтау қатесі:", (e as Error).message);
   }
 
   const answersHidden = att.m === "final" && !settings.grades[String(att.g) as "4" | "9"].finalShowAnswers;
   const result: TestResult = {
-    attemptId: att.aid, studentId: att.sid, name: att.n, className: att.c, grade: att.g, variant: att.v, testTitle,
-    mode: att.m, modeName, scopeName, correct, wrong, unanswered, total, score, maxScore, percent, timeSpentSec, date,
+    attemptId: att.aid, studentId: att.sid, name: att.n, className: att.c, grade: att.g, variant: att.v,
+    testTitle: displayTitle(att.g, att.v, lang), mode: att.m,
+    modeName: T(modeName, MODES_RU[att.m].name),
+    scopeName: att.sc === "all" ? T("Толық тест", "Полный тест") : T(scopeName, sectionOf(att.g, att.sc)?.nameRu || att.sc), correct, wrong, unanswered, total, score, maxScore, percent, timeSpentSec, date,
     sections, topics, recommendations, answersHidden, saved, saveError,
     review: answersHidden
       ? review.map((r) => ({ ...r, correctAnswer: null, explanation: "" }))

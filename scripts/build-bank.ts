@@ -17,11 +17,15 @@
  *   > түсіндірме
  *   = 250+175           ← (міндетті емес) математикалық тексеру өрнегі
  *   ! source: official | дереккөзі   ← (міндетті емес)
+ *
+ * Орыс сыныптарына арналған нұсқалар: content/gradeX/ru/vNN.txt (сол пішім, тек орысша).
+ * 9-сыныптың орысша файлында «@reuse-reading» жолы оқу сауаттылығының үш тілдегі бөлімін
+ * (қазақ/орыс/ағылшын мәтіндері — спецификация бойынша бәріне ортақ) сол нөмірлі қазақша нұсқадан алады.
  */
 import { promises as fs } from "fs";
 import path from "path";
 import { sectionOf, VARIANT_TITLES } from "../src/lib/sections";
-import type { Difficulty, Grade, Passage, Question, VariantFile } from "../src/lib/types";
+import type { Difficulty, Grade, Lang, Passage, Question, VariantFile } from "../src/lib/types";
 import { optionNumber } from "../src/lib/validate";
 
 /**
@@ -51,8 +55,8 @@ function arrange(id: string, options: string[], correct: number): { options: str
 const ROOT = path.join(__dirname, "..");
 const DIFF: Record<string, Difficulty> = { e: "easy", m: "medium", h: "hard", easy: "easy", medium: "medium", hard: "hard" };
 
-function parse(grade: Grade, variant: number, src: string, file: string): VariantFile {
-  const pfx = `G${grade}-V${String(variant).padStart(2, "0")}`;
+function parse(grade: Grade, variant: number, src: string, file: string, lang: Lang = "kk", base?: VariantFile): VariantFile {
+  const pfx = `G${grade}-V${String(variant).padStart(2, "0")}${lang === "ru" ? "-RU" : ""}`;
   const lines = src.replace(/\r/g, "").split("\n");
   const passages: Passage[] = [];
   const questions: Question[] = [];
@@ -64,6 +68,20 @@ function parse(grade: Grade, variant: number, src: string, file: string): Varian
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim() || line.startsWith("//")) {
+      i++;
+      continue;
+    }
+    if (line.trim() === "@reuse-reading") {
+      if (!base) fail("@reuse-reading: сол нөмірлі қазақша нұсқа табылмады");
+      const readIds = new Set(["read-kk", "read-ru", "read-en"]);
+      const qs = base!.questions.filter((q) => readIds.has(q.section));
+      const pids = new Set(qs.map((q) => q.passageId));
+      const remap = (id?: string) => (id ? id.replace(/^G\d-V\d{2}/, pfx) : id);
+      for (const p of base!.passages) if (pids.has(p.id)) passages.push({ ...p, id: remap(p.id)! });
+      for (const q of qs) {
+        const qid = `${pfx}-Q${String(questions.length + 1).padStart(3, "0")}`;
+        questions.push({ ...q, id: qid, passageId: remap(q.passageId), lang: "ru", sourceRef: q.sourceRef });
+      }
       i++;
       continue;
     }
@@ -122,12 +140,13 @@ function parse(grade: Grade, variant: number, src: string, file: string): Varian
         question: text.join("\n").trim(), options: arr.options, correctAnswer: arr.correct, explanation, points: 1,
         ...(pcode ? { passageId: `${pfx}-P-${pcode}` } : {}),
         source, ...(sourceRef ? { sourceRef } : {}), ...(calc ? { calc } : {}),
+        ...(lang === "ru" ? { lang } : {}),
       });
       continue;
     }
     fail(`түсініксіз жол: ${line}`);
   }
-  return { grade, variant, title: VARIANT_TITLES[variant], focus, passages, questions };
+  return { grade, variant, title: VARIANT_TITLES[variant], ...(lang === "ru" ? { lang } : {}), focus, passages, questions };
 }
 
 async function main() {
@@ -137,13 +156,25 @@ async function main() {
   for (const grade of [4, 9] as Grade[]) {
     const dir = path.join(ROOT, "content", `grade${grade}`);
     const files = (await fs.readdir(dir).catch(() => [])).filter((f) => /^v\d{2}\.txt$/.test(f)).sort();
+    const kk = new Map<number, VariantFile>();
     for (const f of files) {
       const variant = Number(f.slice(1, 3));
       const vf = parse(grade, variant, await fs.readFile(path.join(dir, f), "utf8"), `content/grade${grade}/${f}`);
+      kk.set(variant, vf);
       const name = `grade${grade}_variant${String(variant).padStart(2, "0")}`;
       await fs.writeFile(path.join(outDir, `${name}.json`), JSON.stringify(vf, null, 2) + "\n");
       built.push(name);
       console.log(`${name}.json — ${vf.questions.length} сұрақ, ${vf.passages.length} мәтін/контекст`);
+    }
+    const ruDir = path.join(dir, "ru");
+    const ruFiles = (await fs.readdir(ruDir).catch(() => [])).filter((f) => /^v\d{2}\.txt$/.test(f)).sort();
+    for (const f of ruFiles) {
+      const variant = Number(f.slice(1, 3));
+      const vf = parse(grade, variant, await fs.readFile(path.join(ruDir, f), "utf8"), `content/grade${grade}/ru/${f}`, "ru", kk.get(variant));
+      const name = `grade${grade}_variant${String(variant).padStart(2, "0")}_ru`;
+      await fs.writeFile(path.join(outDir, `${name}.json`), JSON.stringify(vf, null, 2) + "\n");
+      built.push(name);
+      console.log(`${name}.json — ${vf.questions.length} сұрақ (орыс), ${vf.passages.length} мәтін/контекст`);
     }
   }
   const idx =

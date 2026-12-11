@@ -1,7 +1,7 @@
 "use client";
 import RichText from "@/components/RichText";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { LETTERS, type Passage, type Question } from "@/lib/types";
+import { LETTERS, publishKey, type Lang, type Passage, type Question } from "@/lib/types";
 import { SECTIONS, VARIANT_TITLES } from "@/lib/sections";
 
 type Q = Question & { builtin: boolean };
@@ -18,6 +18,7 @@ const DIFF: Record<string, string> = { easy: "жеңіл", medium: "орташа
 export default function QuestionsPage() {
   const [grade, setGrade] = useState<4 | 9>(4);
   const [variant, setVariant] = useState(1);
+  const [lang, setLang] = useState<Lang>("kk");
   const [data, setData] = useState<Data | null>(null);
   const [err, setErr] = useState("");
   const [edit, setEdit] = useState<Partial<Q> | null>(null);
@@ -26,17 +27,17 @@ export default function QuestionsPage() {
 
   const load = useCallback(() => {
     setErr("");
-    fetch(`/api/teacher/questions?grade=${grade}&variant=${variant}`, { cache: "no-store" })
+    fetch(`/api/teacher/questions?grade=${grade}&variant=${variant}&lang=${lang}`, { cache: "no-store" })
       .then(async (r) => {
         const d = await r.json();
         if (!r.ok) throw new Error(d.error);
         setData(d);
       })
       .catch((e) => setErr(e.message));
-  }, [grade, variant]);
+  }, [grade, variant, lang]);
   useEffect(load, [load]);
 
-  const key = `${grade}-${variant}`;
+  const key = publishKey(grade, variant, lang);
   const published = Boolean(data?.published[key]);
   const pmap = useMemo(() => new Map(data?.passages.map((p) => [p.id, p]) || []), [data]);
   const list = (data?.questions || []).filter((q) => !sec || q.section === sec);
@@ -67,12 +68,15 @@ export default function QuestionsPage() {
           {data && <p className="text-sm text-slate-500">Барлығы {data.totals.all} сұрақ · тексеру қатесі: {data.totals.issues} · қайталану: {data.totals.duplicates}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
+          <select className="input w-auto" value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Тест тілі">
+            <option value="kk">Қазақ сыныптары</option><option value="ru">Орыс сыныптары</option>
+          </select>
           <select className="input w-auto" value={grade} onChange={(e) => setGrade(Number(e.target.value) as 4 | 9)}>
             <option value={4}>4-сынып</option><option value={9}>9-сынып</option>
           </select>
           <select className="input w-auto" value={variant} onChange={(e) => setVariant(Number(e.target.value))}>
             {Array.from({ length: 10 }, (_, i) => (
-              <option key={i} value={i + 1}>{i + 1}-нұсқа ({data?.counts[`${grade}-${i + 1}`] || 0} сұрақ){data?.published[`${grade}-${i + 1}`] ? " ✓" : ""}</option>
+              <option key={i} value={i + 1}>{i + 1}-нұсқа ({data?.counts[publishKey(grade, i + 1, lang)] || 0} сұрақ){data?.published[publishKey(grade, i + 1, lang)] ? " ✓" : ""}</option>
             ))}
           </select>
           <select className="input w-auto" value={sec} onChange={(e) => setSec(e.target.value)}>
@@ -84,12 +88,12 @@ export default function QuestionsPage() {
 
       <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
-          <div className="font-bold">{grade}-сынып, {variant}-нұсқа: {VARIANT_TITLES[variant]}</div>
+          <div className="font-bold">{grade}-сынып, {variant}-нұсқа: {VARIANT_TITLES[variant]}{lang === "ru" ? " (орыс тілінде)" : ""}</div>
           <div className="text-sm text-slate-500">{published ? "Оқушыларға жарияланған" : "Жасырын — оқушылар көрмейді"}. Жарияламас бұрын барлық сұрақты қарап шығыңыз.</div>
         </div>
         <div className="flex flex-wrap gap-2">
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> Дұрыс жауаптарды көрсету</label>
-          <button className="btn-ghost" onClick={() => setEdit({ grade, variant, section: sec || SECTIONS.find((s) => s.grade === grade)!.id, options: ["", "", "", ""], correctAnswer: 0, difficulty: "medium", points: 1, source: "authored" })}>+ Жаңа сұрақ</button>
+          <button className="btn-ghost" onClick={() => setEdit({ grade, variant, lang, section: sec || SECTIONS.find((s) => s.grade === grade)!.id, options: ["", "", "", ""], correctAnswer: 0, difficulty: "medium", points: 1, source: "authored" })}>+ Жаңа сұрақ</button>
           <button className={published ? "btn-danger" : "btn-primary"} onClick={togglePublish} disabled={!data || data.questions.length === 0}>{published ? "Жасыру" : "Жариялау"}</button>
         </div>
       </div>
