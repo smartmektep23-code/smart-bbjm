@@ -22,7 +22,7 @@ interface Config {
 
 export default function StartPage() {
   const router = useRouter();
-  const { lang, t } = useLang();
+  const { lang, setLang, t } = useLang();
   const [cfg, setCfg] = useState<Config | null>(null);
   const [loadErr, setLoadErr] = useState("");
   const [name, setName] = useState("");
@@ -89,19 +89,37 @@ export default function StartPage() {
     <div className="mx-auto max-w-4xl animate-fade-up">
       <h1 className="text-3xl font-black tracking-tight">{t("Тест нұсқалары", "Варианты теста")}</h1>
       <p className="mt-1 text-slate-500">{t("Мәліметтеріңізді толтырып, нұсқа мен режимді таңдаңыз.", "Заполните данные, выберите вариант и режим.")}</p>
-      <p className="mt-2 text-sm text-indigo-700 dark:text-indigo-300">
-        {t("Тест тілі: қазақша. Орыс сыныптары үшін жоғарыдағы «РУС» батырмасын басыңыз.", "Язык теста: русский. Для казахских классов нажмите «ҚАЗ» вверху.")}
-      </p>
       {loadErr && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{loadErr}</p>}
 
       <form onSubmit={submit} className="mt-6 space-y-6">
+        <div className="card p-5">
+          <div className="label">1. Тестілеу тілі / Язык тестирования</div>
+          <div className="mt-2 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Тестілеу тілі / Язык тестирования">
+            {([
+              ["kk", "Қазақ тілінде", "4А, 4Ә, 4Б, 9А, 9Ә, 9Б (қазақ сыныптары)"],
+              ["ru", "На русском языке", "4А, 4Б, 9А, 9Б (русские классы)"],
+            ] as const).map(([l, title, sub]) => (
+              <button
+                key={l}
+                type="button"
+                role="radio"
+                aria-checked={lang === l}
+                onClick={() => setLang(l)}
+                className={`rounded-xl border-2 p-4 text-left transition ${lang === l ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-500/10" : "border-slate-200 hover:border-indigo-300 dark:border-slate-700"}`}
+              >
+                <div className="text-lg font-bold">{title}</div>
+                <div className="text-xs text-slate-500">{sub}</div>
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="card grid gap-4 p-5 sm:grid-cols-3">
           <div className="sm:col-span-3">
-            <label className="label" htmlFor="name">{t("1. Аты-жөні", "1. Фамилия и имя")}</label>
+            <label className="label" htmlFor="name">{t("2. Аты-жөні", "2. Фамилия и имя")}</label>
             <input id="name" className="input" placeholder={t("Мысалы: Сәрсенов Әли", "Например: Иванов Артём")} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
           </div>
           <div>
-            <label className="label" htmlFor="cls">{t("2. Сыныбы", "2. Класс")}</label>
+            <label className="label" htmlFor="cls">{t("3. Сыныбы", "3. Класс")}</label>
             <select id="cls" className="input" value={className} onChange={(e) => setClassName(e.target.value)}>
               <option value="">{t("Таңдаңыз", "Выберите")}</option>
               {classesOf(lang).map((c) => <option key={c} value={c}>{c}</option>)}
@@ -115,7 +133,7 @@ export default function StartPage() {
         </div>
 
         <div className="card p-5">
-          <div className="label">{t("3. Тест нұсқасы", "3. Вариант теста")} {grade ? t(`(${grade}-сынып)`, `(${grade} класс)`) : ""}</div>
+          <div className="label">{t("4. Тест нұсқасы", "4. Вариант теста")} {grade ? t(`(${grade}-сынып)`, `(${grade} класс)`) : ""}</div>
           {!grade ? (
             <p className="text-sm text-slate-400">{t("Алдымен сыныпты таңдаңыз.", "Сначала выберите класс.")}</p>
           ) : (
