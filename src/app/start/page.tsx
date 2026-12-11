@@ -109,6 +109,12 @@ export default function StartPage() {
           {!grade ? (
             <p className="text-sm text-slate-400">Алдымен сыныпты таңдаңыз.</p>
           ) : (
+            <>
+            {variants.length > 0 && !variants.some((v) => v.available) && (
+              <p className="mb-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+                Бұл сыныпқа әзірге бірде-бір нұсқа жарияланбаған. Мұғалім панеліндегі «Сұрақтар базасы» бетінде нұсқаны таңдап, «Жариялау» батырмасын басқаннан кейін ғана оны таңдауға болады.
+              </p>
+            )}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               {variants.map((v) => (
                 <button
@@ -128,6 +134,7 @@ export default function StartPage() {
                 </button>
               ))}
             </div>
+            </>
           )}
         </div>
 
