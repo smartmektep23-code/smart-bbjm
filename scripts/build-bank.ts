@@ -116,9 +116,9 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
       let fixed = false;
       while (i < lines.length && !lines[i].startsWith("@q") && !lines[i].startsWith("@passage")) {
         const l = lines[i];
-        const opt = /^([A-D])\)\s*(.*)$/.exec(l);
+        const opt = /^([A-E])\)\s*(.*)$/.exec(l);
         if (opt) options.push(opt[2].trim());
-        else if (/^\*\s*[A-D]\s*$/.test(l)) correct = "ABCD".indexOf(l.replace("*", "").trim());
+        else if (/^\*\s*[A-E]\s*$/.test(l)) correct = "ABCDE".indexOf(l.replace("*", "").trim());
         else if (l.startsWith(">")) explanation += (explanation ? " " : "") + l.slice(1).trim();
         else if (l.startsWith("=")) calc = l.slice(1).trim();
         else if (l.trim() === "~fixed") fixed = true;
@@ -132,7 +132,7 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
       }
       const n = questions.length + 1;
       const qid = `${pfx}-Q${String(n).padStart(3, "0")}`;
-      if (options.length !== 4 || correct < 0) fail(`${qid}: 4 нұсқа және дұрыс жауап (* X) қажет`);
+      if ((options.length !== 4 && options.length !== 5) || correct < 0) fail(`${qid}: 4 немесе 5 нұсқа және дұрыс жауап (* X) қажет`);
       const arr = fixed ? { options, correct } : arrange(qid, options, correct);
       questions.push({
         id: qid,

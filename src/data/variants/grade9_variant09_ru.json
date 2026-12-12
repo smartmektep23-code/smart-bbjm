@@ -6,24 +6,6 @@
   "focus": "Смешанный тест: повторительный вариант, объединяющий основные темы всех разделов",
   "passages": [
     {
-      "id": "G9-V09-RU-P-KK",
-      "title": "Абай – ойшыл ақын",
-      "text": "Абай Құнанбайұлы 1845 жылы Шыңғыстау баурайында дүниеге келген. Ол алдымен ауыл молдасынан, кейін Семейдегі Ахмет Риза медресесінде оқыды. Медреседе жүріп, ол араб, парсы тілдерін меңгеріп, Шығыс ақындарын – Фирдоусиді, Низамиді, Науаиді оқыды. Кейін орыс тілін үйреніп, Пушкин, Лермонтов, Крылов шығармаларымен танысты.\nАбай – қазақтың жазба әдебиетінің негізін салушылардың бірі. Ол өлеңдерінде халықты еңбекке, білімге, адалдыққа шақырды, ал жалқаулықты, мақтаншақтықты, өсекті сынады. Оның қырық бес қара сөзі – адамгершілік, тәрбие, қоғам туралы терең ойлардың жинағы.\nАбай аудармашы әрі сазгер де болды. Ол Пушкиннің «Евгений Онегин» романынан үзінділерді аударып, оларға ән шығарды. «Татьянаның хаты» әні ел арасына кең тарады.\nМенің ойымша, Абайдың «Адам бол!» деген қағидасы бүгін де әр жасөспірімнің өмірлік ұстанымы болуға лайық.\n\n| Шығармашылық саласы | Мысал |\n| Өлең | «Ғылым таппай мақтанба» |\n| Қара сөз | қырық бес қара сөз |\n| Аударма | «Евгений Онегин» романынан үзінділер |\n| Ән | «Көзімнің қарасы», «Татьянаның хаты» |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V09-RU-P-RU",
-      "title": "Байконур – звёздная гавань",
-      "text": "В степях Кызылординской области находится космодром Байконур – первый и один из крупнейших космодромов мира. Место для него выбрали в 1950-х годах: обширная малонаселённая степь позволяла безопасно запускать ракеты, а большое количество ясных дней было удобно для наблюдений.\nИменно отсюда 4 октября 1957 года стартовал первый искусственный спутник Земли, а 12 апреля 1961 года – корабль «Восток» с Юрием Гагариным, первым человеком в космосе. С тех пор Байконур называют «звёздной гаванью».\nДля Казахстана Байконур – особое место. Отсюда отправлялись в космос и казахстанские космонавты.\n| Космонавт | Год первого полёта |\n| Тохтар Аубакиров | 1991 |\n| Талгат Мусабаев | 1994 |\n| Айдын Аимбетов | 2015 |\nСегодня Казахстан развивает собственную космическую отрасль: у страны есть спутники связи и спутники для наблюдения за Землёй. По-моему, история Байконура доказывает, что большие мечты начинаются с самых смелых шагов.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-P-EN",
-      "title": "An Email about Nauryz",
-      "text": "Hi Emily,\nThanks for your email! You asked me about our biggest spring holiday, so here it is. Nauryz is celebrated on 21–23 March, around the spring equinox, when day and night are almost the same length. For us it's the beginning of a new year in nature.\nThe main dish is Nauryz kozhe. It's a special soup made from seven ingredients, for example water, meat, salt, milk, wheat, rice and millet. The number seven is important: people say it brings good luck. My grandmother makes a huge pot and invites all the neighbours. Before Nauryz, people clean their houses, pay back debts and forgive old arguments.\nIn our town there's a big festival in the main square. Young people play on an altybakan – a traditional wooden swing – and sing songs. Last year I took part in a dombra concert, and I was so nervous that my hands were shaking! But everything went well.\nWhat spring festivals do you have in England? Write back soon!\nBest wishes,\nAruzhan",
-      "lang": "en"
-    },
-    {
       "id": "G9-V09-RU-P-PH1",
       "title": "Камень с моста",
       "text": "Ученик отпустил камень с моста в воду без начальной скорости и по секундомеру определил, что камень упал в воду через 2 с. Сопротивлением воздуха пренебречь, g = 10 м/с². Масса камня 0,5 кг.",
@@ -77,697 +59,6 @@
       "id": "G9-V09-RU-Q001",
       "grade": 9,
       "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша Абай қай жылы дүниеге келген?",
-      "options": [
-        "1834 жылы",
-        "1845 жылы",
-        "1856 жылы",
-        "1904 жылы"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде: «Абай Құнанбайұлы 1845 жылы Шыңғыстау баурайында дүниеге келген».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q002",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Абай медреседе оқып жүргенде қай ақындардың шығармаларын оқыды?",
-      "options": [
-        "Пушкин, Лермонтов, Крылов",
-        "Шекспир, Гёте, Байрон",
-        "Махамбет, Бұқар жырау, Шортанбай",
-        "Фирдоуси, Низами, Науаи"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Мәтінде: медреседе ол «Шығыс ақындарын – Фирдоусиді, Низамиді, Науаиді оқыды». Орыс ақындарымен кейін танысты.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q003",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Кесте бойынша Абайдың қара сөздері нешеу?",
-      "options": [
-        "Қырық бес",
-        "Он бес",
-        "Отыз",
-        "Елу"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Кестеде: «Қара сөз – қырық бес қара сөз».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q004",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Негізгі ойды анықтау",
-      "objective": "5.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі ойы қандай?",
-      "options": [
-        "Абай тек медреседе оқыды",
-        "Абай – білімді, сан қырлы тұлға: ақын, ойшыл, аудармашы, сазгер; оның мұрасы бүгін де өзекті",
-        "Абай орыс тілін білмеді",
-        "Абай тек ән шығарды"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтін Абайдың білім алуын, ақындық, ойшылдық, аудармашылық және сазгерлік қырларын, мұрасының бүгінгі мәнін баяндайды.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q005",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Тілдік құралдар",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "«Жазба әдебиетінің негізін салушылардың бірі» тіркесінің мағынасы қандай?",
-      "options": [
-        "Кітап сататын адам",
-        "Әдебиетті тек оқыған адам",
-        "Әдебиетті алғаш бастап, дамуына жол ашқан адамдардың бірі",
-        "Әдебиетті сынаған адам"
-      ],
-      "correctAnswer": 2,
-      "explanation": "«Негізін салушы» – бір істі бастаған, іргетасын қалаған адам.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q006",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Себеп-салдар байланысы",
-      "objective": "8.2.6.1",
-      "difficulty": "medium",
-      "question": "Абай Пушкиннің шығармасын аудара алуының басты себебі неде?",
-      "options": [
-        "Ол парсы тілін білген",
-        "Оны медреседе Пушкинді аударуға үйреткен",
-        "Ол Ресейде туған",
-        "Ол орыс тілін үйреніп, орыс әдебиетімен танысқан"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Мәтінде: «Кейін орыс тілін үйреніп, Пушкин, Лермонтов, Крылов шығармаларымен танысты».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q007",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "7.2.4.1",
-      "difficulty": "medium",
-      "question": "Мәтін бойынша Абай өлеңдерінде қандай мінездерді сынады?",
-      "options": [
-        "Жалқаулықты, мақтаншақтықты, өсекті",
-        "Білімге құштарлықты",
-        "Қонақжайлылықты",
-        "Еңбекқорлық пен адалдықты"
-      ],
-      "correctAnswer": 0,
-      "explanation": "«...ал жалқаулықты, мақтаншақтықты, өсекті сынады». Еңбек, білім, адалдыққа ол шақырды.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q008",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін құрылымы",
-      "objective": "7.2.6.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің үшінші азат жолына қай тақырып сәйкес келеді?",
-      "options": [
-        "Абайдың медреседегі ұстаздары",
-        "Абай – аудармашы әрі сазгер",
-        "Абайдың балалық шағы",
-        "Абайдың қара сөздері"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Үшінші азат жолда Абайдың «Евгений Онегин» романынан аударма жасап, оған ән шығарғаны айтылады.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q009",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Аралас мәтіндерді салыстыру",
-      "objective": "8.2.1.1",
-      "difficulty": "hard",
-      "question": "Абайдың қай шығармасы туралы мәлімет мәтінде жоқ, тек кестеде берілген?",
-      "options": [
-        "«Татьянаның хаты»",
-        "Қырық бес қара сөз",
-        "«Көзімнің қарасы»",
-        "«Евгений Онегин» романынан үзінділер"
-      ],
-      "correctAnswer": 2,
-      "explanation": "«Татьянаның хаты», қара сөздер және «Евгений Онегин» аудармасы мәтінде де аталады, ал «Көзімнің қарасы» әні тек кестеде бар.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q010",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтінді өмірмен байланыстыру",
-      "objective": "9.2.5.1",
-      "difficulty": "hard",
-      "question": "Мәтіндегі Абай идеяларына сүйенсек, «Адам бол!» қағидасына қай әрекет сай келеді?",
-      "options": [
-        "Еңбек етіп, білім алып, адал болу",
-        "Жетістігімен мақтану",
-        "Жалқаулық танытып, жұмысты басқаға қалдыру",
-        "Басқалардың артынан өсек айту"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Абай халықты «еңбекке, білімге, адалдыққа шақырды», ал өсекті, мақтаншақтықты, жалқаулықты сынады.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q011",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Когда был запущен первый искусственный спутник Земли?",
-      "options": [
-        "В 1991 году",
-        "В 2015 году",
-        "12 апреля 1961 года",
-        "4 октября 1957 года"
-      ],
-      "correctAnswer": 3,
-      "explanation": "В тексте: «4 октября 1957 года стартовал первый искусственный спутник Земли».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q012",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "В какой области находится Байконур?",
-      "options": [
-        "В Алматинской",
-        "В Карагандинской",
-        "В Кызылординской",
-        "В Восточно-Казахстанской"
-      ],
-      "correctAnswer": 2,
-      "explanation": "«В степях Кызылординской области находится космодром Байконур».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q013",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Работа с таблицей",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "Кто из казахстанских космонавтов, указанных в таблице, полетел в космос первым?",
-      "options": [
-        "Талгат Мусабаев",
-        "Тохтар Аубакиров",
-        "Айдын Аимбетов",
-        "Юрий Гагарин"
-      ],
-      "correctAnswer": 1,
-      "explanation": "В таблице самый ранний год – 1991, Тохтар Аубакиров. Гагарин – не казахстанский космонавт.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q014",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Работа с данными",
-      "objective": "8.3.8.1",
-      "difficulty": "medium",
-      "question": "Сколько лет прошло между полётом Гагарина и первым полётом Тохтара Аубакирова?",
-      "options": [
-        "24 года",
-        "30 лет",
-        "34 года",
-        "54 года"
-      ],
-      "correctAnswer": 1,
-      "explanation": "1991 − 1961 = 30 лет.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "calc": "1991-1961",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q015",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Гагарин родился на Байконуре",
-        "Байконур – место отдыха туристов",
-        "Казахстан не участвует в освоении космоса",
-        "Байконур – космодром, с которого началась история космонавтики и который важен для Казахстана"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Текст рассказывает о первых стартах с Байконура, о казахстанских космонавтах и о космической отрасли страны.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q016",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Значение выражения",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему Байконур называют «звёздной гаванью»?",
-      "options": [
-        "Там живут астрономы",
-        "Там много звёзд на небе",
-        "Это место, откуда корабли отправляются к звёздам, как суда из морской гавани",
-        "Там есть морской порт"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Метафора сравнивает космодром с гаванью – местом, откуда отправляются в путь корабли.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q017",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Скрытая информация",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему для космодрома выбрали именно казахстанскую степь?",
-      "options": [
-        "Там высокие горы",
-        "Обширная малонаселённая степь позволяла безопасно запускать ракеты, а ясных дней там много",
-        "Там самый холодный климат",
-        "Там много городов"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Ответ прямо следует из первого абзаца текста.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q018",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Стиль текста",
-      "objective": "9.3.2.1",
-      "difficulty": "medium",
-      "question": "К какому стилю относится текст?",
-      "options": [
-        "Публицистическому с элементами научно-популярного",
-        "Художественному",
-        "Официально-деловому",
-        "Разговорному"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Текст сообщает факты (даты, таблица), но в конце автор выражает собственную оценку – это признак публицистики.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q019",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Сопоставление информации",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Какое утверждение противоречит тексту?",
-      "options": [
-        "Талгат Мусабаев впервые полетел в 1994 году",
-        "У Казахстана есть спутники связи",
-        "Гагарин стартовал с Байконура",
-        "Байконур находится в Восточно-Казахстанской области"
-      ],
-      "correctAnswer": 3,
-      "explanation": "В тексте сказано, что Байконур – «в степях Кызылординской области».",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q020",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Какую мысль автор выражает в последнем предложении?",
-      "options": [
-        "Космос – занятие только для учёных",
-        "История Байконура закончилась",
-        "Мечтать бесполезно",
-        "Большие достижения начинаются со смелых решений и шагов"
-      ],
-      "correctAnswer": 3,
-      "explanation": "«...большие мечты начинаются с самых смелых шагов» – автор связывает историю космодрома с готовностью к смелым поступкам.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q021",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "When is Nauryz celebrated?",
-      "options": [
-        "21–23 March",
-        "1 January",
-        "1 May",
-        "16 December"
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"Nauryz is celebrated on 21–23 March\".",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q022",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "How many ingredients are in Nauryz kozhe?",
-      "options": [
-        "Nine",
-        "Seven",
-        "Five",
-        "Six"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"a special soup made from seven ingredients\".",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q023",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Word meaning",
-      "objective": "5.4.5.1",
-      "difficulty": "easy",
-      "question": "What is an altybakan?",
-      "options": [
-        "A dance",
-        "A soup",
-        "A traditional wooden swing",
-        "A musical instrument"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"an altybakan – a traditional wooden swing\".",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q024",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main purpose",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "Why did Aruzhan write this email?",
-      "options": [
-        "To complain about her grandmother",
-        "To ask for help with a concert",
-        "To invite Emily to Kazakhstan",
-        "To answer Emily's question about a spring holiday in Kazakhstan"
-      ],
-      "correctAnswer": 3,
-      "explanation": "\"You asked me about our biggest spring holiday, so here it is.\"",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q025",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Detail",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "What do people do before Nauryz, according to Aruzhan?",
-      "options": [
-        "Clean their houses, pay back debts and forgive old arguments",
-        "Travel abroad",
-        "Plant trees",
-        "Buy new cars"
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"Before Nauryz, people clean their houses, pay back debts and forgive old arguments.\"",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q026",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Implied meaning",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "Why is the number seven used in Nauryz kozhe?",
-      "options": [
-        "Seven people eat it",
-        "People believe it brings good luck",
-        "It is cooked for seven days",
-        "It costs seven hundred tenge"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"The number seven is important: people say it brings good luck.\"",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q027",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Writer's feelings",
-      "objective": "9.4.6.1",
-      "difficulty": "medium",
-      "question": "How did Aruzhan feel before the dombra concert?",
-      "options": [
-        "Bored",
-        "Angry",
-        "Very nervous",
-        "Sleepy"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"I was so nervous that my hands were shaking!\"",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q028",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does \"equinox\" mean in this email?",
-      "options": [
-        "The longest day of the year",
-        "A traditional dish",
-        "A day when it snows",
-        "A time when day and night are almost the same length"
-      ],
-      "correctAnswer": 3,
-      "explanation": "The writer explains it: \"around the spring equinox, when day and night are almost the same length\".",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q029",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement is NOT true according to the email?",
-      "options": [
-        "Aruzhan's concert went badly",
-        "Nauryz marks the beginning of a new year in nature",
-        "Aruzhan's grandmother invites the neighbours",
-        "There is a festival in the main square"
-      ],
-      "correctAnswer": 0,
-      "explanation": "She was nervous, but \"everything went well\".",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q030",
-      "grade": 9,
-      "variant": 9,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Text type",
-      "objective": "9.4.4.1",
-      "difficulty": "hard",
-      "question": "Which feature shows that this is an informal email to a friend?",
-      "options": [
-        "It uses only formal words",
-        "It gives a list of rules",
-        "It uses a friendly greeting, contractions like \"it's\" and \"there's\", and ends with \"Write back soon!\"",
-        "It has a table of data"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The greeting \"Hi Emily\", contractions, exclamations and \"Write back soon!\" are typical of informal emails.",
-      "points": 1,
-      "passageId": "G9-V09-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V09-RU-Q031",
-      "grade": 9,
-      "variant": 9,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Степень с целым показателем",
@@ -788,7 +79,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q032",
+      "id": "G9-V09-RU-Q002",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -798,19 +89,19 @@
       "difficulty": "easy",
       "question": "Решите неравенство: 5 − 2x ≥ −3",
       "options": [
-        "x ≤ 4",
         "x ≤ −4",
         "x ≥ −1",
-        "x ≥ 4"
+        "x ≥ 4",
+        "x ≤ 4"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "−2x ≥ −8. При делении на отрицательное число знак меняется: x ≤ 4.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q033",
+      "id": "G9-V09-RU-Q003",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -833,7 +124,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q034",
+      "id": "G9-V09-RU-Q004",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -856,7 +147,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q035",
+      "id": "G9-V09-RU-Q005",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -879,7 +170,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q036",
+      "id": "G9-V09-RU-Q006",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -902,7 +193,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q037",
+      "id": "G9-V09-RU-Q007",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -925,7 +216,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q038",
+      "id": "G9-V09-RU-Q008",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -948,7 +239,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q039",
+      "id": "G9-V09-RU-Q009",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -971,7 +262,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q040",
+      "id": "G9-V09-RU-Q010",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -993,7 +284,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q041",
+      "id": "G9-V09-RU-Q011",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -1005,17 +296,17 @@
       "options": [
         "[−3; 2]",
         "(−∞; −3) ∪ [2; +∞)",
-        "(−3; 2]",
-        "[2; +∞)"
+        "[2; +∞)",
+        "(−3; 2]"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Дробь равна нулю или отрицательна: числитель и знаменатель разных знаков. Методом интервалов: −3 < x ≤ 2. x = −3 не входит, так как знаменатель обращается в нуль.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q042",
+      "id": "G9-V09-RU-Q012",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -1038,7 +329,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q043",
+      "id": "G9-V09-RU-Q013",
       "grade": 9,
       "variant": 9,
       "section": "math",
@@ -1061,7 +352,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q044",
+      "id": "G9-V09-RU-Q014",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1085,7 +376,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q045",
+      "id": "G9-V09-RU-Q015",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1109,7 +400,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q046",
+      "id": "G9-V09-RU-Q016",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1133,7 +424,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q047",
+      "id": "G9-V09-RU-Q017",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1157,7 +448,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q048",
+      "id": "G9-V09-RU-Q018",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1167,12 +458,12 @@
       "difficulty": "easy",
       "question": "Как называются полюсы постоянного магнита?",
       "options": [
-        "Анод и катод",
         "Северный и южный",
-        "Положительный и отрицательный",
-        "Западный и восточный"
+        "Западный и восточный",
+        "Анод и катод",
+        "Положительный и отрицательный"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "У магнита два полюса: северный (N) и южный (S).",
       "points": 1,
       "passageId": "G9-V09-RU-P-PH2",
@@ -1180,7 +471,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q049",
+      "id": "G9-V09-RU-Q019",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1190,12 +481,12 @@
       "difficulty": "medium",
       "question": "Как можно увеличить силу притяжения электромагнита?",
       "options": [
+        "Убрать железный сердечник",
         "Отключить батарейку",
         "Уменьшить число витков",
-        "Увеличить число витков или силу тока",
-        "Убрать железный сердечник"
+        "Увеличить число витков или силу тока"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Магнитное поле электромагнита зависит от числа витков и силы тока; железный сердечник его усиливает.",
       "points": 1,
       "passageId": "G9-V09-RU-P-PH2",
@@ -1203,7 +494,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q050",
+      "id": "G9-V09-RU-Q020",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1213,12 +504,12 @@
       "difficulty": "medium",
       "question": "Как называется явление, наблюдаемое во втором опыте?",
       "options": [
-        "Электромагнитная индукция",
+        "Теплопроводность",
         "Электролиз",
         "Преломление света",
-        "Теплопроводность"
+        "Электромагнитная индукция"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "При изменении магнитного потока, пронизывающего замкнутый контур, в контуре возникает индукционный ток – электромагнитная индукция. На этом явлении основаны генераторы.",
       "points": 1,
       "passageId": "G9-V09-RU-P-PH2",
@@ -1226,7 +517,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q051",
+      "id": "G9-V09-RU-Q021",
       "grade": 9,
       "variant": 9,
       "section": "physics",
@@ -1236,12 +527,12 @@
       "difficulty": "hard",
       "question": "Что покажет гальванометр, если держать магнит внутри катушки неподвижно?",
       "options": [
-        "Ток будет идти постоянно",
-        "Ток увеличится вдвое",
+        "Тока не будет, стрелка на нуле",
         "Ток будет постоянно менять направление",
-        "Тока не будет, стрелка на нуле"
+        "Ток будет идти постоянно",
+        "Ток увеличится вдвое"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Индукционный ток возникает только при изменении магнитного потока. Если магнит неподвижен, поток не меняется.",
       "points": 1,
       "passageId": "G9-V09-RU-P-PH2",
@@ -1249,7 +540,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q052",
+      "id": "G9-V09-RU-Q022",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1259,12 +550,12 @@
       "difficulty": "easy",
       "question": "В какой группе периодической системы расположены щелочные металлы?",
       "options": [
-        "VIII группа",
-        "II группа, главная подгруппа",
+        "VII группа",
         "I группа, главная подгруппа",
-        "VII группа"
+        "VIII группа",
+        "II группа, главная подгруппа"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Li, Na, K – элементы главной подгруппы I группы, на внешнем слое у них 1 электрон.",
       "points": 1,
       "passageId": "G9-V09-RU-P-CH1",
@@ -1272,7 +563,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q053",
+      "id": "G9-V09-RU-Q023",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1283,11 +574,11 @@
       "question": "Как, судя по опыту, меняется активность щелочных металлов в группе сверху вниз?",
       "options": [
         "Сначала увеличивается, потом уменьшается",
-        "Увеличивается",
         "Уменьшается",
+        "Увеличивается",
         "Не меняется"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "В ряду Li → Na → K интенсивность реакции росла. Радиус атома увеличивается, и внешний электрон отдаётся легче.",
       "points": 1,
       "passageId": "G9-V09-RU-P-CH1",
@@ -1295,7 +586,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q054",
+      "id": "G9-V09-RU-Q024",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1305,12 +596,12 @@
       "difficulty": "medium",
       "question": "Какой газ выделяется при взаимодействии натрия с водой?",
       "options": [
-        "Водород",
         "Хлор",
         "Углекислый газ",
-        "Кислород"
+        "Кислород",
+        "Водород"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "По уравнению: 2Na + 2H₂O → 2NaOH + H₂↑. В растворе образовалась щёлочь, поэтому фенолфталеин окрасился в малиновый цвет.",
       "points": 1,
       "passageId": "G9-V09-RU-P-CH1",
@@ -1318,7 +609,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q055",
+      "id": "G9-V09-RU-Q025",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1342,7 +633,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q056",
+      "id": "G9-V09-RU-Q026",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1365,7 +656,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q057",
+      "id": "G9-V09-RU-Q027",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1388,7 +679,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q058",
+      "id": "G9-V09-RU-Q028",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1412,7 +703,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q059",
+      "id": "G9-V09-RU-Q029",
       "grade": 9,
       "variant": 9,
       "section": "chemistry",
@@ -1422,12 +713,12 @@
       "difficulty": "hard",
       "question": "Почему кремний применяется в солнечных батареях и микросхемах?",
       "options": [
+        "Он полупроводник: его проводимостью можно управлять с помощью примесей и света",
         "Это самый дешёвый металл",
         "Он проводит ток очень хорошо, как металлы",
-        "Он хорошо растворяется в воде",
-        "Он полупроводник: его проводимостью можно управлять с помощью примесей и света"
+        "Он хорошо растворяется в воде"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "У полупроводников способность проводить ток меняется в зависимости от света, температуры и примесей – на этом основана работа солнечных батарей и транзисторов.",
       "points": 1,
       "passageId": "G9-V09-RU-P-CH2",
@@ -1435,7 +726,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q060",
+      "id": "G9-V09-RU-Q030",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1458,7 +749,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q061",
+      "id": "G9-V09-RU-Q031",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1482,7 +773,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q062",
+      "id": "G9-V09-RU-Q032",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1492,12 +783,12 @@
       "difficulty": "medium",
       "question": "Каков результат митоза?",
       "options": [
-        "Одна клетка",
         "Две клетки с таким же набором хромосом, как у материнской клетки",
+        "Одна клетка",
         "Две клетки с вдвое большим числом хромосом",
         "Четыре клетки с вдвое меньшим числом хромосом"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "В тексте: «из одной клетки образуются две клетки с одинаковым набором хромосом».",
       "points": 1,
       "passageId": "G9-V09-RU-P-BI1",
@@ -1505,7 +796,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q063",
+      "id": "G9-V09-RU-Q033",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1515,12 +806,12 @@
       "difficulty": "hard",
       "question": "В чём биологическое значение мейоза?",
       "options": [
+        "Обеспечивает рост организма",
         "Помогает заживлению ран",
         "Увеличивает число хромосом",
-        "Сохраняет постоянство числа хромосом из поколения в поколение и даёт наследственное разнообразие",
-        "Обеспечивает рост организма"
+        "Сохраняет постоянство числа хромосом из поколения в поколение и даёт наследственное разнообразие"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "В гаметах 23 хромосомы, поэтому при оплодотворении в зиготе снова 46. Во время мейоза возникают новые сочетания генов.",
       "points": 1,
       "passageId": "G9-V09-RU-P-BI1",
@@ -1528,7 +819,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q064",
+      "id": "G9-V09-RU-Q034",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1538,12 +829,12 @@
       "difficulty": "easy",
       "question": "Что такое рефлекс?",
       "options": [
-        "Только обдуманное действие",
         "Выделение гормона",
         "Деление клетки",
-        "Ответная реакция организма на раздражитель при участии нервной системы"
+        "Ответная реакция организма на раздражитель при участии нервной системы",
+        "Только обдуманное действие"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Рефлекс – ответ на раздражитель, осуществляемый через нервную систему.",
       "points": 1,
       "passageId": "G9-V09-RU-P-BI2",
@@ -1551,7 +842,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q065",
+      "id": "G9-V09-RU-Q035",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1574,7 +865,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q066",
+      "id": "G9-V09-RU-Q036",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1598,7 +889,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q067",
+      "id": "G9-V09-RU-Q037",
       "grade": 9,
       "variant": 9,
       "section": "biology",
@@ -1608,12 +899,12 @@
       "difficulty": "hard",
       "question": "Почему человек, коснувшийся горячего предмета, отдёргивает руку ещё до того, как почувствует боль?",
       "options": [
+        "Руку отдёргивают гормоны",
         "Рука думает сама",
         "Боль вообще не ощущается",
-        "Рефлекторная дуга замыкается в спинном мозге: команда мышце подаётся раньше, чем сигнал дойдёт до головного мозга",
-        "Руку отдёргивают гормоны"
+        "Рефлекторная дуга замыкается в спинном мозге: команда мышце подаётся раньше, чем сигнал дойдёт до головного мозга"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Центр защитного рефлекса находится в спинном мозге, поэтому ответ очень быстрый. Ощущение боли доходит до коры головного мозга чуть позже.",
       "points": 1,
       "passageId": "G9-V09-RU-P-BI2",
@@ -1621,7 +912,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q068",
+      "id": "G9-V09-RU-Q038",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1631,12 +922,12 @@
       "difficulty": "easy",
       "question": "Почему Каспий считают озером?",
       "options": [
-        "В него не впадают реки",
         "Оно очень маленькое",
         "Его вода пресная",
-        "Оно не соединяется с Мировым океаном естественным путём"
+        "Оно не соединяется с Мировым океаном естественным путём",
+        "В него не впадают реки"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "В тексте: «Оно не соединяется с Мировым океаном естественным путём».",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE1",
@@ -1644,7 +935,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q069",
+      "id": "G9-V09-RU-Q039",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1654,12 +945,12 @@
       "difficulty": "medium",
       "question": "Какое млекопитающее, согласно тексту, живёт только в Каспии?",
       "options": [
+        "Осётр",
         "Каспийский тюлень",
         "Дельфин",
-        "Кит",
-        "Осётр"
+        "Кит"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "В тексте: «каспийский тюлень, живущий только в этом водоёме». Осётр – рыба, а не млекопитающее.",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE1",
@@ -1667,7 +958,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q070",
+      "id": "G9-V09-RU-Q040",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1677,12 +968,12 @@
       "difficulty": "medium",
       "question": "Какой биологический ресурс Каспия имеет мировое значение?",
       "options": [
-        "Коралловые рифы",
-        "Пингвины",
+        "Тропические водоросли",
         "Осетровые рыбы",
-        "Тропические водоросли"
+        "Коралловые рифы",
+        "Пингвины"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "В тексте сказано, что запасы осетровых «одни из крупнейших в мире».",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE1",
@@ -1690,7 +981,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q071",
+      "id": "G9-V09-RU-Q041",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1700,12 +991,12 @@
       "difficulty": "hard",
       "question": "Почему уровень Каспия меняется год от года?",
       "options": [
-        "Уровень никогда не меняется",
-        "Уровень зависит от баланса между водой, поступающей из рек (особенно Волги), и испарением",
         "Его вода утекает в океан",
-        "Притяжение Луны постоянно его понижает"
+        "Притяжение Луны постоянно его понижает",
+        "Уровень зависит от баланса между водой, поступающей из рек (особенно Волги), и испарением",
+        "Уровень никогда не меняется"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Каспий – бессточное озеро: вода поступает из рек, а расходуется в основном на испарение. Если воды Волги меньше или испарение больше, уровень понижается.",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE1",
@@ -1713,7 +1004,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q072",
+      "id": "G9-V09-RU-Q042",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1723,12 +1014,12 @@
       "difficulty": "easy",
       "question": "Что показывает средняя плотность населения?",
       "options": [
-        "Среднее число жителей, приходящееся на 1 км² территории",
+        "Число домов в одном городе",
         "Число детей, родившихся за год",
         "Разницу городского и сельского населения",
-        "Число домов в одном городе"
+        "Среднее число жителей, приходящееся на 1 км² территории"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "В тексте дано определение: «число жителей в расчёте на 1 км² территории».",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE2",
@@ -1736,7 +1027,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q073",
+      "id": "G9-V09-RU-Q043",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1760,7 +1051,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q074",
+      "id": "G9-V09-RU-Q044",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1784,7 +1075,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V09-RU-Q075",
+      "id": "G9-V09-RU-Q045",
       "grade": 9,
       "variant": 9,
       "section": "geography",
@@ -1795,11 +1086,11 @@
       "question": "Почему в южных областях Казахстана плотность населения выше, чем в центральном регионе?",
       "options": [
         "На юге маленькая площадь",
-        "На юге тёплый климат, есть реки и земли, пригодные для орошаемого земледелия, территория издавна заселена",
         "В центральном регионе мягкий климат",
+        "На юге тёплый климат, есть реки и земли, пригодные для орошаемого земледелия, территория издавна заселена",
         "На юге много полезных ископаемых"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Население концентрируется там, где удобно жить: есть вода, тепло и можно выращивать урожай. В сухих степях и полупустынях Центрального Казахстана население редкое.",
       "points": 1,
       "passageId": "G9-V09-RU-P-GE2",

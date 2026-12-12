@@ -54,7 +54,7 @@ export function validateQuestion(q: Question, passages?: Map<string, Passage>): 
   const warn = (message: string) => out.push({ id: q.id, level: "warning", message });
 
   if (!q.question?.trim()) err("Сұрақ мәтіні бос.");
-  if (!Array.isArray(q.options) || q.options.length !== 4) err("Жауап нұсқалары 4 болуы керек (A, B, C, D).");
+  if (!Array.isArray(q.options) || (q.options.length !== 4 && q.options.length !== 5)) err("Жауап нұсқалары 4 (A–D) немесе 5 (A–E) болуы керек.");
   else {
     if (q.options.some((o) => !String(o).trim())) err("Бос жауап нұсқасы бар.");
     const n = q.options.map((o) => String(o).toLowerCase().replace(/\s+/g, " ").trim());

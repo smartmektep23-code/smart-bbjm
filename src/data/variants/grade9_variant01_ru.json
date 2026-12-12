@@ -6,24 +6,6 @@
   "focus": "Диагностический: определение начального уровня по всем направлениям",
   "passages": [
     {
-      "id": "G9-V01-RU-P-KK",
-      "title": "Домбыра – ұлт жаны",
-      "text": "Домбыра – қазақ халқының ең көне әрі кең тараған музыкалық аспабы. Оның екі ішегі бар, ал шанағы ағаштан ойып немесе құрастырып жасалады. Ертеде домбыраны әр шаңырақтың төрінде ілулі тұратын қасиетті зат деп санаған. «Домбырасы бар үйдің құты бар» деген сөз осыдан қалған.\nДомбырамен орындалатын аспаптық шығарманы күй деп атайды. Күйдің сөзі болмайды, бірақ әр күйдің өз аңызы бар: күйші сол оқиғаны әуенмен «әңгімелейді». Құрманғазы, Дәулеткерей, Тәттімбет сияқты ұлы күйшілердің шығармалары бүгінге дейін ұстаздан шәкіртке беріліп келеді.\n2018 жылдан бастап Қазақстанда шілденің бірінші жексенбісі Ұлттық домбыра күні ретінде атап өтіледі. Бұл күні қалалардың алаңдарында мыңдаған адам бір мезгілде күй тартады.\nАлайда кейбір жастар домбыраны «ескі заманның аспабы» деп санайды. Менің ойымша, бұл – қате пікір. Бүгінде көптеген заманауи топтар домбыраны электр гитарамен, барабанмен қатар қолданып, жаңа әуендер жасауда. Мұндай әндер интернетте миллиондаған рет тыңдалады. Демек, домбыра өткеннің ғана емес, болашақтың да аспабы.\n\nМектебімізде 8–9-сынып оқушылары арасында сауалнама жүргізілді (120 оқушы, әр оқушы бірнеше жауап белгілей алды):\n| Аспап | Ойнай алады | Үйренгісі келеді |\n| Домбыра | 42 | 35 |\n| Гитара | 18 | 40 |\n| Фортепиано | 12 | 15 |\n| Ешқайсысында | 48 | – |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V01-RU-P-RU",
-      "title": "Вода – источник жизни",
-      "text": "Почти три четверти поверхности Земли покрыто водой, поэтому нашу планету иногда называют голубой. Однако около 97 % всей воды на Земле – это солёная вода морей и океанов. Пресной воды очень мало, и большая её часть заморожена в ледниках и снегах.\nДля Казахстана вопрос воды особенно важен. Пример Аральского моря показывает, к чему может привести неосторожное обращение с природой. Во второй половине XX века воду рек Амударьи и Сырдарьи стали массово забирать на полив хлопковых и рисовых полей. Море начало высыхать и разделилось на части, а на обнажившемся дне появилась солёная пустыня. Ветер разносит соль и пыль на сотни километров.\nНо есть и хорошие новости. В 2005 году была построена Кокаральская плотина, которая отделила Малый Арал от остальной части моря. Уровень воды в Малом Арале поднялся, вода стала менее солёной, и в море вернулась рыба.\nЯ считаю, что беречь воду должен каждый, а не только государство. Если закрывать кран, пока чистишь зубы, можно сэкономить несколько литров воды за одну минуту. Кажется, что это мелочь, но миллионы таких «мелочей» спасают реки и озёра.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-P-EN",
-      "title": "Why I Started Volunteering",
-      "text": "Last year I thought volunteering was something only adults did. I was busy with school, football and, honestly, my phone. Then our English teacher asked us to spend ten hours helping in the community as part of a project. I chose the local animal shelter because it was close to my house, not because I loved animals.\nOn my first day, I was given the least glamorous job: cleaning the cages. The smell was terrible, and I almost decided to quit. But one old dog, a grey shepherd called Baron, followed me everywhere and watched me work. The staff told me he had lived at the shelter for three years because most visitors wanted puppies.\nI started taking Baron for walks after cleaning. Week by week, he became calmer and more playful. I also took photos of him and wrote a short post about his gentle character. Within a month, a family who had seen the post came to meet him, and Baron finally went home.\nMy project ended after ten hours, but I didn't stop. I now go to the shelter every Saturday. Volunteering hasn't changed the world, but it has changed my weekends – and, I think, me. I've learned that small actions can matter more than we expect, and that the jobs nobody wants are often the ones that need doing most.\n— Daniyar, 15",
-      "lang": "en"
-    },
-    {
       "id": "G9-V01-RU-P-PH1",
       "title": "Электросамокат",
       "text": "Многие школьники в городе ездят в школу на электросамокате. Технические характеристики самоката:\n| Характеристика | Значение |\n| Масса самоката | 15 кг |\n| Максимальная скорость | 25 км/ч |\n| Напряжение аккумулятора | 36 В |\n| Энергия аккумулятора | 0,36 кВт·ч |\n| Мощность двигателя | 350 Вт |\nПо правилам безопасности в местах скопления пешеходов скорость не должна превышать 10 км/ч.",
@@ -77,696 +59,6 @@
       "id": "G9-V01-RU-Q001",
       "grade": 9,
       "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша домбыраның неше ішегі бар?",
-      "options": [
-        "Төрт",
-        "Бір",
-        "Екі",
-        "Үш"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтіннің бірінші абзацында: «Оның екі ішегі бар».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q002",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Ұлттық домбыра күні қашан атап өтіледі?",
-      "options": [
-        "Наурыздың 22-сі",
-        "Желтоқсанның 16-сы",
-        "Мамырдың соңғы жексенбісі",
-        "Шілденің бірінші жексенбісі"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Мәтінде: «шілденің бірінші жексенбісі Ұлттық домбыра күні ретінде атап өтіледі».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q003",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Сауалнама бойынша неше оқушы домбыра тарта алады?",
-      "options": [
-        "35",
-        "42",
-        "48",
-        "120"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Кестеде «Домбыра – Ойнай алады» бағанында 42 көрсетілген.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q004",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Сөз мағынасын түсіну",
-      "objective": "6.2.1.1",
-      "difficulty": "medium",
-      "question": "Мәтін бойынша «күй» дегеніміз не?",
-      "options": [
-        "Домбыраның ішегін бұрау тәсілі",
-        "Сөзі жоқ, оқиғаны әуенмен баяндайтын аспаптық шығарма",
-        "Ұлттық домбыра күнінде айтылатын ән",
-        "Домбыра жасайтын шебердің атауы"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде: «Домбырамен орындалатын аспаптық шығарманы күй деп атайды. Күйдің сөзі болмайды... күйші сол оқиғаны әуенмен әңгімелейді».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q005",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін салыстыру",
-      "objective": "9.2.1.1",
-      "difficulty": "medium",
-      "question": "Кесте бойынша қай аспапты үйренгісі келетіндер саны ойнай алатындар санынан ең көп асып түседі?",
-      "options": [
-        "Фортепиано",
-        "Барлығында бірдей",
-        "Гитара",
-        "Домбыра"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Гитара: 40 − 18 = 22; фортепиано: 15 − 12 = 3; домбыра: 35 − 42 = −7 (үйренгісі келетіндер аз). Ең үлкен айырма – гитарада.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q006",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Тілдік құралдар",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "«Домбырасы бар үйдің құты бар» деген сөздің мәтіндегі мағынасы қандай?",
-      "options": [
-        "Домбыраны үйде ұстауға тыйым салынған",
-        "Домбыраны тек мерекеде тартқан",
-        "Домбыра тек бай үйлерде болған",
-        "Домбыра – отбасының берекесі мен ырысының белгісі"
-      ],
-      "correctAnswer": 3,
-      "explanation": "«Құт» – береке, ырыс. Мәтінде домбыраның төрде ілулі тұратын қасиетті зат саналғаны айтылады.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q007",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін стилі",
-      "objective": "9.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтін қай стильге жатады?",
-      "options": [
-        "Публицистикалық стиль",
-        "Ауызекі сөйлеу стилі",
-        "Ресми іс қағаздар стилі",
-        "Ғылыми стиль"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтін қоғамға маңызды тақырыпты көтеріп, автордың өз пікірін («Менің ойымша...») дәлелмен ұсынады – бұл публицистикалық стильдің белгісі.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q008",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін құрылымы",
-      "objective": "9.2.4.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің төртінші абзацының («Алайда кейбір жастар...») қызметі қандай?",
-      "options": [
-        "Ұлы күйшілерді атап өту",
-        "Қарсы пікірді келтіріп, оны дәлелмен жоққа шығару",
-        "Домбыраның шығу тарихын баяндау",
-        "Сауалнама нәтижесін түсіндіру"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Абзацта алдымен «ескі заманның аспабы» деген пікір келтіріледі, сосын автор оны заманауи топтардың мысалымен теріске шығарады.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q009",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Автор позициясы",
-      "objective": "9.2.5.1",
-      "difficulty": "hard",
-      "question": "Автордың домбыраға көзқарасы қай тұжырымда дәл берілген?",
-      "options": [
-        "Домбыраны тек ұлы күйшілердің шығармаларын орындау үшін қолдану керек",
-        "Домбыра тек мұражайда сақталатын тарихи мұра болуы керек",
-        "Домбыра дәстүрін сақтай отырып, заманауи музыкада да дамып келе жатқан аспап",
-        "Жастар домбыраның орнына гитараны үйренуі керек"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Автор күйшілік дәстүрдің жалғасқанын айтып, домбыраның заманауи топтарда қолданылатынын дәлел ретінде келтіреді: «өткеннің ғана емес, болашақтың да аспабы».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q010",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Аралас мәтіндегі ақпаратты салыстыру",
-      "objective": "8.2.1.1",
-      "difficulty": "hard",
-      "question": "Кесте деректеріне сүйеніп, қай тұжырымды жасауға болады?",
-      "options": [
-        "Домбыра тарта алатын оқушылар басқа аспаптарда ойнай алатындардан көп",
-        "Гитараны үйренгісі келетіндер домбыраны үйренгісі келетіндерден аз",
-        "Сауалнамаға қатысқандардың бәрі қандай да бір аспапта ойнай алады",
-        "Сауалнамаға қатысқандардың жартысынан көбі домбыра тарта алады"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Домбыра – 42, гитара – 18, фортепиано – 12, демек домбыра тарта алатындар көп. Ал 42 < 60 (жартысынан аз), гитараны үйренгісі келетіндер 40 > 35, ал 48 оқушы ешбір аспапта ойнай алмайды.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q011",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Какую часть всей воды на Земле составляет солёная вода, согласно тексту?",
-      "options": [
-        "Около 3 %",
-        "Около 50 %",
-        "Около 75 %",
-        "Около 97 %"
-      ],
-      "correctAnswer": 3,
-      "explanation": "В тексте: «около 97 % всей воды на Земле – это солёная вода морей и океанов».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q012",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "Где, согласно тексту, находится большая часть пресной воды?",
-      "options": [
-        "В реках и озёрах",
-        "В подземных водах",
-        "В ледниках и снегах",
-        "В атмосфере"
-      ],
-      "correctAnswer": 2,
-      "explanation": "В тексте: «большая её часть заморожена в ледниках и снегах».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q013",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "В каком году была построена Кокаральская плотина?",
-      "options": [
-        "В 2018 году",
-        "В 2005 году",
-        "В 1960 году",
-        "В 1991 году"
-      ],
-      "correctAnswer": 1,
-      "explanation": "В тексте: «В 2005 году была построена Кокаральская плотина».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q014",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Причинно-следственные связи",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему Аральское море начало высыхать?",
-      "options": [
-        "Воду питающих его рек массово забирали на полив полей",
-        "Из-за таяния ледников",
-        "Из-за сильных ветров, уносивших воду",
-        "Из-за строительства Кокаральской плотины"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Воду Амударьи и Сырдарьи «стали массово забирать на полив хлопковых и рисовых полей», поэтому море стало высыхать.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q015",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Факт и мнение",
-      "objective": "9.3.3.1",
-      "difficulty": "medium",
-      "question": "Какое из высказываний является мнением автора, а не фактом?",
-      "options": [
-        "Кокаральская плотина отделила Малый Арал от остальной части моря",
-        "На обнажившемся дне моря появилась солёная пустыня",
-        "Около 97 % воды на Земле – солёная",
-        "Беречь воду должен каждый, а не только государство"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Автор сам указывает на это словами «Я считаю...». Остальные утверждения – проверяемые факты.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q016",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Хлопок и рис нельзя выращивать в Казахстане",
-        "Земля – голубая планета, потому что покрыта льдом",
-        "Пресная вода – ограниченный ресурс, и её сохранение зависит от отношения людей",
-        "Аральское море полностью восстановлено"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Текст показывает, как мало пресной воды, к чему приводит её неразумное использование и что каждый может помочь её сберечь.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q017",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Скрытая информация",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Какой вывод можно сделать из истории Малого Арала?",
-      "options": [
-        "Плотины всегда вредят рекам и морям",
-        "Действия людей могут не только навредить природе, но и помочь её восстановлению",
-        "Рыба в Арале появилась впервые",
-        "Природа не может восстановиться после вмешательства человека"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Сначала люди осушили море, а затем благодаря плотине уровень воды поднялся и рыба вернулась – значит, человек может и восстанавливать природу.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q018",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Стиль и тип текста",
-      "objective": "9.3.2.1",
-      "difficulty": "medium",
-      "question": "К какому стилю относится текст?",
-      "options": [
-        "Публицистический",
-        "Официально-деловой",
-        "Художественный",
-        "Разговорный"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Текст поднимает общественно важную проблему, сочетает факты с мнением автора и призывает к действию – это признаки публицистического стиля.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q019",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Зачем автор приводит пример с краном, который нужно закрывать во время чистки зубов?",
-      "options": [
-        "Чтобы показать, что вода в кранах солёная",
-        "Чтобы рассказать о правилах гигиены",
-        "Чтобы сравнить кран с Кокаральской плотиной",
-        "Чтобы доказать, что маленькие ежедневные действия многих людей имеют большое значение"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Автор подчёркивает: «миллионы таких „мелочей“ спасают реки и озёра».",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q020",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Анализ содержания",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Какой вывод НЕ следует из текста?",
-      "options": [
-        "Неразумное использование рек может привести к экологической катастрофе",
-        "Сохранение воды зависит в том числе от каждого человека",
-        "Восстановление водоёмов возможно",
-        "Пресной воды на Земле много, поэтому её можно не экономить"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Текст утверждает обратное: пресной воды «очень мало». Остальные выводы прямо следуют из текста.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q021",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "Why did Daniyar choose the animal shelter?",
-      "options": [
-        "It was close to his house",
-        "His friends worked there",
-        "His teacher chose it for him",
-        "He had always loved animals"
-      ],
-      "correctAnswer": 0,
-      "explanation": "He says: \"I chose the local animal shelter because it was close to my house, not because I loved animals.\"",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q022",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "5.4.5.1",
-      "difficulty": "easy",
-      "question": "What was Daniyar's first job at the shelter?",
-      "options": [
-        "Taking photos of the animals",
-        "Cleaning the cages",
-        "Walking the dogs",
-        "Feeding the puppies"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"On my first day, I was given the least glamorous job: cleaning the cages.\"",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q023",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "How long had Baron lived at the shelter?",
-      "options": [
-        "Ten hours",
-        "One month",
-        "Three years",
-        "One year"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"The staff told me he had lived at the shelter for three years.\"",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q024",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does \"the least glamorous job\" mean in the text?",
-      "options": [
-        "The most important job",
-        "The easiest job",
-        "The best-paid job",
-        "The most unpleasant and unattractive job"
-      ],
-      "correctAnswer": 3,
-      "explanation": "The job was cleaning cages, and \"the smell was terrible\" – so \"least glamorous\" means the least attractive, most unpleasant job.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q025",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Implied information",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "Why had Baron stayed at the shelter for so long?",
-      "options": [
-        "Most visitors preferred to adopt young dogs",
-        "He was ill and needed treatment",
-        "He was aggressive towards visitors",
-        "The staff did not want to give him away"
-      ],
-      "correctAnswer": 0,
-      "explanation": "The staff explained that \"most visitors wanted puppies\", and Baron was an old dog.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q026",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "How did the family find out about Baron?",
-      "options": [
-        "Daniyar's teacher told them",
-        "They saw Daniyar's post about him",
-        "They read about him in a newspaper",
-        "They visited the shelter every Saturday"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"A family who had seen the post came to meet him.\"",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q027",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main points",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "Which sentence best summarises the text?",
-      "options": [
-        "Teenagers spend too much time on their phones",
-        "Football is more useful than volunteering",
-        "A school project turned into a regular habit that changed a teenager",
-        "Animal shelters should not accept old dogs"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Daniyar started volunteering for a project, continued after it ended and says it \"has changed my weekends – and, I think, me\".",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q028",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Text type",
-      "objective": "7.4.7.1",
-      "difficulty": "medium",
-      "question": "What kind of text is this most likely to be?",
-      "options": [
-        "An advertisement",
-        "A scientific article",
-        "A news report",
-        "A personal blog post"
-      ],
-      "correctAnswer": 3,
-      "explanation": "It is written in the first person, shares personal experience and feelings and is signed with the author's name and age.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q029",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Writer's attitude",
-      "objective": "9.4.6.1",
-      "difficulty": "hard",
-      "question": "How does Daniyar feel about volunteering now?",
-      "options": [
-        "He believes it is worthwhile even though it has not changed the world",
-        "He regrets that the project lasted only ten hours",
-        "He thinks only adults should volunteer",
-        "He thinks it is a waste of his weekends"
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"Volunteering hasn't changed the world, but it has changed my weekends – and, I think, me.\" He continues every Saturday.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q030",
-      "grade": 9,
-      "variant": 1,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement about Daniyar is NOT supported by the text?",
-      "options": [
-        "He continued volunteering after the project ended",
-        "He helped Baron to find a home",
-        "He chose the shelter because he had always loved animals",
-        "He nearly gave up on his first day"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The text says the opposite: he chose the shelter \"not because I loved animals\". The other statements are supported.",
-      "points": 1,
-      "passageId": "G9-V01-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V01-RU-Q031",
-      "grade": 9,
-      "variant": 1,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Проценты",
@@ -787,7 +79,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q032",
+      "id": "G9-V01-RU-Q002",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -797,12 +89,12 @@
       "difficulty": "easy",
       "question": "Найдите наибольшее из чисел.",
       "options": [
-        "10/3",
-        "√10",
         "3,2",
-        "π"
+        "π",
+        "√10",
+        "10/3"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "√10 ≈ 3,162; π ≈ 3,142; 10/3 ≈ 3,333; 3,2. Наибольшее – 10/3.",
       "points": 1,
       "source": "authored",
@@ -810,7 +102,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q033",
+      "id": "G9-V01-RU-Q003",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -833,7 +125,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q034",
+      "id": "G9-V01-RU-Q004",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -856,7 +148,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q035",
+      "id": "G9-V01-RU-Q005",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -866,19 +158,19 @@
       "difficulty": "medium",
       "question": "В бассейне 200 м³ воды. Насос откачивает 25 м³ воды в час. Какая формула описывает зависимость объёма воды в бассейне V (м³) от времени t (ч)?",
       "options": [
+        "V = 200 + 25t",
         "V = 25t − 200",
         "V = 200 − 25t",
-        "V = 200t − 25",
-        "V = 200 + 25t"
+        "V = 200t − 25"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "В начале 200 м³, каждый час объём уменьшается на 25 м³: V = 200 − 25t. При t = 8 ч бассейн опустеет.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q036",
+      "id": "G9-V01-RU-Q006",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -901,7 +193,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q037",
+      "id": "G9-V01-RU-Q007",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -924,7 +216,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q038",
+      "id": "G9-V01-RU-Q008",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -947,7 +239,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q039",
+      "id": "G9-V01-RU-Q009",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -970,7 +262,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q040",
+      "id": "G9-V01-RU-Q010",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -993,7 +285,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q041",
+      "id": "G9-V01-RU-Q011",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -1016,7 +308,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q042",
+      "id": "G9-V01-RU-Q012",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -1039,7 +331,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q043",
+      "id": "G9-V01-RU-Q013",
       "grade": 9,
       "variant": 1,
       "section": "math",
@@ -1062,7 +354,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q044",
+      "id": "G9-V01-RU-Q014",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1086,7 +378,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q045",
+      "id": "G9-V01-RU-Q015",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1110,7 +402,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q046",
+      "id": "G9-V01-RU-Q016",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1134,7 +426,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q047",
+      "id": "G9-V01-RU-Q017",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1158,7 +450,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q048",
+      "id": "G9-V01-RU-Q018",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1168,12 +460,12 @@
       "difficulty": "easy",
       "question": "Вода у дна чайника нагревается и поднимается вверх, а холодная опускается вниз. Как называется этот вид теплопередачи?",
       "options": [
-        "Теплопроводность",
         "Конвекция",
+        "Теплопроводность",
         "Излучение",
         "Испарение"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Теплопередача путём перемешивания потоков тёплой жидкости или газа – конвекция.",
       "points": 1,
       "passageId": "G9-V01-RU-P-PH2",
@@ -1181,7 +473,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q049",
+      "id": "G9-V01-RU-Q019",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1205,7 +497,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q050",
+      "id": "G9-V01-RU-Q020",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1215,12 +507,12 @@
       "difficulty": "medium",
       "question": "Почему высоко в горах вода в чайнике закипает при температуре ниже 100 °C?",
       "options": [
-        "В горах атмосферное давление ниже",
+        "В горах воздух влажный",
         "В горах увеличивается мощность чайника",
         "В горах уменьшается масса воды",
-        "В горах воздух влажный"
+        "В горах атмосферное давление ниже"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Температура кипения зависит от внешнего давления: при понижении давления вода кипит при более низкой температуре.",
       "points": 1,
       "passageId": "G9-V01-RU-P-PH2",
@@ -1228,7 +520,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q051",
+      "id": "G9-V01-RU-Q021",
       "grade": 9,
       "variant": 1,
       "section": "physics",
@@ -1252,7 +544,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q052",
+      "id": "G9-V01-RU-Q022",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1262,12 +554,12 @@
       "difficulty": "easy",
       "question": "Какой вид химической связи в хлориде натрия?",
       "options": [
-        "Ковалентная полярная",
-        "Металлическая",
+        "Ковалентная неполярная",
         "Ионная",
-        "Ковалентная неполярная"
+        "Ковалентная полярная",
+        "Металлическая"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Между типичным металлом (Na) и типичным неметаллом (Cl) образуется ионная связь: кристалл состоит из ионов Na⁺ и Cl⁻.",
       "points": 1,
       "passageId": "G9-V01-RU-P-CH1",
@@ -1275,7 +567,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q053",
+      "id": "G9-V01-RU-Q023",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1299,7 +591,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q054",
+      "id": "G9-V01-RU-Q024",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1323,7 +615,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q055",
+      "id": "G9-V01-RU-Q025",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1347,7 +639,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q056",
+      "id": "G9-V01-RU-Q026",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1357,12 +649,12 @@
       "difficulty": "easy",
       "question": "Разложение известняка идёт только при непрерывном нагревании. Как называется такая реакция?",
       "options": [
-        "Экзотермическая",
-        "Реакция замещения",
+        "Реакция нейтрализации",
         "Эндотермическая",
-        "Реакция нейтрализации"
+        "Экзотермическая",
+        "Реакция замещения"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Реакция, идущая с поглощением теплоты, – эндотермическая. Это реакция разложения, а не замещения.",
       "points": 1,
       "passageId": "G9-V01-RU-P-CH2",
@@ -1370,7 +662,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q057",
+      "id": "G9-V01-RU-Q027",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1381,11 +673,11 @@
       "question": "Формула «гашёной извести», которая образуется при добавлении воды к негашёной извести:",
       "options": [
         "CaSO₄",
-        "Ca(OH)₂",
         "CaCO₃",
+        "Ca(OH)₂",
         "CaCl₂"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "CaO + H₂O → Ca(OH)₂ – гидроксид кальция (гашёная известь).",
       "points": 1,
       "passageId": "G9-V01-RU-P-CH2",
@@ -1393,7 +685,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q058",
+      "id": "G9-V01-RU-Q028",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1417,7 +709,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q059",
+      "id": "G9-V01-RU-Q029",
       "grade": 9,
       "variant": 1,
       "section": "chemistry",
@@ -1441,7 +733,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q060",
+      "id": "G9-V01-RU-Q030",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1453,10 +745,10 @@
       "options": [
         "Лимфоциты",
         "Лейкоциты",
-        "Тромбоциты",
-        "Эритроциты"
+        "Эритроциты",
+        "Тромбоциты"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Гемоглобин эритроцитов переносит кислород от лёгких к тканям.",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI1",
@@ -1464,7 +756,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q061",
+      "id": "G9-V01-RU-Q031",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1474,12 +766,12 @@
       "difficulty": "medium",
       "question": "Какой антиген, по таблице, есть на эритроцитах группы I (0)?",
       "options": [
+        "A и B",
         "Нет ни A, ни B",
         "Только A",
-        "Только B",
-        "A и B"
+        "Только B"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "В таблице для группы I (0) антиген на эритроцитах – «нет».",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI1",
@@ -1487,7 +779,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q062",
+      "id": "G9-V01-RU-Q032",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1497,12 +789,12 @@
       "difficulty": "medium",
       "question": "Какая группа крови будет у ребёнка, если у обоих родителей группа I (0)?",
       "options": [
-        "Только IV (AB)",
         "Только I (0)",
-        "Любая группа",
-        "I (0) или II (A)"
+        "I (0) или II (A)",
+        "Только IV (AB)",
+        "Любая группа"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Генотип группы I (0) – ii. Всё потомство ii × ii – ii, то есть только группа I (0).",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI1",
@@ -1510,7 +802,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q063",
+      "id": "G9-V01-RU-Q033",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1522,10 +814,10 @@
       "options": [
         "Только групп I и IV",
         "Только IV (AB)",
-        "Всех четырёх групп",
-        "Только I (0)"
+        "Только I (0)",
+        "Всех четырёх групп"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "В плазме группы IV нет антител α и β, поэтому антигены A и B на эритроцитах донора склеивания не вызывают. На практике учитываются и другие факторы (резус и др.).",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI1",
@@ -1533,7 +825,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q064",
+      "id": "G9-V01-RU-Q034",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1543,12 +835,12 @@
       "difficulty": "easy",
       "question": "Кто является продуцентом в цепи питания из текста?",
       "options": [
-        "Артемия",
-        "Бактерии",
         "Фламинго",
-        "Микроскопические водоросли"
+        "Артемия",
+        "Микроскопические водоросли",
+        "Бактерии"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Продуцент – организм, создающий органическое вещество при фотосинтезе. Цепь: водоросли → артемия → фламинго.",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI2",
@@ -1556,7 +848,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q065",
+      "id": "G9-V01-RU-Q035",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1566,12 +858,12 @@
       "difficulty": "medium",
       "question": "Какова главная цель таких заповедников, как Коргалжын?",
       "options": [
+        "Строить места отдыха для туристов",
         "Сохранять редкие виды и естественные экосистемы в неизменном виде",
         "Развивать на озере рыбное хозяйство",
-        "Охотиться на диких животных",
-        "Строить места отдыха для туристов"
+        "Охотиться на диких животных"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Заповедник – территория, где запрещена хозяйственная деятельность ради сохранения природных комплексов и редких видов.",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI2",
@@ -1579,7 +871,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q066",
+      "id": "G9-V01-RU-Q036",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1589,12 +881,12 @@
       "difficulty": "medium",
       "question": "Как может измениться численность фламинго, если воду рек, впадающих в Тенгиз, будут много забирать на полив и озеро обмелеет?",
       "options": [
-        "Не изменится, фламинго не зависят от воды",
         "Может сократиться: воды станет меньше, изменится солёность, станет меньше корма и безопасных мест для гнёзд",
         "Обязательно вырастет, потому что размножится артемия",
-        "Фламинго сразу переселятся на другой материк"
+        "Фламинго сразу переселятся на другой материк",
+        "Не изменится, фламинго не зависят от воды"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Если озеро обмелеет, условия в экосистеме изменятся: сократится кормовая база и число островов, защищённых от хищников, что отрицательно скажется на популяции.",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI2",
@@ -1602,7 +894,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q067",
+      "id": "G9-V01-RU-Q037",
       "grade": 9,
       "variant": 1,
       "section": "biology",
@@ -1612,12 +904,12 @@
       "difficulty": "hard",
       "question": "Какому типу роста популяции соответствуют данные таблицы?",
       "options": [
-        "Экспоненциальный (J-образный) рост, продолжающийся без ограничений",
         "Популяция постоянно сокращается",
-        "Сигмоидный (S-образный) рост: сначала быстрый, затем стабилизация из-за ограниченности ресурсов",
-        "Численность популяции не меняется"
+        "Численность популяции не меняется",
+        "Экспоненциальный (J-образный) рост, продолжающийся без ограничений",
+        "Сигмоидный (S-образный) рост: сначала быстрый, затем стабилизация из-за ограниченности ресурсов"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "В 1–3-й годы численность удваивается и быстро растёт, в 4–6-й рост замедляется и стабилизируется около 4 000 – это S-образная кривая.",
       "points": 1,
       "passageId": "G9-V01-RU-P-BI2",
@@ -1625,7 +917,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q068",
+      "id": "G9-V01-RU-Q038",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1637,10 +929,10 @@
       "options": [
         "Тенгиз",
         "Алаколь",
-        "Зайсан",
-        "Балхаш"
+        "Балхаш",
+        "Зайсан"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "В тексте: «Река Или… впадает в озеро Балхаш».",
       "points": 1,
       "passageId": "G9-V01-RU-P-GE1",
@@ -1648,7 +940,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q069",
+      "id": "G9-V01-RU-Q039",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1658,12 +950,12 @@
       "difficulty": "medium",
       "question": "В чём уникальная особенность озера Балхаш?",
       "options": [
-        "Западная часть почти пресная, восточная – солёная",
         "Озеро соединено с Каспийским морем",
+        "Западная часть почти пресная, восточная – солёная",
         "Озеро полностью пресное",
         "Озеро круглый год не замерзает"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "В тексте: «вода в его западной части почти пресная, а в восточной – солёная».",
       "points": 1,
       "passageId": "G9-V01-RU-P-GE1",
@@ -1671,7 +963,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q070",
+      "id": "G9-V01-RU-Q040",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1681,12 +973,12 @@
       "difficulty": "medium",
       "question": "Почему вода в западной части Балхаша почти пресная?",
       "options": [
-        "В западной части вода не испаряется",
         "В западной части выпадает много осадков",
         "Пресная вода Или впадает в западную часть, а узкий пролив ограничивает перемешивание воды двух частей",
-        "Западная часть покрыта ледниками"
+        "Западная часть покрыта ледниками",
+        "В западной части вода не испаряется"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Главный источник пресной воды – Или – впадает в западную часть, а узкий пролив замедляет перемешивание, поэтому на востоке накапливается соль.",
       "points": 1,
       "passageId": "G9-V01-RU-P-GE1",
@@ -1694,7 +986,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q071",
+      "id": "G9-V01-RU-Q041",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1704,12 +996,12 @@
       "difficulty": "hard",
       "question": "Какая угроза может возникнуть для озера Балхаш, если из реки Или будут забирать на орошение слишком много воды?",
       "options": [
+        "Уровень озера поднимется и затопит берега",
         "Вода в озере станет полностью пресной",
         "Уровень озера понизится, солёность вырастет – возникнет угроза повторить судьбу Аральского моря",
-        "Никаких изменений не произойдёт",
-        "Уровень озера поднимется и затопит берега"
+        "Никаких изменений не произойдёт"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Бо́льшую часть воды озеру даёт Или. Если её станет меньше, будет преобладать испарение, уровень понизится, солёность вырастет.",
       "points": 1,
       "passageId": "G9-V01-RU-P-GE1",
@@ -1717,7 +1009,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q072",
+      "id": "G9-V01-RU-Q042",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1741,7 +1033,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q073",
+      "id": "G9-V01-RU-Q043",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1765,7 +1057,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q074",
+      "id": "G9-V01-RU-Q044",
       "grade": 9,
       "variant": 1,
       "section": "geography",
@@ -1789,7 +1081,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V01-RU-Q075",
+      "id": "G9-V01-RU-Q045",
       "grade": 9,
       "variant": 1,
       "section": "geography",

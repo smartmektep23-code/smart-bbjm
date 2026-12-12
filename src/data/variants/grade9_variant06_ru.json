@@ -6,24 +6,6 @@
   "focus": "Естественнонаучная грамотность: объяснение научных явлений, анализ данных, планирование научного исследования",
   "passages": [
     {
-      "id": "G9-V06-RU-P-KK",
-      "title": "Күн – таусылмайтын энергия көзі",
-      "text": "Қазақстанның оңтүстік өңірлерінде жыл бойы шуақты күндер көп. Сондықтан соңғы жылдары елімізде күн электр станциялары салына бастады. Күн панельдері күн сәулесін тікелей электр энергиясына айналдырады.\nКүн энергиясының басты артықшылығы – ол таусылмайды және ауаны ластамайды. Көмір жағатын станциялардан айырмашылығы, күн станциясы жұмыс істегенде түтін мен көмірқышқыл газы шықпайды.\nАлайда бұл технологияның кемшіліктері де бар. Түнде және бұлтты күндері панельдер энергияны аз өндіреді. Сондықтан энергияны сақтайтын аккумуляторлар немесе басқа қосымша көздер қажет. Сонымен қатар ірі станцияларға кең алаң керек.\nҒалымдар бұл мәселелерді шешудің жолдарын іздеуде: панельдердің тиімділігі артып, аккумуляторлар арзандап келеді. Менің ойымша, болашақ – таза энергияда, ал оны бүгіннен бастап дамыту керек.\n\nБір күн панелінің маусымдағы бір күнде өндірген энергиясы (шартты деректер):\n| Уақыт | 6:00–9:00 | 9:00–12:00 | 12:00–15:00 | 15:00–18:00 | 18:00–21:00 |\n| Энергия, Вт·сағ | 150 | 450 | 600 | 400 | 100 |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V06-RU-P-RU",
-      "title": "Почему небо голубое?",
-      "text": "Солнечный свет кажется нам белым, но на самом деле он состоит из всех цветов радуги. Это легко проверить: если пропустить луч через стеклянную призму, он распадётся на разноцветную полоску – спектр.\nПроходя через атмосферу, свет встречает мельчайшие молекулы газов воздуха. Они рассеивают лучи, то есть отклоняют их в разные стороны. Причём синие и голубые лучи рассеиваются гораздо сильнее, чем красные и оранжевые. Рассеянный голубой свет приходит к нам со всех сторон неба – поэтому днём небо кажется голубым.\nВечером Солнце опускается к горизонту, и его лучам приходится проходить через атмосферу гораздо более длинный путь. По дороге почти весь синий свет рассеивается, и до наблюдателя доходят в основном красные и оранжевые лучи. Так возникают яркие закаты.\nА на Луне, где атмосферы почти нет, рассеивать свет нечему. Поэтому даже днём небо там чёрное, а звёзды видны одновременно с Солнцем.\nМне кажется удивительным, что такое привычное явление объясняется строгими законами физики.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-P-EN",
-      "title": "Plastic in the Ocean",
-      "text": "Every year millions of tonnes of plastic end up in the oceans. Most of it comes from land: rubbish that is dropped in streets, carried by rivers or blown from landfills.\nPlastic does not simply disappear. Sunlight and waves slowly break it into smaller and smaller pieces. Pieces smaller than 5 millimetres are called microplastics. Fish and seabirds often mistake plastic for food. Turtles, for example, can confuse a floating plastic bag with a jellyfish, one of their favourite meals.\nHow long does rubbish stay in the sea? Scientists estimate:\n| Item | Time to break down (approx.) |\n| Paper bag | 1 month |\n| Plastic bag | 20 years |\n| Plastic cup | 50 years |\n| Plastic bottle | 450 years |\nSome countries have already banned single-use plastic bags, and many supermarkets now sell reusable cloth bags. But scientists say that laws alone are not enough: each of us can help by refusing plastic we don't need and by recycling the rest.\nI believe small daily choices, like carrying your own water bottle, can make a big difference if millions of people make them.",
-      "lang": "en"
-    },
-    {
       "id": "G9-V06-RU-P-PH1",
       "title": "Термос",
       "text": "Мама налила одинаковый горячий чай (90 °C, по 0,3 кг) в чашку и в термос. Между двумя стеклянными стенками термоса откачан воздух (вакуум), а стенки изнутри посеребрены, как зеркало. Измеряли температуру:\n| Время, ч | 0 | 1 | 3 |\n| Чай в чашке, °C | 90 | 45 | 25 |\n| Чай в термосе, °C | 90 | 85 | 75 |\nУдельная теплоёмкость воды 4 200 Дж/(кг·°C).",
@@ -77,698 +59,6 @@
       "id": "G9-V06-RU-Q001",
       "grade": 9,
       "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша күн панельдері не істейді?",
-      "options": [
-        "Көмірді жағады",
-        "Күн сәулесін электр энергиясына айналдырады",
-        "Суды жылытып, буға айналдырады",
-        "Желдің күшін пайдаланады"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде: «Күн панельдері күн сәулесін тікелей электр энергиясына айналдырады».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q002",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Кесте бойынша панель қай уақыт аралығында ең көп энергия өндірді?",
-      "options": [
-        "6:00–9:00",
-        "9:00–12:00",
-        "12:00–15:00",
-        "18:00–21:00"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Кестедегі ең үлкен мән – 600 Вт·сағ, 12:00–15:00 аралығы.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q003",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша күн энергиясының басты артықшылығы қандай?",
-      "options": [
-        "Оған алаң қажет емес",
-        "Ол көмірден арзан болуы міндетті",
-        "Ол түнде көп өндіріледі",
-        "Ол таусылмайды және ауаны ластамайды"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Мәтінде: «басты артықшылығы – ол таусылмайды және ауаны ластамайды».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q004",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "medium",
-      "question": "Кесте бойынша панель күніне барлығы қанша энергия өндірді?",
-      "options": [
-        "1 200 Вт·сағ",
-        "1 500 Вт·сағ",
-        "1 700 Вт·сағ",
-        "1 900 Вт·сағ"
-      ],
-      "correctAnswer": 2,
-      "explanation": "150 + 450 + 600 + 400 + 100 = 1 700 Вт·сағ.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "calc": "150+450+600+400+100",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q005",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Себеп-салдар байланысы",
-      "objective": "8.2.6.1",
-      "difficulty": "medium",
-      "question": "Күн станцияларына неліктен аккумуляторлар қажет?",
-      "options": [
-        "Аккумуляторсыз панельдер сынып қалады",
-        "Түнде және бұлтты күндері панельдер энергияны аз өндіреді",
-        "Панельдер тым көп энергия өндіреді",
-        "Аккумуляторлар ауаны тазартады"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде: «Түнде және бұлтты күндері панельдер энергияны аз өндіреді. Сондықтан энергияны сақтайтын аккумуляторлар... қажет».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q006",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін түрі",
-      "objective": "9.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің құрылымы мен түрі қандай?",
-      "options": [
-        "Бір нәрсенің артықшылығы мен кемшілігін салыстырып, қорытынды жасайтын пайымдау",
-        "Оқиғаны уақыт ретімен баяндайтын әңгіме",
-        "Табиғат көрінісін суреттейтін көркем мәтін",
-        "Ресми хабарландыру"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтінде күн энергиясының артықшылықтары мен кемшіліктері салыстырылып, соңында автор қорытынды пікір айтады.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q007",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Негізгі ойды анықтау",
-      "objective": "5.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі ойы қандай?",
-      "options": [
-        "Күн энергиясының кемшілігі көп, оны дамытудың қажеті жоқ",
-        "Көмір станциялары ауаны ластамайды",
-        "Аккумуляторлар өте қымбат",
-        "Күн энергиясы – артықшылығы мен шешілетін кемшіліктері бар перспективалы таза энергия көзі"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Автор күн энергиясының артықшылықтарын да, кемшіліктерін де көрсетіп, ғалымдардың оларды шешіп жатқанын және болашақтың таза энергияда екенін айтады.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q008",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Тілдік құралдар",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтінде «кемшілік» сөзіне мағынасы қарама-қарсы қолданылған сөз қайсы?",
-      "options": [
-        "Технология",
-        "Аккумулятор",
-        "Артықшылық",
-        "Тиімділік"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде «артықшылығы» мен «кемшіліктері» қарама-қарсы мағынада салыстырылады.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q009",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Аралас мәтіндерді салыстыру",
-      "objective": "8.2.1.1",
-      "difficulty": "hard",
-      "question": "Кестедегі деректер мәтіннің қай тұжырымын растайды?",
-      "options": [
-        "Күн станциясына кең алаң керек",
-        "Күн аласа тұрғанда (таңертең және кешке) панель энергияны аз өндіреді",
-        "Аккумуляторлар арзандап келеді",
-        "Күн станциясы көмірқышқыл газын шығармайды"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Кестеде таңертең (150) және кешке (100) өндіру түске қарағанда (600) әлдеқайда аз. Бұл мәтіндегі «түнде... аз өндіреді» деген ойды толықтырады. Басқа тұжырымдарды кесте көрсетпейді.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q010",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтінді өмірмен байланыстыру",
-      "objective": "7.2.5.1",
-      "difficulty": "hard",
-      "question": "Отбасы тәулігіне 5 000 Вт·сағ (5 кВт·сағ) электр энергиясын тұтынады. Маусым күніндей ауа райында бұл энергияны өндіру үшін кестедегідей кем дегенде неше панель қажет?",
-      "options": [
-        "2",
-        "3",
-        "4",
-        "5"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Бір панель 1 700 Вт·сағ береді. 2 панель – 3 400 Вт·сағ (жетпейді), 3 панель – 5 100 Вт·сағ (жетеді). Демек кем дегенде 3 панель.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q011",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Из чего, согласно тексту, состоит солнечный свет?",
-      "options": [
-        "Из всех цветов радуги",
-        "Только из белых лучей",
-        "Только из синих лучей",
-        "Из молекул газов"
-      ],
-      "correctAnswer": 0,
-      "explanation": "В тексте: «на самом деле он состоит из всех цветов радуги».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q012",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "С помощью чего можно разложить луч света в спектр?",
-      "options": [
-        "Термометра",
-        "Стеклянной призмы",
-        "Зеркала",
-        "Линейки"
-      ],
-      "correctAnswer": 1,
-      "explanation": "«если пропустить луч через стеклянную призму, он распадётся на... спектр».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q013",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "Какие лучи рассеиваются в атмосфере сильнее всего?",
-      "options": [
-        "Все одинаково",
-        "Красные и оранжевые",
-        "Синие и голубые",
-        "Жёлтые"
-      ],
-      "correctAnswer": 2,
-      "explanation": "«синие и голубые лучи рассеиваются гораздо сильнее, чем красные и оранжевые».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q014",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Значение слова",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Что значит «рассеивать лучи» в этом тексте?",
-      "options": [
-        "Ускорять лучи",
-        "Поглощать свет полностью",
-        "Окрашивать лучи в синий цвет",
-        "Отклонять лучи в разные стороны"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Автор объясняет: «рассеивают лучи, то есть отклоняют их в разные стороны».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q015",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Цвет неба и закатов объясняется рассеянием солнечного света в атмосфере",
-        "Призма – главный прибор физика",
-        "Небо голубое, потому что отражает море",
-        "На Луне нельзя увидеть Солнце"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Весь текст объясняет, как рассеяние света молекулами воздуха создаёт голубое небо, красные закаты и чёрное небо на Луне.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q016",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Причина и следствие",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему закаты бывают красными?",
-      "options": [
-        "Вечером в воздухе больше пыли от машин",
-        "Лучи проходят длинный путь в атмосфере, синий свет рассеивается, и до нас доходят красные и оранжевые лучи",
-        "Красные лучи рассеиваются сильнее синих",
-        "Вечером Солнце становится красным"
-      ],
-      "correctAnswer": 1,
-      "explanation": "В тексте: «По дороге почти весь синий свет рассеивается, и до наблюдателя доходят в основном красные и оранжевые лучи».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q017",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Стиль текста",
-      "objective": "9.3.2.1",
-      "difficulty": "medium",
-      "question": "К какому стилю относится текст?",
-      "options": [
-        "Разговорному",
-        "Художественному",
-        "Научно-популярному",
-        "Официально-деловому"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Текст объясняет научное явление доступным языком, с примерами из жизни.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q018",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Факт и мнение",
-      "objective": "9.3.3.1",
-      "difficulty": "medium",
-      "question": "Какое предложение выражает личное отношение автора?",
-      "options": [
-        "«Так возникают яркие закаты»",
-        "«Солнечный свет кажется нам белым»",
-        "«На Луне атмосферы почти нет»",
-        "«Мне кажется удивительным, что такое привычное явление объясняется строгими законами физики»"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Слова «Мне кажется удивительным» выражают личное отношение автора.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q019",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Применение информации",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Каким было бы небо днём на Земле, если бы в атмосфере совсем не происходило рассеяния света?",
-      "options": [
-        "Чёрным, как на Луне",
-        "Ещё более голубым",
-        "Красным",
-        "Белым"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Голубой цвет неба создаёт рассеянный свет. Без рассеяния небо было бы чёрным, как на Луне, где «рассеивать свет нечему».",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q020",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Как автор относится к описанному явлению?",
-      "options": [
-        "Восхищается тем, что привычное явление объясняется законами физики",
-        "Считает его скучным",
-        "Сомневается в научном объяснении",
-        "Считает, что его невозможно объяснить"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Последнее предложение выражает удивление и восхищение автора.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q021",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "What are microplastics?",
-      "options": [
-        "Plastic that dissolves in water",
-        "Plastic bags in supermarkets",
-        "Plastic bottles in rivers",
-        "Pieces of plastic smaller than 5 millimetres"
-      ],
-      "correctAnswer": 3,
-      "explanation": "\"Pieces smaller than 5 millimetres are called microplastics.\"",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q022",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "Where does most ocean plastic come from?",
-      "options": [
-        "From the sky",
-        "From ships",
-        "From land",
-        "From fish farms"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"Most of it comes from land\".",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q023",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "5.4.1.1",
-      "difficulty": "easy",
-      "question": "What can turtles confuse a plastic bag with?",
-      "options": [
-        "A seabird",
-        "A jellyfish",
-        "A stone",
-        "A fish"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"Turtles ... can confuse a floating plastic bag with a jellyfish\".",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q024",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Using data",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "According to the table, how many years longer does a plastic cup take to break down than a plastic bag?",
-      "options": [
-        "20 years",
-        "30 years",
-        "50 years",
-        "70 years"
-      ],
-      "correctAnswer": 1,
-      "explanation": "50 − 20 = 30 years.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "calc": "50-20",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q025",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does \"single-use\" mean in \"single-use plastic bags\"?",
-      "options": [
-        "Made from paper",
-        "Used by one person every day",
-        "Very strong",
-        "Used only once and then thrown away"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Single-use items are used once and then thrown away; the opposite is \"reusable\".",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q026",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main idea",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "What is the main idea of the text?",
-      "options": [
-        "Plastic disappears quickly in the sea",
-        "Turtles eat only jellyfish",
-        "Plastic pollution harms sea life for a long time, and both laws and personal choices can reduce it",
-        "Paper bags are dangerous for fish"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The text describes how plastic stays in the ocean and harms animals, and suggests ways to reduce it.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q027",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Detail",
-      "objective": "7.4.7.1",
-      "difficulty": "medium",
-      "question": "What breaks plastic into smaller pieces in the sea?",
-      "options": [
-        "Fish and seabirds",
-        "Sunlight and waves",
-        "Rivers and landfills",
-        "Supermarkets"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"Sunlight and waves slowly break it into smaller and smaller pieces.\"",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q028",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Writer's opinion",
-      "objective": "9.4.6.1",
-      "difficulty": "medium",
-      "question": "Which sentence expresses the writer's personal opinion?",
-      "options": [
-        "\"I believe small daily choices ... can make a big difference.\"",
-        "\"Pieces smaller than 5 millimetres are called microplastics.\"",
-        "\"Some countries have already banned single-use plastic bags.\"",
-        "\"Most of it comes from land.\""
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"I believe\" shows the writer's own opinion; the other sentences give facts.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q029",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement is NOT supported by the text?",
-      "options": [
-        "A paper bag breaks down much faster than a plastic bag",
-        "Laws alone cannot solve the problem",
-        "Some supermarkets sell reusable bags",
-        "Plastic disappears completely after a few years in the sea"
-      ],
-      "correctAnswer": 3,
-      "explanation": "The text says \"Plastic does not simply disappear\" – it breaks into microplastics, and a bottle may need about 450 years.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q030",
-      "grade": 9,
-      "variant": 6,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Applying information",
-      "objective": "9.4.4.1",
-      "difficulty": "hard",
-      "question": "Which person follows the scientists' advice best?",
-      "options": [
-        "Asel buys a new plastic bottle of water every day and throws it away",
-        "Daniyar takes a cloth bag to the shop, refuses plastic straws and recycles bottles",
-        "Aruzhan waits for the government to ban all plastic",
-        "Timur burns plastic rubbish in his garden"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Scientists say each of us can help \"by refusing plastic we don't need and by recycling the rest\". Daniyar does both.",
-      "points": 1,
-      "passageId": "G9-V06-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V06-RU-Q031",
-      "grade": 9,
-      "variant": 6,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Стандартный вид",
@@ -776,19 +66,19 @@
       "difficulty": "easy",
       "question": "Длина бактерии 0,000002 м. Какова стандартная запись этого числа?",
       "options": [
-        "2 · 10⁻⁶ м",
-        "0,2 · 10⁻⁵ м",
         "2 · 10⁻⁵ м",
-        "2 · 10⁶ м"
+        "2 · 10⁶ м",
+        "0,2 · 10⁻⁵ м",
+        "2 · 10⁻⁶ м"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Переносим запятую на 6 знаков вправо: 0,000002 = 2 · 10⁻⁶.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q032",
+      "id": "G9-V06-RU-Q002",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -811,7 +101,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q033",
+      "id": "G9-V06-RU-Q003",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -834,7 +124,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q034",
+      "id": "G9-V06-RU-Q004",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -856,7 +146,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q035",
+      "id": "G9-V06-RU-Q005",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -879,7 +169,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q036",
+      "id": "G9-V06-RU-Q006",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -902,7 +192,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q037",
+      "id": "G9-V06-RU-Q007",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -925,7 +215,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q038",
+      "id": "G9-V06-RU-Q008",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -948,7 +238,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q039",
+      "id": "G9-V06-RU-Q009",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -971,7 +261,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q040",
+      "id": "G9-V06-RU-Q010",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -994,7 +284,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q041",
+      "id": "G9-V06-RU-Q011",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -1017,7 +307,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q042",
+      "id": "G9-V06-RU-Q012",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -1040,7 +330,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q043",
+      "id": "G9-V06-RU-Q013",
       "grade": 9,
       "variant": 6,
       "section": "math",
@@ -1063,7 +353,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q044",
+      "id": "G9-V06-RU-Q014",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1073,12 +363,12 @@
       "difficulty": "easy",
       "question": "Какие виды теплопередачи уменьшает вакуум между стенками термоса?",
       "options": [
-        "Теплопроводность и конвекцию",
-        "Только излучение",
         "Только испарение",
-        "Никакие"
+        "Теплопроводность и конвекцию",
+        "Никакие",
+        "Только излучение"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "В вакууме нет частиц, поэтому теплопроводность и конвекция не происходят. Излучение уменьшают зеркальные стенки.",
       "points": 1,
       "passageId": "G9-V06-RU-P-PH1",
@@ -1086,7 +376,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q045",
+      "id": "G9-V06-RU-Q015",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1110,7 +400,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q046",
+      "id": "G9-V06-RU-Q016",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1122,10 +412,10 @@
       "options": [
         "Чтобы усилить конвекцию",
         "Для красоты",
-        "Чтобы уменьшить потери тепла излучением",
-        "Чтобы быстрее остудить чай"
+        "Чтобы быстрее остудить чай",
+        "Чтобы уменьшить потери тепла излучением"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Зеркальная поверхность отражает тепловые лучи обратно, поэтому излучением теряется мало тепла.",
       "points": 1,
       "passageId": "G9-V06-RU-P-PH1",
@@ -1133,7 +423,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q047",
+      "id": "G9-V06-RU-Q017",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1143,12 +433,12 @@
       "difficulty": "hard",
       "question": "Чай в чашке за первый час остыл на 45 °C, а за следующие два часа – всего на 20 °C. В чём причина?",
       "options": [
-        "Масса чая увеличилась",
         "Чем меньше разность температур чая и воздуха, тем медленнее теплообмен",
         "Изменилась теплоёмкость чая",
-        "Комната постепенно нагрелась"
+        "Комната постепенно нагрелась",
+        "Масса чая увеличилась"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Вначале разность температур чая и воздуха большая, поэтому тепло передаётся быстро. По мере приближения к комнатной температуре остывание замедляется.",
       "points": 1,
       "passageId": "G9-V06-RU-P-PH1",
@@ -1156,7 +446,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q048",
+      "id": "G9-V06-RU-Q018",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1166,12 +456,12 @@
       "difficulty": "easy",
       "question": "К какому простому механизму относится тачка?",
       "options": [
+        "Блок",
         "Рычаг",
         "Клин",
-        "Винт",
-        "Блок"
+        "Винт"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Тачка – рычаг, точка опоры которого находится на оси колеса.",
       "points": 1,
       "passageId": "G9-V06-RU-P-PH2",
@@ -1179,7 +469,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q049",
+      "id": "G9-V06-RU-Q019",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1203,7 +493,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q050",
+      "id": "G9-V06-RU-Q020",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1227,7 +517,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q051",
+      "id": "G9-V06-RU-Q021",
       "grade": 9,
       "variant": 6,
       "section": "physics",
@@ -1251,7 +541,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q052",
+      "id": "G9-V06-RU-Q022",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1274,7 +564,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q053",
+      "id": "G9-V06-RU-Q023",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1284,12 +574,12 @@
       "difficulty": "medium",
       "question": "От чего озоновый слой защищает жизнь на Земле?",
       "options": [
-        "От ультрафиолетового излучения",
+        "От кислотных дождей",
         "От метеоритов",
         "От потери тепла",
-        "От кислотных дождей"
+        "От ультрафиолетового излучения"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "В тексте: озоновый слой «поглощает большую часть вредного… ультрафиолетового излучения».",
       "points": 1,
       "passageId": "G9-V06-RU-P-CH1",
@@ -1297,7 +587,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q054",
+      "id": "G9-V06-RU-Q024",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1321,7 +611,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q055",
+      "id": "G9-V06-RU-Q025",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1344,7 +634,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q056",
+      "id": "G9-V06-RU-Q026",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1354,12 +644,12 @@
       "difficulty": "easy",
       "question": "Какова среда раствора, если его pH меньше 7?",
       "options": [
+        "Кислая",
         "Щелочная",
         "Определить невозможно",
-        "Нейтральная",
-        "Кислая"
+        "Нейтральная"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "pH < 7 – кислая среда, pH = 7 – нейтральная, pH > 7 – щелочная. Чем меньше pH, тем сильнее кислотность.",
       "points": 1,
       "passageId": "G9-V06-RU-P-CH2",
@@ -1367,7 +657,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q057",
+      "id": "G9-V06-RU-Q027",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1377,12 +667,12 @@
       "difficulty": "medium",
       "question": "Какая кислота образуется при взаимодействии диоксида серы с водой?",
       "options": [
-        "H₂SO₃",
-        "HNO₃",
         "H₂SO₄",
-        "H₂S"
+        "H₂S",
+        "HNO₃",
+        "H₂SO₃"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "SO₂ + H₂O ⇄ H₂SO₃ (сернистая кислота). Серная кислота H₂SO₄ образуется из SO₃.",
       "points": 1,
       "passageId": "G9-V06-RU-P-CH2",
@@ -1390,7 +680,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q058",
+      "id": "G9-V06-RU-Q028",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1400,12 +690,12 @@
       "difficulty": "medium",
       "question": "Почему кислотные дожди разрушают мраморные (CaCO₃) памятники?",
       "options": [
-        "Кислота окрашивает мрамор",
-        "Кислота реагирует с карбонатом кальция, растворяя его с выделением газа",
         "Мрамор не нейтрализует кислоту",
-        "Мрамор хорошо растворяется в воде"
+        "Мрамор хорошо растворяется в воде",
+        "Кислота реагирует с карбонатом кальция, растворяя его с выделением газа",
+        "Кислота окрашивает мрамор"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "CaCO₃ + 2H⁺ → Ca²⁺ + H₂O + CO₂↑: кислота разрушает карбонат, и поверхность памятника выветривается.",
       "points": 1,
       "passageId": "G9-V06-RU-P-CH2",
@@ -1413,7 +703,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q059",
+      "id": "G9-V06-RU-Q029",
       "grade": 9,
       "variant": 6,
       "section": "chemistry",
@@ -1437,7 +727,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q060",
+      "id": "G9-V06-RU-Q030",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1460,7 +750,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q061",
+      "id": "G9-V06-RU-Q031",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1484,7 +774,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q062",
+      "id": "G9-V06-RU-Q032",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1494,12 +784,12 @@
       "difficulty": "medium",
       "question": "Почему чашки держали при 37 °C?",
       "options": [
-        "Это температура тела человека, благоприятная для бактерий, живущих на человеке",
         "При этой температуре питательная среда застывает",
+        "Это температура тела человека, благоприятная для бактерий, живущих на человеке",
         "На холоде колонии не видны",
         "При этой температуре бактерии погибают"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Бактерии с кожи человека хорошо размножаются при температуре, близкой к температуре тела, поэтому результат виден быстро.",
       "points": 1,
       "passageId": "G9-V06-RU-P-BI1",
@@ -1507,7 +797,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q063",
+      "id": "G9-V06-RU-Q033",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1517,12 +807,12 @@
       "difficulty": "hard",
       "question": "Зачем в опыте нужна чашка, которой никто не касался?",
       "options": [
-        "Она усиливает действие антисептика",
         "Она увеличивает число бактерий",
         "Она лишняя и не влияет на результат",
-        "Она доказывает, что сама питательная среда не загрязнена и колонии попали с рук"
+        "Она доказывает, что сама питательная среда не загрязнена и колонии попали с рук",
+        "Она усиливает действие антисептика"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Это контрольная чашка. То, что в ней колонии не выросли (0), показывает, что бактерии в других чашках попали с рук.",
       "points": 1,
       "passageId": "G9-V06-RU-P-BI1",
@@ -1530,7 +820,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q064",
+      "id": "G9-V06-RU-Q034",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1554,7 +844,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q065",
+      "id": "G9-V06-RU-Q035",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1578,7 +868,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q066",
+      "id": "G9-V06-RU-Q036",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1588,12 +878,12 @@
       "difficulty": "medium",
       "question": "Почему после нагрузки сердце бьётся чаще?",
       "options": [
+        "Сердце устаёт",
         "Мышцам нужно доставить больше кислорода и питательных веществ",
         "Количество крови уменьшается",
-        "Лёгкие прекращают работу",
-        "Сердце устаёт"
+        "Лёгкие прекращают работу"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Работающие мышцы расходуют много кислорода. Сердце бьётся чаще, чтобы быстрее доставлять к ним с кровью кислород и питательные вещества.",
       "points": 1,
       "passageId": "G9-V06-RU-P-BI2",
@@ -1601,7 +891,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q067",
+      "id": "G9-V06-RU-Q037",
       "grade": 9,
       "variant": 6,
       "section": "biology",
@@ -1611,12 +901,12 @@
       "difficulty": "hard",
       "question": "У тренированного спортсмена пульс после нагрузки быстро восстанавливается. Какова главная причина?",
       "options": [
-        "Он никогда не устаёт",
         "У него мало крови",
         "Его лёгкие не работают",
-        "Его сердце за одно сокращение выталкивает больше крови, поэтому нужно реже сокращаться"
+        "Его сердце за одно сокращение выталкивает больше крови, поэтому нужно реже сокращаться",
+        "Он никогда не устаёт"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Тренировки укрепляют сердечную мышцу: объём крови, выталкиваемый за одно сокращение, растёт, поэтому организм быстрее возвращается к норме.",
       "points": 1,
       "passageId": "G9-V06-RU-P-BI2",
@@ -1624,7 +914,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q068",
+      "id": "G9-V06-RU-Q038",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1634,12 +924,12 @@
       "difficulty": "easy",
       "question": "Какова основная причина землетрясений?",
       "options": [
-        "Обилие осадков",
         "Только притяжение Луны",
-        "Движение литосферных плит",
-        "Сильный ветер"
+        "Сильный ветер",
+        "Обилие осадков",
+        "Движение литосферных плит"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "В тексте: землетрясение происходит, когда напряжение, накопившееся в земной коре при движении плит, внезапно высвобождается.",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE1",
@@ -1647,7 +937,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q069",
+      "id": "G9-V06-RU-Q039",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1670,7 +960,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q070",
+      "id": "G9-V06-RU-Q040",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1680,12 +970,12 @@
       "difficulty": "medium",
       "question": "Как нужно действовать, если землетрясение началось, когда вы в здании?",
       "options": [
-        "Быстро спуститься на лифте",
+        "Укрыться под прочным столом, держаться подальше от окон и шкафов",
         "Подойти к окну и посмотреть на улицу",
         "Бегом подняться по лестнице на верхний этаж",
-        "Укрыться под прочным столом, держаться подальше от окон и шкафов"
+        "Быстро спуститься на лифте"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Во время толчков важно защититься от падающих предметов и осколков стекла. На лифте ехать нельзя – он может остановиться.",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE1",
@@ -1693,7 +983,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q071",
+      "id": "G9-V06-RU-Q041",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1703,12 +993,12 @@
       "difficulty": "hard",
       "question": "Чем можно объяснить сейсмическую активность Тянь-Шаня?",
       "options": [
-        "Горы молодые, их поднятие продолжается: давление Индийской плиты на Евразийскую накапливает напряжение в земной коре",
-        "Горы старые и полностью разрушены",
         "В горах много ледников",
-        "Горы расположены на берегу океана"
+        "Горы расположены на берегу океана",
+        "Горы старые и полностью разрушены",
+        "Горы молодые, их поднятие продолжается: давление Индийской плиты на Евразийскую накапливает напряжение в земной коре"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "В тексте сказано, что Тянь-Шань – «молодые горы, они продолжают подниматься». Столкновение плит продолжается, поэтому накапливается напряжение и происходят землетрясения.",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE1",
@@ -1716,7 +1006,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q072",
+      "id": "G9-V06-RU-Q042",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1726,12 +1016,12 @@
       "difficulty": "easy",
       "question": "Что такое ветровая эрозия?",
       "options": [
-        "Орошение земли",
-        "Разрушение почвы ветром и унос её плодородного слоя",
         "Смыв почвы водой",
-        "Внесение удобрений в почву"
+        "Внесение удобрений в почву",
+        "Разрушение почвы ветром и унос её плодородного слоя",
+        "Орошение земли"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "В тексте: «сильные ветры уносили плодородный слой распаханной земли – началась ветровая эрозия».",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE2",
@@ -1739,7 +1029,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q073",
+      "id": "G9-V06-RU-Q043",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1763,7 +1053,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q074",
+      "id": "G9-V06-RU-Q044",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1773,12 +1063,12 @@
       "difficulty": "medium",
       "question": "Почему распашка целины усилила ветровую эрозию?",
       "options": [
-        "Распашка сделала почву тяжелее",
-        "Зерновые разрушают почву",
+        "Распаханную землю перестал защищать естественный травяной покров",
         "На целине не было ветра",
-        "Распаханную землю перестал защищать естественный травяной покров"
+        "Распашка сделала почву тяжелее",
+        "Зерновые разрушают почву"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Корни естественных степных трав удерживали почву. Распаханную землю без травы ветер легко уносил.",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE2",
@@ -1786,7 +1076,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V06-RU-Q075",
+      "id": "G9-V06-RU-Q045",
       "grade": 9,
       "variant": 6,
       "section": "geography",
@@ -1796,12 +1086,12 @@
       "difficulty": "hard",
       "question": "Почему на высохшем дне Арала высаживают именно саксаул?",
       "options": [
-        "Он устойчив к засухе и засолённым почвам, его корни закрепляют песок и уменьшают пыль",
         "Он растёт только в воде",
         "Он быстро растёт и плодоносит",
-        "Он испаряет много воды и увлажняет воздух"
+        "Он испаряет много воды и увлажняет воздух",
+        "Он устойчив к засухе и засолённым почвам, его корни закрепляют песок и уменьшают пыль"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Саксаул – растение, приспособленное к пустыне: растёт при малом количестве воды и на засолённой почве, а глубокие корни удерживают песок и соль.",
       "points": 1,
       "passageId": "G9-V06-RU-P-GE2",

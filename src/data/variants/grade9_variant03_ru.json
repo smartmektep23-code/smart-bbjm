@@ -6,24 +6,6 @@
   "focus": "Функциональная грамотность: применение знаний в повседневных жизненных ситуациях",
   "passages": [
     {
-      "id": "G9-V03-RU-P-KK",
-      "title": "Алғашқы табыс: оны қалай жұмсаймыз?",
-      "text": "Тоғызыншы сыныпта оқитын Айгерім жазғы демалыста ата-анасының келісімімен ауылдық кітапханада кішкентай балаларға кітап оқуға көмектесті. Айдың соңында ол алғашқы еңбекақысын – 60 000 теңге алды. Қуанғаны сонша, ол бірден дүкенге барып, қымбат құлаққап сатып алғысы келді. Бірақ анасы оған «50/30/20» ережесін үйретті.\nБұл ереже бойынша табыстың жартысы (50%) қажеттіліктерге – жол ақысына, тамаққа, оқу құралдарына жұмсалады. 30%-ы қалауларға – ойын-сауыққа, сыйлықтарға, сәнді заттарға бөлінеді. Ал қалған 20%-ы міндетті түрде жинаққа салынады.\nҚаржы мамандары жинақтың бір бөлігін «қаржылық жастық» ретінде сақтауға кеңес береді. Бұл – күтпеген шығындарға, мысалы, телефон бұзылып қалғанда немесе ауырып қалғанда жұмсалатын қор.\nСарапшылар тағы бір қарапайым әдісті ұсынады: қымбат зат сатып алмас бұрын бір тәулік күтіңіз. Егер ертеңіне де ол зат қажет болып көрінсе, сатып алуға болады. Бұл импульсивті, яғни ойланбай, кенеттен жасалатын сатып алулардан сақтайды.\nАйгерім кеңесті тыңдады. Ол құлаққапқа бірден ақша жұмсамай, «қалаулар» бөлігінен ақша жинап, оны кейінірек сатып алуды ұйғарды. «Ақшаны табудан гөрі оны дұрыс жұмсау қиынырақ екен», – дейді ол.\n\nАйгерімнің айлық бюджеті:\n| Бөлім | Үлесі | Сомасы, тг |\n| Қажеттіліктер | 50% | 30 000 |\n| Қалаулар | 30% | 18 000 |\n| Жинақ | 20% | 12 000 |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V03-RU-P-RU",
-      "title": "Как не попасться на фейк",
-      "text": "Каждый день мы получаем десятки сообщений в мессенджерах и социальных сетях. Среди них немало фейков – ложных новостей, которые выдают себя за правду. Например, весной в школьных чатах разошлось сообщение: «Срочно! С завтрашнего дня все школы закрываются на карантин. Перешлите всем!» Многие поверили и переслали его, хотя на официальном сайте управления образования ничего подобного не было.\nПочему фейки так быстро распространяются? Во-первых, они вызывают сильные эмоции – страх, возмущение или восторг. Человек, охваченный эмоциями, реже проверяет информацию. Во-вторых, их легко переслать одним нажатием кнопки.\nСпециалисты по медиаграмотности советуют задавать себе несколько вопросов. Кто автор сообщения? Есть ли ссылка на первоисточник? Сообщают ли об этом другие надёжные издания? Не слишком ли много восклицательных знаков и призывов «срочно переслать»? Если ответы вызывают сомнения, лучше ничего не пересылать.\nОсобую осторожность нужно проявлять с фотографиями. Старый снимок могут выдать за свежий, а изображение – отредактировать. Проверить, где ещё публиковалось фото, помогает поиск по картинке.\nНа мой взгляд, умение проверять информацию сегодня так же важно, как умение читать и писать. Ведь каждый, кто пересылает фейк, невольно становится его соавтором.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-P-EN",
-      "title": "Summer Camp Helpers Wanted",
-      "text": "SUMMER CAMP HELPERS WANTED\nGreen Valley Day Camp is looking for friendly teenagers to help our team for four weeks this July!\nWho can apply? Young people aged 15–17. If you are under 16, you will need written permission from a parent.\nWhat will you do?\n• help younger children (aged 7–10) with games and sports\n• prepare materials for art and craft lessons\n• keep the camp tidy after lunch\nWhen? Monday to Friday, 9 am – 1 pm. Weekends are free.\nWhat do we offer? 25,000 tenge per week, a free lunch every day and a certificate at the end of the camp.\nWhat do we need from you? You must be patient, responsible and good at working in a team. Experience with children is useful but not necessary – we will give you two days of training at the end of June. You do not need to speak English, but if you can, it is a plus because some children come from international families.\nHow to apply: send a short letter about yourself to camp@greenvalley.example before 15 May. Tell us why you want to work with children and what hobbies you have.\nWe look forward to hearing from you!",
-      "lang": "en"
-    },
-    {
       "id": "G9-V03-RU-P-PH1",
       "title": "Горка в аквапарке",
       "text": "Высота горки в аквапарке 5 м. Ребёнок массой 40 кг начал скатываться с вершины горки из состояния покоя. Примите g = 10 Н/кг.\nПо расчёту без трения скорость ребёнка внизу была бы наибольшей. Но измерение показало, что скорость ребёнка в нижней точке горки была 8 м/с.",
@@ -77,698 +59,6 @@
       "id": "G9-V03-RU-Q001",
       "grade": 9,
       "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "«50/30/20» ережесі бойынша табыстың 20%-ы неге бөлінеді?",
-      "options": [
-        "Жинаққа",
-        "Қажеттіліктерге",
-        "Ойын-сауыққа",
-        "Сыйлықтарға"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтінде: «қалған 20%-ы міндетті түрде жинаққа салынады».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q002",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Кесте бойынша Айгерім қалауларға айына қанша теңге бөледі?",
-      "options": [
-        "12 000 тг",
-        "18 000 тг",
-        "30 000 тг",
-        "60 000 тг"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Кестеде «Қалаулар – 30% – 18 000».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "calc": "60000*0.3",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q003",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша «қаржылық жастық» дегеніміз не?",
-      "options": [
-        "Ата-ананың беретін қалта ақшасы",
-        "Қымбат заттарға арналған несие",
-        "Күтпеген шығындарға жұмсалатын қор",
-        "Ойын-сауыққа бөлінген ақша"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде: «Бұл – күтпеген шығындарға... жұмсалатын қор».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q004",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Тілдік құралдар",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтіндегі «импульсивті сатып алу» тіркесінің мағынасы қандай?",
-      "options": [
-        "Интернет арқылы сатып алу",
-        "Ақшаны жинап алып, кейін сатып алу",
-        "Жеңілдікпен сатып алу",
-        "Ойланбай, кенеттен сатып алу"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Автор тіркесті өзі түсіндіреді: «импульсивті, яғни ойланбай, кенеттен жасалатын сатып алулар».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q005",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Негізгі ойды анықтау",
-      "objective": "5.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі ойы қандай?",
-      "options": [
-        "Табысты жоспарлап, бір бөлігін жинаққа салу – дұрыс қаржылық әдет",
-        "Кітапханада жұмыс істеу оңай",
-        "Жасөспірімдерге жұмыс істеуге болмайды",
-        "Құлаққап – жасөспірімнің ең қажетті заты"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтін табысты бөлудің ережесін, жинақ пен «қаржылық жастықтың» маңызын және ойланып сатып алуды түсіндіреді.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q006",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Себеп-салдар байланысы",
-      "objective": "8.2.6.1",
-      "difficulty": "medium",
-      "question": "Сарапшылар қымбат зат алмас бұрын неге бір тәулік күтуге кеңес береді?",
-      "options": [
-        "Дүкендер түнде жабық болады",
-        "Заттың шынымен қажет екенін тексеріп, ойланбай сатып алудан сақтану үшін",
-        "Ата-анасынан рұқсат алу үшін",
-        "Ертеңіне баға міндетті түрде төмендейді"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде: «Егер ертеңіне де ол зат қажет болып көрінсе, сатып алуға болады. Бұл импульсивті... сатып алулардан сақтайды».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q007",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін түрі мен стилі",
-      "objective": "9.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі мақсаты мен стилі қандай?",
-      "options": [
-        "Ресми іс қағаздар стилі: бұйрық беру",
-        "Ғылыми стиль: зерттеу нәтижесін дәлелдеу",
-        "Публицистикалық стиль: өмірлік мысал арқылы кеңес беріп, оқырманды сендіру",
-        "Көркем стиль: оқырманның көңіл-күйіне әсер ету"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтін өмірлік мысалға (Айгерімнің тарихы) және мамандардың кеңесіне сүйеніп, оқырманды дұрыс қаржылық әдетке шақырады.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q008",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін бойынша қорытынды",
-      "objective": "8.2.4.1",
-      "difficulty": "medium",
-      "question": "Айгерімнің «Ақшаны табудан гөрі оны дұрыс жұмсау қиынырақ екен» деген сөзінен қандай қорытынды жасауға болады?",
-      "options": [
-        "Ол жұмыс істегісі келмейді",
-        "Ол құлаққапты бірден сатып алды",
-        "Ол бүкіл ақшасын жинаққа салды",
-        "Ол ақшаны жоспарлап жұмсау үшін ерік-жігер мен шешім қажет екенін түсінді"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Айгерім бірден сатып алмай, ақшаны жинауды ұйғарды; оның сөзі жұмсауды жоспарлаудың қиындығын мойындайды.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q009",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтінді өмірмен байланыстыру",
-      "objective": "7.2.5.1",
-      "difficulty": "hard",
-      "question": "Құлаққаптың бағасы 36 000 тг. Айгерім оған тек «қалаулар» бөлігінен ақша жинаса және айлық табысы өзгермесе, құлаққапты ең ерте неше айдан кейін сатып ала алады?",
-      "options": [
-        "1 айдан кейін",
-        "2 айдан кейін",
-        "3 айдан кейін",
-        "6 айдан кейін"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Айына қалауларға 18 000 тг бөлінеді: 36 000 : 18 000 = 2 ай.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "calc": "36000/18000",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q010",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтін ақпаратын бағалау",
-      "objective": "9.2.6.1",
-      "difficulty": "hard",
-      "question": "Төмендегі пікірлердің қайсысы мәтін мазмұнына қайшы келеді?",
-      "options": [
-        "Жинақтың бір бөлігін күтпеген шығындарға сақтаған жөн",
-        "Айгерім алғашқы еңбекақысын жазғы демалыста тапты",
-        "Айгерім анасының кеңесінен кейін құлаққапты сол күні сатып алды",
-        "Табыстың жартысы қажеттіліктерге жұмсалады"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде Айгерім «құлаққапқа бірден ақша жұмсамай... кейінірек сатып алуды ұйғарды» делінген, сондықтан бұл пікір мәтінге қайшы.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q011",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Какое сообщение, по словам автора, разошлось весной в школьных чатах?",
-      "options": [
-        "О переносе экзаменов",
-        "О закрытии всех школ на карантин",
-        "Об отмене летних каникул",
-        "О новом расписании автобусов"
-      ],
-      "correctAnswer": 1,
-      "explanation": "В тексте: «С завтрашнего дня все школы закрываются на карантин».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q012",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "Что, согласно тексту, помогает проверить, где ещё публиковалась фотография?",
-      "options": [
-        "Поиск по картинке",
-        "Комментарии в чате",
-        "Количество лайков",
-        "Фоторедактор"
-      ],
-      "correctAnswer": 0,
-      "explanation": "В тексте: «Проверить, где ещё публиковалось фото, помогает поиск по картинке».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q013",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Причина и следствие",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "Какую первую причину быстрого распространения фейков называет автор?",
-      "options": [
-        "Фейки всегда сопровождаются фотографиями",
-        "Фейки публикуют на официальных сайтах",
-        "Фейки пишут известные журналисты",
-        "Фейки вызывают сильные эмоции, и человек реже проверяет информацию"
-      ],
-      "correctAnswer": 3,
-      "explanation": "«Во-первых, они вызывают сильные эмоции... Человек, охваченный эмоциями, реже проверяет информацию».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q014",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Фотографии в интернете всегда настоящие",
-        "Социальные сети нужно запретить",
-        "Информацию нужно проверять, прежде чем верить ей и пересылать её",
-        "Все новости в интернете ложные"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Автор объясняет, почему распространяются фейки, и даёт советы, как проверять информацию перед пересылкой.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q015",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Факт и мнение",
-      "objective": "9.3.3.1",
-      "difficulty": "medium",
-      "question": "Какое предложение выражает мнение автора, а не факт?",
-      "options": [
-        "«На официальном сайте управления образования ничего подобного не было»",
-        "«На мой взгляд, умение проверять информацию сегодня так же важно, как умение читать и писать»",
-        "«Старый снимок могут выдать за свежий»",
-        "«Каждый день мы получаем десятки сообщений в мессенджерах и социальных сетях»"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Слова «На мой взгляд» прямо указывают на личную оценку автора.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q016",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Значение слова в контексте",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему автор называет человека, переславшего фейк, «соавтором»?",
-      "options": [
-        "Потому что он тоже участвует в распространении ложной информации",
-        "Потому что он сам придумал новость",
-        "Потому что он работает в редакции",
-        "Потому что он подписал сообщение своим именем"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Пересылая фейк, человек помогает ему распространяться, то есть становится участником обмана, даже не желая этого («невольно»).",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q017",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Стиль текста",
-      "objective": "9.3.2.1",
-      "difficulty": "medium",
-      "question": "К какому стилю речи относится текст?",
-      "options": [
-        "Художественному",
-        "Научному",
-        "Официально-деловому",
-        "Публицистическому"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Текст обращается к актуальной общественной проблеме, приводит пример, даёт советы и выражает позицию автора – признаки публицистического стиля.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q018",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Скрытая информация",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Что можно понять из примера о сообщении про карантин?",
-      "options": [
-        "Сообщение отправил директор школы",
-        "Весной школы всегда закрываются",
-        "Многие не проверили информацию на официальном источнике",
-        "Управление образования действительно закрыло школы"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Автор подчёркивает, что «многие поверили и переслали», хотя на официальном сайте такой информации не было, – значит, источник не проверили.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q019",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Какую позицию занимает автор?",
-      "options": [
-        "Считает, что фейки безопасны, если их немного",
-        "Считает умение проверять информацию базовым навыком каждого человека",
-        "Призывает не пользоваться мессенджерами",
-        "Считает, что проверять информацию должны только журналисты"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Автор сравнивает это умение с умением читать и писать и говорит об ответственности «каждого, кто пересылает фейк».",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q020",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Применение информации",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Ученик получил сообщение: «Учёные доказали, что этот напиток лечит все болезни! Срочно перешли 10 друзьям!!!» Автора и ссылки нет. Как следует поступить согласно советам из текста?",
-      "options": [
-        "Добавить свой комментарий и переслать",
-        "Проверить первоисточник и сообщения надёжных изданий, а при сомнениях не пересылать",
-        "Сразу переслать, ведь это касается здоровья",
-        "Переслать только близким друзьям"
-      ],
-      "correctAnswer": 1,
-      "explanation": "В сообщении есть все признаки фейка: нет автора и ссылки, много восклицательных знаков, призыв «срочно переслать». Совет текста – проверить и при сомнениях ничего не пересылать.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q021",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "How old are the children that the helpers will work with?",
-      "options": [
-        "15–17",
-        "5–7",
-        "7–10",
-        "10–14"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The advert says: \"help younger children (aged 7–10)\". 15–17 is the age of the helpers.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q022",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "What is the deadline for applications?",
-      "options": [
-        "The end of the camp",
-        "The end of June",
-        "1 July",
-        "15 May"
-      ],
-      "correctAnswer": 3,
-      "explanation": "\"send a short letter about yourself ... before 15 May\".",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q023",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "5.4.1.1",
-      "difficulty": "easy",
-      "question": "What do helpers get in addition to money?",
-      "options": [
-        "A free lunch every day and a certificate",
-        "A free trip abroad",
-        "Free English lessons",
-        "A free laptop"
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"25,000 tenge per week, a free lunch every day and a certificate at the end of the camp\".",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q024",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Using information",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "How much money will a helper earn if they work for the whole camp?",
-      "options": [
-        "25,000 tenge",
-        "75,000 tenge",
-        "100,000 tenge",
-        "125,000 tenge"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The camp lasts four weeks: 4 × 25,000 = 100,000 tenge.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q025",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does the word \"tidy\" mean in \"keep the camp tidy after lunch\"?",
-      "options": [
-        "Closed",
-        "Full of children",
-        "Clean and in order",
-        "Quiet"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Keeping a place tidy means keeping it clean and in order.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q026",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main purpose",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "What is the main purpose of the text?",
-      "options": [
-        "To explain how to learn English",
-        "To describe a holiday at Green Valley",
-        "To advertise a camp for young children",
-        "To find teenagers to work as camp helpers"
-      ],
-      "correctAnswer": 3,
-      "explanation": "The title and every part of the text describe a job for teenagers: who can apply, what they do and how to apply.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q027",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Detail",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "Which of these young people can apply WITHOUT a parent's written permission?",
-      "options": [
-        "Arman, 16",
-        "Kamila, 18",
-        "Daniyar, 14",
-        "Madina, 15"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Applicants must be 15–17, and only those under 16 need permission. A 14- and an 18-year-old cannot apply; a 15-year-old needs permission.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q028",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Detail",
-      "objective": "7.4.7.1",
-      "difficulty": "medium",
-      "question": "What does the advert say about experience with children?",
-      "options": [
-        "Only helpers with experience will get a certificate",
-        "It is useful, but the camp will train helpers anyway",
-        "It is not useful at all",
-        "It is necessary for all helpers"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"Experience with children is useful but not necessary – we will give you two days of training\".",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q029",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement does NOT agree with the advert?",
-      "options": [
-        "Training takes place before the camp starts",
-        "Helpers work only in the mornings",
-        "Helpers must speak English well",
-        "Helpers have weekends free"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The advert says: \"You do not need to speak English, but if you can, it is a plus\". The other statements agree with the text (9 am – 1 pm, weekends free, training at the end of June).",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q030",
-      "grade": 9,
-      "variant": 3,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Applying information",
-      "objective": "9.4.4.1",
-      "difficulty": "hard",
-      "question": "Which applicant is the most suitable for this job?",
-      "options": [
-        "Timur, 17: patient, plays football with his younger brothers, free every morning in July",
-        "Saule, 15: very good at art, but on holiday with her family for two weeks in mid-July",
-        "Nurlan, 18: an experienced sports coach, free all summer",
-        "Dana, 16: likes children, but can only work at weekends"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Timur fits the age, the schedule and the personal qualities. Saule would miss half of the camp, Nurlan is too old, and the camp does not work at weekends.",
-      "points": 1,
-      "passageId": "G9-V03-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V03-RU-Q031",
-      "grade": 9,
-      "variant": 3,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Уравнения",
@@ -789,7 +79,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q032",
+      "id": "G9-V03-RU-Q002",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -812,7 +102,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q033",
+      "id": "G9-V03-RU-Q003",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -835,7 +125,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q034",
+      "id": "G9-V03-RU-Q004",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -858,7 +148,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q035",
+      "id": "G9-V03-RU-Q005",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -881,7 +171,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q036",
+      "id": "G9-V03-RU-Q006",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -904,7 +194,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q037",
+      "id": "G9-V03-RU-Q007",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -927,7 +217,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q038",
+      "id": "G9-V03-RU-Q008",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -950,7 +240,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q039",
+      "id": "G9-V03-RU-Q009",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -973,7 +263,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q040",
+      "id": "G9-V03-RU-Q010",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -996,7 +286,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q041",
+      "id": "G9-V03-RU-Q011",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -1019,7 +309,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q042",
+      "id": "G9-V03-RU-Q012",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -1029,12 +319,12 @@
       "difficulty": "hard",
       "question": "Есть пицца диаметром 30 см и пицца диаметром 40 см. Во сколько раз площадь большой пиццы больше площади маленькой?",
       "options": [
-        "В 4/3 раза",
         "В 16/9 раза",
         "В 2 раза",
-        "В 64/27 раза"
+        "В 64/27 раза",
+        "В 4/3 раза"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Отношение площадей подобных фигур равно квадрату коэффициента подобия: (40/30)² = 16/9 ≈ 1,78.",
       "points": 1,
       "source": "authored",
@@ -1042,7 +332,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q043",
+      "id": "G9-V03-RU-Q013",
       "grade": 9,
       "variant": 3,
       "section": "math",
@@ -1065,7 +355,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q044",
+      "id": "G9-V03-RU-Q014",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1089,7 +379,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q045",
+      "id": "G9-V03-RU-Q015",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1113,7 +403,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q046",
+      "id": "G9-V03-RU-Q016",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1137,7 +427,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q047",
+      "id": "G9-V03-RU-Q017",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1161,7 +451,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q048",
+      "id": "G9-V03-RU-Q018",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1171,12 +461,12 @@
       "difficulty": "easy",
       "question": "Какая линза нужна для очков Ерлана?",
       "options": [
-        "Призма",
-        "Собирающая (выпуклая) линза",
         "Плоское стекло",
-        "Рассеивающая (вогнутая) линза"
+        "Призма",
+        "Рассеивающая (вогнутая) линза",
+        "Собирающая (выпуклая) линза"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Близорукость исправляют рассеивающей линзой; её оптическая сила отрицательна (знак «−» в рецепте).",
       "points": 1,
       "passageId": "G9-V03-RU-P-PH2",
@@ -1184,7 +474,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q049",
+      "id": "G9-V03-RU-Q019",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1208,7 +498,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q050",
+      "id": "G9-V03-RU-Q020",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1218,12 +508,12 @@
       "difficulty": "medium",
       "question": "Где в близоруком глазу без очков формируется изображение удалённого предмета?",
       "options": [
-        "Точно на сетчатке",
         "За сетчаткой",
         "Перед сетчаткой",
-        "Изображение вообще не формируется"
+        "Изображение вообще не формируется",
+        "Точно на сетчатке"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "При близорукости оптическая сила глаза слишком велика (или глазное яблоко удлинено), поэтому лучи сходятся перед сетчаткой.",
       "points": 1,
       "passageId": "G9-V03-RU-P-PH2",
@@ -1231,7 +521,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q051",
+      "id": "G9-V03-RU-Q021",
       "grade": 9,
       "variant": 3,
       "section": "physics",
@@ -1242,11 +532,11 @@
       "question": "Дедушка держит книгу на расстоянии 6 см от лупы. Во сколько раз лупа увеличивает буквы?",
       "options": [
         "В 1,5 раза",
-        "В 2,5 раза",
         "В 4 раза",
+        "В 2,5 раза",
         "В 0,6 раза"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "1/f = 1/F − 1/d = 1/10 − 1/6 = −1/15, f = −15 см (мнимое изображение). Увеличение: Г = |f| : d = 15 : 6 = 2,5.",
       "points": 1,
       "passageId": "G9-V03-RU-P-PH2",
@@ -1255,7 +545,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q052",
+      "id": "G9-V03-RU-Q022",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1279,7 +569,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q053",
+      "id": "G9-V03-RU-Q023",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1303,7 +593,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q054",
+      "id": "G9-V03-RU-Q024",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1313,12 +603,12 @@
       "difficulty": "medium",
       "question": "Для чего в основном растению нужны азотные удобрения?",
       "options": [
-        "Для улучшения корневой системы и цветения (основная роль)",
-        "Для повышения кислотности почвы",
+        "Для полной защиты растения от вредителей",
         "Для роста стеблей и листьев, то есть зелёной массы",
-        "Для полной защиты растения от вредителей"
+        "Для улучшения корневой системы и цветения (основная роль)",
+        "Для повышения кислотности почвы"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Азот входит в состав белков и хлорофилла, поэтому обеспечивает вегетативный рост (зелёную массу). На корни и цветение больше влияет фосфор.",
       "points": 1,
       "passageId": "G9-V03-RU-P-CH1",
@@ -1326,7 +616,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q055",
+      "id": "G9-V03-RU-Q025",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1350,7 +640,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q056",
+      "id": "G9-V03-RU-Q026",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1360,12 +650,12 @@
       "difficulty": "easy",
       "question": "К какому классу неорганических соединений относится Mg(OH)₂?",
       "options": [
-        "Основание",
+        "Оксид",
         "Кислота",
         "Соль",
-        "Оксид"
+        "Основание"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Mg(OH)₂ – соединение из атома металла и гидроксогрупп, то есть основание.",
       "points": 1,
       "passageId": "G9-V03-RU-P-CH2",
@@ -1373,7 +663,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q057",
+      "id": "G9-V03-RU-Q027",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1383,12 +673,12 @@
       "difficulty": "medium",
       "question": "Какая соль образуется при взаимодействии гидроксида магния с соляной кислотой?",
       "options": [
+        "MgCl₂",
         "MgH₂",
         "MgO",
-        "MgCl",
-        "MgCl₂"
+        "MgCl"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O. Магний двухвалентен, поэтому формула соли MgCl₂.",
       "points": 1,
       "passageId": "G9-V03-RU-P-CH2",
@@ -1396,7 +686,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q058",
+      "id": "G9-V03-RU-Q028",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1406,12 +696,12 @@
       "difficulty": "medium",
       "question": "Какой газ выделяется в желудке при взаимодействии пищевой соды с соляной кислотой?",
       "options": [
-        "Водород",
-        "Кислород",
+        "Хлор",
         "Углекислый газ",
-        "Хлор"
+        "Водород",
+        "Кислород"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "NaHCO₃ + HCl → NaCl + H₂O + CO₂↑; сокращённое ионное уравнение: HCO₃⁻ + H⁺ → H₂O + CO₂↑.",
       "points": 1,
       "passageId": "G9-V03-RU-P-CH2",
@@ -1419,7 +709,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q059",
+      "id": "G9-V03-RU-Q029",
       "grade": 9,
       "variant": 3,
       "section": "chemistry",
@@ -1443,7 +733,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q060",
+      "id": "G9-V03-RU-Q030",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1453,12 +743,12 @@
       "difficulty": "easy",
       "question": "Какие клетки крови вырабатывают антитела?",
       "options": [
-        "Тромбоциты",
         "Лимфоциты",
-        "Нейроны",
-        "Эритроциты"
+        "Эритроциты",
+        "Тромбоциты",
+        "Нейроны"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Антитела вырабатывают В-лимфоциты (и образующиеся из них плазматические клетки) – одна из разновидностей лейкоцитов.",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI1",
@@ -1466,7 +756,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q061",
+      "id": "G9-V03-RU-Q031",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1476,12 +766,12 @@
       "difficulty": "medium",
       "question": "Как называется иммунитет, возникающий в результате вакцинации?",
       "options": [
-        "Естественный пассивный иммунитет",
         "Врождённый естественный иммунитет",
-        "Искусственный активный иммунитет",
-        "Искусственный пассивный иммунитет"
+        "Искусственный пассивный иммунитет",
+        "Естественный пассивный иммунитет",
+        "Искусственный активный иммунитет"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "При вакцинации организм сам вырабатывает антитела (активный), а антиген вводится намеренно (искусственный). Лечебная сыворотка с готовыми антителами даёт пассивный иммунитет.",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI1",
@@ -1489,7 +779,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q062",
+      "id": "G9-V03-RU-Q032",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1501,10 +791,10 @@
       "options": [
         "В 10 раз",
         "В 2 раза",
-        "В 8 раз",
-        "В 4 раза"
+        "В 4 раза",
+        "В 8 раз"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Наибольший уровень после первой дозы – 20, после второй – 80. 80 : 20 = 4 раза.",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI1",
@@ -1513,7 +803,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q063",
+      "id": "G9-V03-RU-Q033",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1523,12 +813,12 @@
       "difficulty": "hard",
       "question": "Почему иммунный ответ на вторую дозу был намного быстрее и сильнее?",
       "options": [
+        "Число эритроцитов увеличилось вдвое",
         "Клетки памяти, появившиеся после первой дозы, быстро «узнали» антиген",
         "Во второй вакцине было больше антител",
-        "После второй дозы подросток принимал антибиотик",
-        "Число эритроцитов увеличилось вдвое"
+        "После второй дозы подросток принимал антибиотик"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "После первой встречи остаются клетки памяти. При повторном попадании антигена они быстро размножаются и вырабатывают много антител – вторичный иммунный ответ.",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI1",
@@ -1536,7 +826,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q064",
+      "id": "G9-V03-RU-Q034",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1560,7 +850,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q065",
+      "id": "G9-V03-RU-Q035",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1584,7 +874,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q066",
+      "id": "G9-V03-RU-Q036",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1594,12 +884,12 @@
       "difficulty": "medium",
       "question": "Где и как в лёгких кислород переходит из воздуха в кровь?",
       "options": [
-        "В бронхах, путём фильтрации",
         "В гортани, путём осмоса",
         "В трахее, путём активного транспорта",
-        "В альвеолах, путём диффузии"
+        "В альвеолах, путём диффузии",
+        "В бронхах, путём фильтрации"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Газообмен идёт путём диффузии через тонкие стенки альвеол и капилляров: кислород переходит из области высокой концентрации (альвеолы) в область низкой (кровь).",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI2",
@@ -1607,7 +897,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q067",
+      "id": "G9-V03-RU-Q037",
       "grade": 9,
       "variant": 3,
       "section": "biology",
@@ -1617,12 +907,12 @@
       "difficulty": "hard",
       "question": "Почему ЖЁЛ, измеренная спирометром, меньше общего объёма воздуха в лёгких?",
       "options": [
-        "Даже после максимального выдоха в лёгких остаётся остаточный воздух, который не измеряется",
-        "Часть воздуха попадает в желудок",
         "Во время измерения ученик задерживает дыхание",
-        "Спирометр измеряет только объём вдоха"
+        "Даже после максимального выдоха в лёгких остаётся остаточный воздух, который не измеряется",
+        "Спирометр измеряет только объём вдоха",
+        "Часть воздуха попадает в желудок"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Даже после самого глубокого выдоха в лёгких остаётся около 1–1,5 л остаточного воздуха; он не даёт альвеолам слипаться. Остаточный объём в ЖЁЛ не входит.",
       "points": 1,
       "passageId": "G9-V03-RU-P-BI2",
@@ -1630,7 +920,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q068",
+      "id": "G9-V03-RU-Q038",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1640,12 +930,12 @@
       "difficulty": "easy",
       "question": "Каким прибором измеряют количество осадков?",
       "options": [
-        "Гигрометр",
         "Осадкомер",
-        "Флюгер",
-        "Барометр"
+        "Барометр",
+        "Гигрометр",
+        "Флюгер"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Барометр измеряет давление, гигрометр – влажность, флюгер – направление ветра; осадки измеряют осадкомером.",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE1",
@@ -1653,7 +943,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q069",
+      "id": "G9-V03-RU-Q039",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1677,7 +967,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q070",
+      "id": "G9-V03-RU-Q040",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1701,7 +991,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q071",
+      "id": "G9-V03-RU-Q041",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1711,12 +1001,12 @@
       "difficulty": "hard",
       "question": "Судя по таблице, самые холодные ночи приходятся на ясные дни. В чём причина?",
       "options": [
-        "Осадки охлаждают воздух",
-        "В ясные дни солнце сильнее нагревает землю",
+        "Без облаков земная поверхность ночью интенсивно отдаёт тепло в пространство, а такая погода чаще всего характерна для антициклона",
         "В ясные дни ветер всегда дует с юга",
-        "Без облаков земная поверхность ночью интенсивно отдаёт тепло в пространство, а такая погода чаще всего характерна для антициклона"
+        "Осадки охлаждают воздух",
+        "В ясные дни солнце сильнее нагревает землю"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Облака удерживают тепло, уходящее от земной поверхности. При ясном небе (в антициклоне, частом зимой в Казахстане) ночное излучение сильное, поэтому мороз усиливается.",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE1",
@@ -1724,7 +1014,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q072",
+      "id": "G9-V03-RU-Q042",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1734,12 +1024,12 @@
       "difficulty": "easy",
       "question": "Какое месторождение из таблицы расположено на морском шельфе?",
       "options": [
-        "Экибастуз",
-        "Жезказган",
+        "Тенгиз",
         "Кашаган",
-        "Тенгиз"
+        "Экибастуз",
+        "Жезказган"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "В таблице у Кашагана указано «шельф Каспийского моря». Тенгиз расположен на суше.",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE2",
@@ -1747,7 +1037,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q073",
+      "id": "G9-V03-RU-Q043",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1757,12 +1047,12 @@
       "difficulty": "medium",
       "question": "На каком месторождении добывают основное сырьё чёрной металлургии?",
       "options": [
+        "Экибастуз",
         "Жезказган",
         "Соколовско-Сарбайское (Рудный)",
-        "Тенгиз",
-        "Экибастуз"
+        "Тенгиз"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Чёрная металлургия (чугун, сталь) использует железную руду. Медь – сырьё цветной металлургии.",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE2",
@@ -1770,7 +1060,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q074",
+      "id": "G9-V03-RU-Q044",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1780,12 +1070,12 @@
       "difficulty": "medium",
       "question": "Какова главная сфера использования экибастузского угля?",
       "options": [
-        "Производство электроэнергии на тепловых электростанциях",
+        "Производство пластмасс",
         "Выплавка меди",
         "Производство удобрений",
-        "Производство пластмасс"
+        "Производство электроэнергии на тепловых электростанциях"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Экибастузский уголь дешёвый, добывается открытым способом и в основном идёт на производство электроэнергии на ГРЭС (Экибастузские ГРЭС-1, ГРЭС-2).",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE2",
@@ -1793,7 +1083,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V03-RU-Q075",
+      "id": "G9-V03-RU-Q045",
       "grade": 9,
       "variant": 3,
       "section": "geography",
@@ -1803,12 +1093,12 @@
       "difficulty": "hard",
       "question": "Почему крупные месторождения нефти и газа сосредоточены в Западном Казахстане, в Прикаспийской низменности?",
       "options": [
-        "Там на поверхность выходят кристаллические породы",
-        "Там выпадает очень много осадков",
+        "Это древний тектонический прогиб, в котором накопились мощные толщи осадочных пород",
         "Там много молодых вулканов",
-        "Это древний тектонический прогиб, в котором накопились мощные толщи осадочных пород"
+        "Там на поверхность выходят кристаллические породы",
+        "Там выпадает очень много осадков"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Нефть и газ образуются в осадочных породах. Прикаспийская низменность – платформенный прогиб с очень мощным осадочным чехлом; магматические и кристаллические породы нефтью не богаты.",
       "points": 1,
       "passageId": "G9-V03-RU-P-GE2",

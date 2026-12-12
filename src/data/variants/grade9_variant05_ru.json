@@ -6,24 +6,6 @@
   "focus": "Математическая логика: обоснованные рассуждения, поиск закономерностей, оценка верности выводов",
   "passages": [
     {
-      "id": "G9-V05-RU-P-KK",
-      "title": "Екінші ұстаз",
-      "text": "Әбу Насыр әл-Фараби шамамен 870 жылы Сырдария бойындағы Отырар (Фараб) қаласында дүниеге келген. Ол Бағдадта, Халебте, Дамаскіде өмір сүріп, ғылыммен айналысты. Ғалым ежелгі грек ойшылы Аристотельдің еңбектерін терең зерттеп, оларға түсініктемелер жазды. Сондықтан Шығыста оны Аристотельден кейінгі «Екінші ұстаз» деп атаған.\nӘл-Фараби логиканы «ақылдың құралы» деп санады. Оның пікірінше, логика адамға дұрыс ойды қатеден ажыратуға, дәлелді пайымдауға үйретеді. Ол: грамматика тілдің ережесін үйретсе, логика ойдың ережесін үйретеді, – деп түсіндірді.\nҒалымның қызығушылығы тек философиямен шектелмеді. Ол музыка теориясы бойынша «Музыканың ұлы кітабын» жазды, ал «Қайырымды қала тұрғындарының көзқарастары» еңбегінде адамдар бір-біріне көмектесіп, бақытқа бірлесе жететін қоғам туралы ойларын баяндады.\nБүгінде еліміздегі жетекші университеттердің бірі ғалымның есімімен аталады. Менің ойымша, әл-Фарабидің мұрасы бүгінгі жастарға да өзекті: ақпарат көп заманда дәлелді ойлай білу бұрынғыдан да маңызды.\n\n| Сала | Еңбегі (мысал) |\n| Философия, логика | Аристотель еңбектеріне түсініктемелер |\n| Музыка | «Музыканың ұлы кітабы» |\n| Қоғам туралы ілім | «Қайырымды қала тұрғындарының көзқарастары» |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V05-RU-P-RU",
-      "title": "Ловушки мышления",
-      "text": "Каждый день мы слышим доводы, которые только кажутся логичными. Учёные называют их логическими ошибками. Научиться их замечать – значит защитить себя от манипуляций.\nПервая ловушка – «все так делают». Реклама говорит: «Миллионы людей выбирают наш сок!» Но то, что многие что-то покупают, ещё не доказывает, что это полезно или качественно.\nВторая ловушка – «после этого, значит, вследствие этого». Например, ученик надел новую футболку и получил пятёрку. Теперь он считает футболку «счастливой». Однако одно событие лишь произошло после другого – это не значит, что оно было вызвано им.\nТретья ловушка – ложный выбор. «Ты либо с нами, либо против нас», – говорит один из спорящих. На самом деле вариантов обычно больше двух.\nЧетвёртая ловушка – переход на личности. Вместо того чтобы спорить с доводами, человек критикует собеседника: «Что ты можешь знать о спорте, ты же отличник!» Такой ответ ничего не говорит о самом доводе.\nПо-моему, логика – это не скучная наука из учебника, а инструмент, который каждый день помогает принимать разумные решения.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-P-EN",
-      "title": "The Escape Room",
-      "text": "Last Saturday my friends and I tried an escape room for the first time. The idea is simple: your team is locked in a room and has 60 minutes to find the key by solving puzzles.\nThe first clue was a note on the wall: \"The code is hidden in the books.\" There were five books on the shelf, and some letters on their covers were red. When we put the red letters together, they spelled the word CLOCK. So we looked at the clock on the wall. Its hands were stopped at 3:45, and behind it we found a lock with four numbers. We tried 3-4-5-0, but it didn't work. Then Ali said, \"Wait – maybe it's 3:45 in the afternoon!\" He was right: the code was 1-5-4-5.\nThe last puzzle was the hardest. A box had a riddle on it: \"I have keys but open no locks. I have space but no room. You can enter, but you can't go inside.\" We argued for ten minutes until Mira shouted, \"A keyboard!\" Inside the computer bag in the corner we found the final key.\nWe escaped with only four minutes left. The best thing about the escape room was not winning – it was learning how much better we think when we listen to each other.",
-      "lang": "en"
-    },
-    {
       "id": "G9-V05-RU-P-PH1",
       "title": "Освещение в комнате",
       "text": "В комнате две одинаковые лампы подключены к сети (220 В) параллельно. Сопротивление каждой лампы 440 Ом. Ключ K₁ управляет всей цепью, а ключ K₂ – только второй лампой. Сопротивлением проводов пренебречь.",
@@ -77,696 +59,6 @@
       "id": "G9-V05-RU-Q001",
       "grade": 9,
       "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша әл-Фараби қай қалада дүниеге келген?",
-      "options": [
-        "Түркістанда",
-        "Бағдадта",
-        "Отырарда",
-        "Дамаскіде"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде: «Сырдария бойындағы Отырар (Фараб) қаласында дүниеге келген».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q002",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Әл-Фарабиді неліктен «Екінші ұстаз» деп атаған?",
-      "options": [
-        "Ол екінші рет мектеп ашқан",
-        "Ол екі тілде сөйлеген",
-        "Ол екінші ғасырда өмір сүрген",
-        "Ол Аристотельдің еңбектерін терең зерттеп, түсініктемелер жазған"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Мәтінде: Аристотельдің еңбектерін зерттеп, түсініктемелер жазғандықтан, «Аристотельден кейінгі \"Екінші ұстаз\"» атанған.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q003",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Кесте бойынша әл-Фарабидің музыкаға арналған еңбегі қайсы?",
-      "options": [
-        "«Музыканың ұлы кітабы»",
-        "«Қайырымды қала тұрғындарының көзқарастары»",
-        "Аристотель еңбектеріне түсініктемелер",
-        "Кестеде музыка туралы еңбек жоқ"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Кестеде «Музыка» жолында – «Музыканың ұлы кітабы».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q004",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Тілдік құралдар",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "Әл-Фарабидің логиканы «ақылдың құралы» деп атауының мәні неде?",
-      "options": [
-        "Логика – тек математикада қажет ғылым",
-        "Логика – ақыл-ой еңбегінде қолданылатын, дұрыс ойлауға көмектесетін құрал",
-        "Логика – ақылды адамдардың ғана ісі",
-        "Логика – қолмен жасалатын бұйым"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде логика «дұрыс ойды қатеден ажыратуға, дәлелді пайымдауға үйретеді» делінген; «құрал» сөзі ауыспалы мағынада қолданылған.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q005",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Ұқсастық бойынша ойлау",
-      "objective": "8.2.4.1",
-      "difficulty": "medium",
-      "question": "Мәтіндегі салыстыруға сүйеніп, сәйкестікті толықтырыңыз: «грамматика – тіл ережесі; логика – … ережесі».",
-      "options": [
-        "қоғам",
-        "тарих",
-        "ой",
-        "музыка"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде: «грамматика тілдің ережесін үйретсе, логика ойдың ережесін үйретеді».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q006",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Дерек пен пікір",
-      "objective": "9.2.3.1",
-      "difficulty": "medium",
-      "question": "Төмендегі сөйлемдердің қайсысы – дерек (тексеруге болатын ақпарат)?",
-      "options": [
-        "«Ақпарат көп заманда дәлелді ойлай білу бұрынғыдан да маңызды»",
-        "«Әл-Фараби – тарихтағы ең ұлы ғалым»",
-        "«Әл-Фарабидің мұрасы бүгінгі жастарға да өзекті»",
-        "«Ол музыка теориясы бойынша \"Музыканың ұлы кітабын\" жазды»"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Еңбектің жазылғаны – тексеруге болатын дерек. Қалғандары – баға беру, пікір; соңғысы мәтінде мүлде айтылмаған.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q007",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Негізгі ойды анықтау",
-      "objective": "5.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі ойы қандай?",
-      "options": [
-        "Әл-Фараби – көптеген ғылым салаларына үлес қосқан, логиканың маңызын түсіндірген ойшыл, оның мұрасы бүгін де өзекті",
-        "Логиканы оқу қиын",
-        "Әл-Фараби тек музыкамен айналысқан",
-        "Аристотель әл-Фарабидің ұстазы болған"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтін ғалымның өмірін, логика туралы көзқарасын, әртүрлі салалардағы еңбектерін және мұрасының бүгінгі мәнін баяндайды.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q008",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтін мен кесте бойынша әл-Фараби қай салалармен айналысқан?",
-      "options": [
-        "Математика және астрономия ғана",
-        "Философия, логика, музыка және қоғам туралы ілім",
-        "Тек философиямен",
-        "Медицина және химия"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтінде және кестеде философия, логика, музыка теориясы және қоғам туралы ілім аталады. Басқа салалар бұл мәтінде айтылмаған.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q009",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтінді өмірмен байланыстыру",
-      "objective": "9.2.5.1",
-      "difficulty": "hard",
-      "question": "Әл-Фарабидің логика туралы ойын бүгінгі өмірде қолданудың мысалы қайсы?",
-      "options": [
-        "Көп адам бөліскен хабарды бірден шындық деп санау",
-        "Дауласқанда ең қатты сөйлегеннің сөзін дұрыс деп қабылдау",
-        "Әлеуметтік желідегі хабарды дәлелдері мен дереккөзін тексеріп барып қабылдау",
-        "Сұрақ қоймай, тек жаттап алу"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Логика «дұрыс ойды қатеден ажыратуға, дәлелді пайымдауға» үйретеді. Хабардың дәлелін тексеру – дәл осы дағды.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q010",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Қорытындының дұрыстығын бағалау",
-      "objective": "9.2.6.1",
-      "difficulty": "hard",
-      "question": "Мәтінге сүйеніп, қай тұжырымды жасауға БОЛМАЙДЫ?",
-      "options": [
-        "Әл-Фараби Аристотельден тікелей сабақ алған",
-        "Әл-Фараби Аристотельдің еңбектерімен таныс болған",
-        "Әл-Фараби қоғам туралы ой толғаған",
-        "Әл-Фараби бірнеше елде өмір сүрген"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтінде Аристотель – «ежелгі грек ойшылы», ал әл-Фараби 870 жылы туған. Ол Аристотельдің еңбектерін зерттеген, бірақ одан тікелей сабақ алуы мүмкін емес – олар әртүрлі дәуірде өмір сүрген.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q011",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Как учёные называют доводы, которые только кажутся логичными?",
-      "options": [
-        "Научными фактами",
-        "Рекламными слоганами",
-        "Логическими задачами",
-        "Логическими ошибками"
-      ],
-      "correctAnswer": 3,
-      "explanation": "В тексте: «Учёные называют их логическими ошибками».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q012",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "Почему ученик стал считать новую футболку «счастливой»?",
-      "options": [
-        "На ней изображён клевер",
-        "Она была самой дорогой",
-        "Он надел её и получил пятёрку",
-        "Её подарил друг"
-      ],
-      "correctAnswer": 2,
-      "explanation": "В тексте: «ученик надел новую футболку и получил пятёрку. Теперь он считает футболку \"счастливой\"».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q013",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Структура текста",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "Сколько логических ловушек описано в тексте?",
-      "options": [
-        "Две",
-        "Четыре",
-        "Три",
-        "Пять"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Описаны четыре ловушки: «все так делают», «после этого – значит, вследствие этого», ложный выбор, переход на личности.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q014",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Умение замечать логические ошибки помогает рассуждать правильно и не поддаваться манипуляциям",
-        "Рекламе нельзя верить никогда",
-        "Отличники ничего не знают о спорте",
-        "Счастливые вещи существуют"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Автор описывает типичные ошибки рассуждения и подчёркивает, что их распознавание защищает от манипуляций.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q015",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Значение выражения",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Что означает «переход на личности» в споре?",
-      "options": [
-        "Знакомство с собеседником",
-        "Согласие с мнением собеседника",
-        "Приведение научных доказательств",
-        "Критика самого человека вместо его доводов"
-      ],
-      "correctAnswer": 3,
-      "explanation": "В тексте: «Вместо того чтобы спорить с доводами, человек критикует собеседника».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q016",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Применение информации",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Какая ловушка из текста содержится в фразе: «Не буду слушать твой совет о питании – ты же сам любишь сладкое»?",
-      "options": [
-        "«Все так делают»",
-        "«После этого, значит, вследствие этого»",
-        "Ложный выбор",
-        "Переход на личности"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Говорящий не оценивает сам совет, а критикует человека, который его дал.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q017",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Тип речи",
-      "objective": "9.3.2.1",
-      "difficulty": "medium",
-      "question": "К какому типу речи относится текст?",
-      "options": [
-        "Диалог",
-        "Рассуждение",
-        "Повествование",
-        "Описание"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Автор выдвигает тезис, приводит доводы и примеры, делает вывод – это рассуждение.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q018",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Применение информации",
-      "objective": "8.3.8.1",
-      "difficulty": "medium",
-      "question": "Какая ловушка из текста содержится в рассуждении: «Я забыл дома зонт, и сразу пошёл дождь. Значит, дождь начался из-за меня»?",
-      "options": [
-        "«Все так делают»",
-        "«После этого, значит, вследствие этого»",
-        "Ложный выбор",
-        "Переход на личности"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Дождь лишь начался после того, как зонт был забыт; это не значит, что одно вызвало другое.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q019",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Какую позицию выражает автор в последнем абзаце?",
-      "options": [
-        "Логика нужна только учёным",
-        "Логические ошибки невозможно заметить",
-        "Логика – скучный школьный предмет",
-        "Логика – практический инструмент для принятия разумных решений"
-      ],
-      "correctAnswer": 3,
-      "explanation": "«По-моему, логика – это не скучная наука из учебника, а инструмент, который каждый день помогает принимать разумные решения».",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q020",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Оценка рассуждений",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Какое рассуждение НЕ содержит ни одной из ловушек, описанных в тексте?",
-      "options": [
-        "«Не слушайте его идею, он ещё слишком молод»",
-        "«Все мои друзья смотрят этот сериал, значит, он лучший»",
-        "«Либо ты получишь пятёрку, либо ты лентяй»",
-        "«Я сравнил состав трёх соков на этикетках и выбрал тот, в котором меньше сахара»"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Выбор сделан на основе сравнения фактов. Остальные примеры – «все так делают», ложный выбор и переход на личности.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q021",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "How much time does a team have to escape?",
-      "options": [
-        "4 minutes",
-        "10 minutes",
-        "45 minutes",
-        "60 minutes"
-      ],
-      "correctAnswer": 3,
-      "explanation": "\"your team ... has 60 minutes to find the key\".",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q022",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "What word did the red letters spell?",
-      "options": [
-        "KEY",
-        "CLOCK",
-        "LOCK",
-        "BOOK"
-      ],
-      "correctAnswer": 1,
-      "explanation": "\"they spelled the word CLOCK\".",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q023",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "5.4.1.1",
-      "difficulty": "easy",
-      "question": "Who solved the riddle?",
-      "options": [
-        "The writer",
-        "Nobody",
-        "Mira",
-        "Ali"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"until Mira shouted, 'A keyboard!'\"",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q024",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Implied meaning",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "Why was the code 1-5-4-5 and not 3-4-5-0?",
-      "options": [
-        "The clock was broken",
-        "Ali changed the clock",
-        "The numbers were written backwards",
-        "3:45 in the afternoon is 15:45 in the 24-hour format"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Ali realised the time could be 3:45 pm, which is written as 15:45 in the 24-hour format, so the code was 1-5-4-5.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q025",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Using information",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "If the team started at 2:10 pm, at what time did they escape?",
-      "options": [
-        "2:56 pm",
-        "3:06 pm",
-        "3:10 pm",
-        "3:14 pm"
-      ],
-      "correctAnswer": 1,
-      "explanation": "They had 60 minutes and escaped with 4 minutes left, so they used 56 minutes: 2:10 + 56 min = 3:06 pm.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q026",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does \"argued\" mean in \"We argued for ten minutes\"?",
-      "options": [
-        "Agreed immediately",
-        "Discussed while disagreeing with each other",
-        "Laughed loudly",
-        "Waited quietly"
-      ],
-      "correctAnswer": 1,
-      "explanation": "The friends had different ideas about the riddle and discussed them until Mira found the answer.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q027",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main idea",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "What is the main lesson the writer learned?",
-      "options": [
-        "Escape rooms are too difficult",
-        "Winning is the most important thing",
-        "A team thinks better when people listen to each other",
-        "Clocks are useful in escape rooms"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"The best thing ... was learning how much better we think when we listen to each other.\"",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q028",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Sequence of events",
-      "objective": "7.4.7.1",
-      "difficulty": "medium",
-      "question": "What is the correct order of events?",
-      "options": [
-        "Riddle → clock → books",
-        "Books → clock → riddle",
-        "Clock → books → riddle",
-        "Books → riddle → clock"
-      ],
-      "correctAnswer": 1,
-      "explanation": "First the red letters on the books, then the lock behind the clock, and finally the riddle on the box.",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q029",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement is NOT true according to the text?",
-      "options": [
-        "The team found the final key behind the clock",
-        "The riddle was on a box",
-        "The first code they tried was wrong",
-        "There were five books on the shelf"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Behind the clock they found a lock with four numbers. The final key was \"inside the computer bag in the corner\".",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q030",
-      "grade": 9,
-      "variant": 5,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Understanding a riddle",
-      "objective": "9.4.4.1",
-      "difficulty": "hard",
-      "question": "In the riddle \"I have space but no room\", what does \"space\" refer to?",
-      "options": [
-        "Outer space",
-        "Empty room in a bag",
-        "The space bar on a keyboard",
-        "A place to sit"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The answer is a keyboard: it has keys (but opens no locks), a space bar (\"space\" but no room) and an Enter key (\"you can enter\").",
-      "points": 1,
-      "passageId": "G9-V05-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V05-RU-Q031",
-      "grade": 9,
-      "variant": 5,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Множества",
@@ -775,18 +67,18 @@
       "question": "Даны множества A = {1; 2; 3; 4; 6}, B = {2; 4; 5; 6; 8}. Найдите множество A ∩ B.",
       "options": [
         "{1; 3}",
-        "{2; 4; 6}",
         "{5; 8}",
+        "{2; 4; 6}",
         "{1; 2; 3; 4; 5; 6; 8}"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Пересечение – элементы, общие для обоих множеств: 2, 4 и 6.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q032",
+      "id": "G9-V05-RU-Q002",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -809,7 +101,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q033",
+      "id": "G9-V05-RU-Q003",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -832,7 +124,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q034",
+      "id": "G9-V05-RU-Q004",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -855,7 +147,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q035",
+      "id": "G9-V05-RU-Q005",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -877,7 +169,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q036",
+      "id": "G9-V05-RU-Q006",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -900,7 +192,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q037",
+      "id": "G9-V05-RU-Q007",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -923,7 +215,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q038",
+      "id": "G9-V05-RU-Q008",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -946,7 +238,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q039",
+      "id": "G9-V05-RU-Q009",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -969,7 +261,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q040",
+      "id": "G9-V05-RU-Q010",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -992,7 +284,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q041",
+      "id": "G9-V05-RU-Q011",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -1015,7 +307,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q042",
+      "id": "G9-V05-RU-Q012",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -1027,17 +319,17 @@
       "options": [
         "(−∞; 1) ∪ (4; +∞)",
         "[1; 4]",
-        "(−4; −1)",
-        "(1; 4)"
+        "(1; 4)",
+        "(−4; −1)"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Корни x² − 5x + 4 = 0 – это 1 и 4. Парабола с ветвями вверх отрицательна между корнями, а так как неравенство строгое, концы не входят: (1; 4).",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q043",
+      "id": "G9-V05-RU-Q013",
       "grade": 9,
       "variant": 5,
       "section": "math",
@@ -1060,7 +352,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q044",
+      "id": "G9-V05-RU-Q014",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1084,7 +376,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q045",
+      "id": "G9-V05-RU-Q015",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1108,7 +400,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q046",
+      "id": "G9-V05-RU-Q016",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1132,7 +424,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q047",
+      "id": "G9-V05-RU-Q017",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1142,12 +434,12 @@
       "difficulty": "hard",
       "question": "Когда горели обе лампы, ключ K₂ разомкнули. Как изменится общий ток в цепи?",
       "options": [
+        "Не изменится, останется 1 А",
         "Уменьшится с 1 А до 0,5 А",
         "Упадёт до нуля, обе лампы погаснут",
-        "Увеличится с 0,5 А до 1 А",
-        "Не изменится, останется 1 А"
+        "Увеличится с 0,5 А до 1 А"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Через каждую лампу идёт I = 220 : 440 = 0,5 А. Когда горят обе, общий ток 1 А. Если разомкнуть K₂, горит только первая лампа: 0,5 А. В параллельной цепи разрыв одной ветви не влияет на другую.",
       "points": 1,
       "passageId": "G9-V05-RU-P-PH1",
@@ -1155,7 +447,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q048",
+      "id": "G9-V05-RU-Q018",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1179,7 +471,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q049",
+      "id": "G9-V05-RU-Q019",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1189,12 +481,12 @@
       "difficulty": "medium",
       "question": "Как движется второй велосипедист?",
       "options": [
+        "Против оси Ox со скоростью 30 м/с",
         "Стоит на месте",
         "По направлению оси Ox со скоростью 3 м/с",
-        "Против оси Ox со скоростью 3 м/с",
-        "Против оси Ox со скоростью 30 м/с"
+        "Против оси Ox со скоростью 3 м/с"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Каждые 10 с координата уменьшается на 30 м: проекция vₓ = −30 : 10 = −3 м/с. Знак минус показывает, что движение направлено против оси.",
       "points": 1,
       "passageId": "G9-V05-RU-P-PH2",
@@ -1202,7 +494,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q050",
+      "id": "G9-V05-RU-Q020",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1212,12 +504,12 @@
       "difficulty": "medium",
       "question": "Каково уравнение движения второго велосипедиста?",
       "options": [
-        "x₂ = 200 − 3t",
-        "x₂ = 200 − 30t",
         "x₂ = 200 + 3t",
-        "x₂ = 3t"
+        "x₂ = 3t",
+        "x₂ = 200 − 30t",
+        "x₂ = 200 − 3t"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "x = x₀ + vₓt, где x₀ = 200 м, vₓ = −3 м/с: x₂ = 200 − 3t.",
       "points": 1,
       "passageId": "G9-V05-RU-P-PH2",
@@ -1225,7 +517,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q051",
+      "id": "G9-V05-RU-Q021",
       "grade": 9,
       "variant": 5,
       "section": "physics",
@@ -1249,7 +541,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q052",
+      "id": "G9-V05-RU-Q022",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1272,7 +564,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q053",
+      "id": "G9-V05-RU-Q023",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1282,12 +574,12 @@
       "difficulty": "medium",
       "question": "Какое вещество находится в 1-й пробирке?",
       "options": [
+        "Чистая вода",
         "NaCl",
         "Na₂SO₄",
-        "Na₂CO₃",
-        "Чистая вода"
+        "Na₂CO₃"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "В 1-й пробирке с кислотой газ не выделился (не карбонат), но с BaCl₂ образовался белый осадок (BaSO₄) – значит сульфат.",
       "points": 1,
       "passageId": "G9-V05-RU-P-CH1",
@@ -1295,7 +587,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q054",
+      "id": "G9-V05-RU-Q024",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1305,12 +597,12 @@
       "difficulty": "medium",
       "question": "Каково сокращённое ионное уравнение реакции, протекающей в 1-й пробирке при добавлении BaCl₂?",
       "options": [
-        "Ba²⁺ + SO₄²⁻ → BaSO₄↓",
-        "Na⁺ + Cl⁻ → NaCl",
         "2H⁺ + CO₃²⁻ → H₂O + CO₂↑",
-        "Ba²⁺ + 2Cl⁻ → BaCl₂"
+        "Ba²⁺ + 2Cl⁻ → BaCl₂",
+        "Na⁺ + Cl⁻ → NaCl",
+        "Ba²⁺ + SO₄²⁻ → BaSO₄↓"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Осадок образуют катион бария и сульфат-анион; ионы натрия и хлорида остаются в растворе.",
       "points": 1,
       "passageId": "G9-V05-RU-P-CH1",
@@ -1318,7 +610,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q055",
+      "id": "G9-V05-RU-Q025",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1328,12 +620,12 @@
       "difficulty": "hard",
       "question": "Каким реактивом можно доказать, что в 3-й пробирке находится NaCl?",
       "options": [
-        "Фенолфталеином – окрасится в малиновый цвет",
+        "Нитратом серебра (AgNO₃) – образуется белый творожистый осадок",
         "Соляной кислотой – выделится газ",
         "Хлоридом бария – образуется белый осадок",
-        "Нитратом серебра (AgNO₃) – образуется белый творожистый осадок"
+        "Фенолфталеином – окрасится в малиновый цвет"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Качественная реакция на хлорид-ион: Ag⁺ + Cl⁻ → AgCl↓ (белый творожистый осадок). По таблице 3-я пробирка не дала изменений ни с HCl, ни с BaCl₂.",
       "points": 1,
       "passageId": "G9-V05-RU-P-CH1",
@@ -1341,7 +633,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q056",
+      "id": "G9-V05-RU-Q026",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1351,12 +643,12 @@
       "difficulty": "easy",
       "question": "Какой это элемент X?",
       "options": [
-        "Алюминий",
         "Натрий",
         "Магний",
-        "Кальций"
+        "Кальций",
+        "Алюминий"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "3-й период, главная подгруппа II группы – магний (Mg). Натрий – I группа, алюминий – III группа, кальций – 4-й период.",
       "points": 1,
       "passageId": "G9-V05-RU-P-CH2",
@@ -1364,7 +656,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q057",
+      "id": "G9-V05-RU-Q027",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1388,7 +680,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q058",
+      "id": "G9-V05-RU-Q028",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1398,12 +690,12 @@
       "difficulty": "medium",
       "question": "Какова формула оксида элемента X?",
       "options": [
-        "XO",
-        "X₂O₃",
         "XO₂",
-        "X₂O"
+        "X₂O",
+        "X₂O₃",
+        "XO"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Магний двухвалентен, кислород двухвалентен, поэтому оксид MgO (XO).",
       "points": 1,
       "passageId": "G9-V05-RU-P-CH2",
@@ -1411,7 +703,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q059",
+      "id": "G9-V05-RU-Q029",
       "grade": 9,
       "variant": 5,
       "section": "chemistry",
@@ -1435,7 +727,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q060",
+      "id": "G9-V05-RU-Q030",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1445,12 +737,12 @@
       "difficulty": "easy",
       "question": "Какой газ надул шарик?",
       "options": [
-        "Кислород",
-        "Азот",
         "Водород",
-        "Углекислый газ"
+        "Кислород",
+        "Углекислый газ",
+        "Азот"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Дрожжи расщепляют сахар (брожение), образуя углекислый газ и спирт. Шарик надувает именно этот газ.",
       "points": 1,
       "passageId": "G9-V05-RU-P-BI1",
@@ -1458,7 +750,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q061",
+      "id": "G9-V05-RU-Q031",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1481,7 +773,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q062",
+      "id": "G9-V05-RU-Q032",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1491,12 +783,12 @@
       "difficulty": "medium",
       "question": "Почему при 60 °C газ совсем не выделялся?",
       "options": [
-        "В жару газ превратился в жидкость",
         "При высокой температуре ферменты (белки) разрушились, и дрожжи погибли",
         "Сахар не растворился",
-        "Шарик прокололся"
+        "Шарик прокололся",
+        "В жару газ превратился в жидкость"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Ферменты – белки, при высокой температуре их структура разрушается (денатурация), поэтому брожение не идёт.",
       "points": 1,
       "passageId": "G9-V05-RU-P-BI1",
@@ -1504,7 +796,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q063",
+      "id": "G9-V05-RU-Q033",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1514,12 +806,12 @@
       "difficulty": "hard",
       "question": "Какую контрольную бутылку нужно добавить, чтобы доказать, что газ выделяют именно дрожжи?",
       "options": [
+        "Бутылку без шарика",
         "Бутылку с водой, сахаром и вдвое большим количеством дрожжей при 35 °C",
         "Бутылку с дрожжами при 0 °C",
-        "Бутылку с водой и сахаром при 35 °C, но без дрожжей",
-        "Бутылку без шарика"
+        "Бутылку с водой и сахаром при 35 °C, но без дрожжей"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "В контрольном опыте должен отсутствовать только один фактор – дрожжи, остальные условия одинаковые. Если тогда газ не выделится, доказано, что его источник – дрожжи.",
       "points": 1,
       "passageId": "G9-V05-RU-P-BI1",
@@ -1527,7 +819,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q064",
+      "id": "G9-V05-RU-Q034",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1550,7 +842,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q065",
+      "id": "G9-V05-RU-Q035",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1574,7 +866,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q066",
+      "id": "G9-V05-RU-Q036",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1584,12 +876,12 @@
       "difficulty": "medium",
       "question": "Почему дальтонизм встречается у мужчин гораздо чаще, чем у женщин?",
       "options": [
-        "Ген находится в Y-хромосоме",
         "У мужчины только одна X-хромосома, поэтому один рецессивный ген проявляет признак",
+        "Ген находится в Y-хромосоме",
         "У женщин не бывает гена дальтонизма",
         "У мужчин слабее глаза"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Чтобы женщина была дальтоником, рецессивный ген должен быть в обеих X-хромосомах, а мужчине достаточно одного.",
       "points": 1,
       "passageId": "G9-V05-RU-P-BI2",
@@ -1597,7 +889,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q067",
+      "id": "G9-V05-RU-Q037",
       "grade": 9,
       "variant": 5,
       "section": "biology",
@@ -1620,7 +912,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q068",
+      "id": "G9-V05-RU-Q038",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1643,7 +935,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q069",
+      "id": "G9-V05-RU-Q039",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1653,12 +945,12 @@
       "difficulty": "medium",
       "question": "Как, согласно таблице, меняется количество осадков при движении по равнине с севера на юг?",
       "options": [
-        "Уменьшается",
-        "Не меняется",
         "Сначала уменьшается, потом увеличивается",
-        "Увеличивается"
+        "Уменьшается",
+        "Увеличивается",
+        "Не меняется"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "В лесостепи 350–400 мм, в пустыне 100–150 мм: к югу осадков становится меньше, а испарение растёт.",
       "points": 1,
       "passageId": "G9-V05-RU-P-GE1",
@@ -1666,7 +958,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q070",
+      "id": "G9-V05-RU-Q040",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1676,12 +968,12 @@
       "difficulty": "medium",
       "question": "Почвы какой зоны самые плодородные и наиболее пригодные для земледелия?",
       "options": [
-        "Светло-каштановые почвы полупустыни",
         "Солончаки",
         "Чернозёмы степи и лесостепи",
-        "Серо-бурые почвы пустыни"
+        "Серо-бурые почвы пустыни",
+        "Светло-каштановые почвы полупустыни"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "В чернозёмах много гумуса, поэтому они самые плодородные. Зерновые поля Северного Казахстана расположены именно на этих почвах.",
       "points": 1,
       "passageId": "G9-V05-RU-P-GE1",
@@ -1689,7 +981,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q071",
+      "id": "G9-V05-RU-Q041",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1712,7 +1004,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q072",
+      "id": "G9-V05-RU-Q042",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1736,7 +1028,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q073",
+      "id": "G9-V05-RU-Q043",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1760,7 +1052,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q074",
+      "id": "G9-V05-RU-Q044",
       "grade": 9,
       "variant": 5,
       "section": "geography",
@@ -1784,7 +1076,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V05-RU-Q075",
+      "id": "G9-V05-RU-Q045",
       "grade": 9,
       "variant": 5,
       "section": "geography",

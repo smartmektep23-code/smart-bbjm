@@ -6,24 +6,6 @@
   "focus": "Итоговый тест МОДО: итоговый вариант, полностью соответствующий спецификации и охватывающий все разделы",
   "passages": [
     {
-      "id": "G9-V10-RU-P-KK",
-      "title": "Тәуелсіздік жолы",
-      "text": "1991 жылғы 16 желтоқсанда «Қазақстан Республикасының мемлекеттік тәуелсіздігі туралы» Конституциялық заң қабылданды. Осы күннен бастап Қазақстан – егемен мемлекет. Бірақ тәуелсіздік бір күнде орнаған жоқ: оған дейін халқымыз ғасырлар бойы бостандық үшін күресті.\nЖас мемлекет алдында көптеген міндет тұрды: өз ақшасын шығару, шекарасын белгілеу, әлем елдерімен қарым-қатынас орнату. 1992 жылы Қазақстан Біріккен Ұлттар Ұйымына мүше болды, ал 1993 жылы ұлттық валюта – теңге айналымға енді.\nТәуелсіздік – тек мемлекеттің емес, әр азаматтың жауапкершілігі. Ол білім алуды, адал еңбек етуді, туған жердің табиғаты мен мәдениетін сақтауды талап етеді.\nМенің ойымша, тәуелсіздікті сақтау – оны алудан кем емес ерлік. Біз, жастар, елдің ертеңі үшін бүгіннен бастап жауаптымыз.\n\n| Жыл | Оқиға |\n| 1991 | Тәуелсіздік туралы Конституциялық заң қабылданды |\n| 1992 | Қазақстан БҰҰ-ға мүше болды |\n| 1993 | Ұлттық валюта – теңге айналымға енгізілді |\n| 1997 | Елорда Алматыдан Ақмолаға көшірілді |",
-      "lang": "kk"
-    },
-    {
-      "id": "G9-V10-RU-P-RU",
-      "title": "Чарынский каньон",
-      "text": "В 200 километрах от Алматы протекает река Чарын, которая за миллионы лет прорезала в горных породах глубокий каньон. Его длина – около 150 километров, а глубина местами достигает 150–300 метров. Самый известный участок – Долина замков: ветер и вода придали красным скалам формы башен и крепостей.\nВ каньоне сохранилась реликтовая роща согдийского ясеня. Эти деревья росли здесь ещё в далёкие геологические эпохи, когда климат был более влажным. Такие рощи встречаются в мире очень редко, поэтому их охраняют.\nС 2004 года каньон входит в состав национального природного парка. Туристам запрещено разводить костры вне специальных мест, оставлять мусор и сходить с обустроенных троп.\nКаньон часто сравнивают с американским Гранд-Каньоном. Он, конечно, меньше, но, на мой взгляд, ничуть не уступает ему по красоте.",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-P-EN",
-      "title": "Why Teenagers Need Breakfast",
-      "text": "Many teenagers skip breakfast. They say they are not hungry in the morning or that they don't have time. But nutrition experts say breakfast is especially important for young people.\nAfter a night's sleep, the body has gone eight to ten hours without food. Breakfast gives the brain the energy it needs to concentrate. Studies have shown that students who eat a healthy breakfast often find it easier to pay attention in class.\nA good breakfast doesn't have to be big or complicated. Porridge with fruit, an egg with wholemeal bread, or yoghurt with nuts are all quick options. Sugary cereals and fizzy drinks, on the other hand, give a quick burst of energy that soon disappears, leaving you tired by mid-morning.\nA survey in our school (150 students):\n| Breakfast habit | Students |\n| Every day | 75 |\n| Sometimes | 45 |\n| Never | 30 |\nIf you are short of time, try preparing something the evening before. Your body – and your teachers – will thank you!",
-      "lang": "en"
-    },
-    {
       "id": "G9-V10-RU-P-PH1",
       "title": "Плавающая льдина",
       "text": "По реке плывёт льдина объёмом 2 м³. Плотность льда 900 кг/м³, плотность воды 1 000 кг/м³, g = 10 Н/кг.",
@@ -77,699 +59,6 @@
       "id": "G9-V10-RU-Q001",
       "grade": 9,
       "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "5.2.1.1",
-      "difficulty": "easy",
-      "question": "Мемлекеттік тәуелсіздік туралы Конституциялық заң қашан қабылданды?",
-      "options": [
-        "1991 жылғы 16 желтоқсанда",
-        "1995 жылғы 30 тамызда",
-        "1990 жылғы 25 қазанда",
-        "1993 жылғы 15 қарашада"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Мәтінде: «1991 жылғы 16 желтоқсанда... Конституциялық заң қабылданды».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q002",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "easy",
-      "question": "Кесте бойынша теңге айналымға қай жылы енгізілді?",
-      "options": [
-        "1991",
-        "1992",
-        "1993",
-        "1997"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Кестеде: «1993 – Ұлттық валюта – теңге айналымға енгізілді».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q003",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтіннен ақпарат табу",
-      "objective": "6.2.1.1",
-      "difficulty": "easy",
-      "question": "Мәтін бойынша жас мемлекет алдында қандай міндеттер тұрды?",
-      "options": [
-        "Тек жаңа қала салу",
-        "Шетел тілін үйрену",
-        "Өз ақшасын шығару, шекарасын белгілеу, әлем елдерімен қарым-қатынас орнату",
-        "Ғарышқа ұшу және олимпиада өткізу"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде осы үш міндет тікелей аталады.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q004",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Кесте деректерін түсіну",
-      "objective": "7.2.1.1",
-      "difficulty": "medium",
-      "question": "Тәуелсіздік туралы заң қабылданғаннан елорданың көшірілуіне дейін неше жыл өтті?",
-      "options": [
-        "4 жыл",
-        "5 жыл",
-        "6 жыл",
-        "7 жыл"
-      ],
-      "correctAnswer": 2,
-      "explanation": "1997 − 1991 = 6 жыл.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "calc": "1997-1991",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q005",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Сөз мағынасы",
-      "objective": "6.2.2.1",
-      "difficulty": "medium",
-      "question": "Мәтіндегі «егемен мемлекет» тіркесінің мағынасы қандай?",
-      "options": [
-        "Өз ісін өзі шешетін, тәуелсіз мемлекет",
-        "Басқа елге тәуелді мемлекет",
-        "Шекарасы жоқ мемлекет",
-        "Бай мемлекет"
-      ],
-      "correctAnswer": 0,
-      "explanation": "«Егемен» – билігі өз қолында, өз ісін өзі шешетін, тәуелсіз деген мағынада.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q006",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Негізгі ойды анықтау",
-      "objective": "5.2.3.1",
-      "difficulty": "medium",
-      "question": "Мәтіннің негізгі ойы қандай?",
-      "options": [
-        "Тәуелсіздік тек мемлекет басшыларының ісі",
-        "Тәуелсіздік – ұзақ күрестің нәтижесі; оны сақтау әр азаматтың жауапкершілігі",
-        "Теңге – әлемдегі ең мықты валюта",
-        "Елорданы жиі ауыстыру керек"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Мәтін тәуелсіздіктің оңай келмегенін, жас мемлекеттің алғашқы қадамдарын және әр азаматтың жауапкершілігін баяндайды.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q007",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Дерек пен пікір",
-      "objective": "9.2.3.1",
-      "difficulty": "medium",
-      "question": "Төмендегі сөйлемдердің қайсысы автордың пікірі болып табылады?",
-      "options": [
-        "«1991 жылғы 16 желтоқсанда Конституциялық заң қабылданды»",
-        "«1992 жылы Қазақстан Біріккен Ұлттар Ұйымына мүше болды»",
-        "«Тәуелсіздікті сақтау – оны алудан кем емес ерлік»",
-        "«1993 жылы ұлттық валюта – теңге айналымға енді»"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Бұл сөйлем «Менің ойымша» деп басталатын автор пікірінің бөлігі; қалғандары – тексеруге болатын тарихи деректер.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q008",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Қорытынды жасау",
-      "objective": "8.2.4.1",
-      "difficulty": "medium",
-      "question": "«Тәуелсіздік бір күнде орнаған жоқ» деген сөйлемнің мәні неде?",
-      "options": [
-        "Тәуелсіздік әлі орнаған жоқ",
-        "Тәуелсіздік кездейсоқ келді",
-        "Заң бірнеше күн бойы қабылданды",
-        "Тәуелсіздік – халықтың ғасырлар бойғы бостандық үшін күресінің нәтижесі"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Келесі сөйлем мұны түсіндіреді: «оған дейін халқымыз ғасырлар бойы бостандық үшін күресті».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q009",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Аралас мәтіндерді салыстыру",
-      "objective": "8.2.1.1",
-      "difficulty": "hard",
-      "question": "Қай оқиға туралы мәлімет мәтінде жоқ, тек кестеде берілген?",
-      "options": [
-        "Тәуелсіздік туралы заңның қабылдануы",
-        "Қазақстанның БҰҰ-ға мүше болуы",
-        "Теңгенің айналымға енгізілуі",
-        "Елорданың Ақмолаға көшірілуі"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Алғашқы үш оқиға мәтінде де айтылады, ал елорданың көшірілуі тек кестеде көрсетілген.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q010",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-kk",
-      "subject": "Оқу сауаттылығы (қазақ тілі)",
-      "topic": "Мәтінді өмірмен байланыстыру",
-      "objective": "9.2.5.1",
-      "difficulty": "hard",
-      "question": "Мәтінге сүйенсек, жасөспірім тәуелсіздікті сақтауға қалай үлес қоса алады?",
-      "options": [
-        "Ешнәрсе істемей, үлкендерді күту арқылы",
-        "Шетелге көшіп кету арқылы",
-        "Білім алып, адал еңбек етіп, туған жердің табиғаты мен мәдениетін сақтау арқылы",
-        "Тек мерекелерде ту ұстап жүру арқылы"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Мәтінде тәуелсіздік «білім алуды, адал еңбек етуді, туған жердің табиғаты мен мәдениетін сақтауды талап етеді» делінген.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-KK",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q011",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "5.3.1.1",
-      "difficulty": "easy",
-      "question": "Как называется самый известный участок Чарынского каньона?",
-      "options": [
-        "Каменная река",
-        "Долина замков",
-        "Красная крепость",
-        "Долина гейзеров"
-      ],
-      "correctAnswer": 1,
-      "explanation": "«Самый известный участок – Долина замков».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q012",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "6.3.1.1",
-      "difficulty": "easy",
-      "question": "Что придало скалам формы башен и крепостей?",
-      "options": [
-        "Ветер и вода",
-        "Ледники",
-        "Люди",
-        "Землетрясения"
-      ],
-      "correctAnswer": 0,
-      "explanation": "«ветер и вода придали красным скалам формы башен и крепостей».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q013",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Поиск информации",
-      "objective": "7.3.1.1",
-      "difficulty": "easy",
-      "question": "С какого года каньон входит в состав национального природного парка?",
-      "options": [
-        "С 2000 года",
-        "С 2014 года",
-        "С 1994 года",
-        "С 2004 года"
-      ],
-      "correctAnswer": 3,
-      "explanation": "«С 2004 года каньон входит в состав национального природного парка».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q014",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Значение слова",
-      "objective": "8.3.1.1",
-      "difficulty": "medium",
-      "question": "Что означает слово «реликтовая» в выражении «реликтовая роща»?",
-      "options": [
-        "Молодая, недавно посаженная",
-        "Искусственная",
-        "Сохранившаяся с далёких геологических эпох",
-        "Засохшая"
-      ],
-      "correctAnswer": 2,
-      "explanation": "Текст поясняет: «Эти деревья росли здесь ещё в далёкие геологические эпохи».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q015",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Основная мысль",
-      "objective": "9.1.4.1",
-      "difficulty": "medium",
-      "question": "Какова основная мысль текста?",
-      "options": [
-        "Река Чарын очень короткая",
-        "Чарынский каньон – уникальный и охраняемый природный объект Казахстана",
-        "Гранд-Каньон лучше Чарынского",
-        "В каньоне можно разводить костры"
-      ],
-      "correctAnswer": 1,
-      "explanation": "Текст описывает происхождение каньона, его редкую рощу, охранный статус и красоту.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q016",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Применение информации",
-      "objective": "8.3.8.1",
-      "difficulty": "medium",
-      "question": "Туристы едут из Алматы к каньону со средней скоростью 80 км/ч. Сколько времени займёт дорога?",
-      "options": [
-        "1,5 часа",
-        "2 часа",
-        "2,5 часа",
-        "4 часа"
-      ],
-      "correctAnswer": 2,
-      "explanation": "t = 200 : 80 = 2,5 часа.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "calc": "200/80",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q017",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Факт и мнение",
-      "objective": "9.3.3.1",
-      "difficulty": "medium",
-      "question": "Какое предложение выражает мнение автора?",
-      "options": [
-        "«Его длина – около 150 километров»",
-        "«С 2004 года каньон входит в состав национального природного парка»",
-        "«Туристам запрещено разводить костры вне специальных мест»",
-        "«Он... ничуть не уступает ему по красоте»"
-      ],
-      "correctAnswer": 3,
-      "explanation": "Оценка красоты – мнение; на это указывают слова «на мой взгляд».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q018",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Причина и следствие",
-      "objective": "9.3.1.1",
-      "difficulty": "medium",
-      "question": "Почему рощу согдийского ясеня охраняют?",
-      "options": [
-        "Деревья в ней ядовиты",
-        "Её посадили недавно",
-        "Такие рощи встречаются в мире очень редко",
-        "Она мешает туристам"
-      ],
-      "correctAnswer": 2,
-      "explanation": "«Такие рощи встречаются в мире очень редко, поэтому их охраняют».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q019",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Сопоставление информации",
-      "objective": "9.3.8.1",
-      "difficulty": "hard",
-      "question": "Какое действие туриста нарушает правила парка?",
-      "options": [
-        "Идти по обустроенной тропе",
-        "Развести костёр у реки в неотведённом месте",
-        "Забрать свой мусор с собой",
-        "Фотографировать Долину замков"
-      ],
-      "correctAnswer": 1,
-      "explanation": "«Туристам запрещено разводить костры вне специальных мест».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q020",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-ru",
-      "subject": "Оқу сауаттылығы (орыс тілі)",
-      "topic": "Позиция автора",
-      "objective": "9.3.6.1",
-      "difficulty": "hard",
-      "question": "Как автор относится к сравнению Чарынского каньона с Гранд-Каньоном?",
-      "options": [
-        "Не высказывает своего мнения",
-        "Признаёт, что Чарын меньше, но считает его не менее красивым",
-        "Считает сравнение неуместным, потому что Чарын некрасив",
-        "Считает Гранд-Каньон намного красивее"
-      ],
-      "correctAnswer": 1,
-      "explanation": "«Он, конечно, меньше, но, на мой взгляд, ничуть не уступает ему по красоте».",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-RU",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q021",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "9.4.2.1",
-      "difficulty": "easy",
-      "question": "How long has the body gone without food after a night's sleep?",
-      "options": [
-        "Twelve to fourteen hours",
-        "Two to four hours",
-        "Eight to ten hours",
-        "Five to six hours"
-      ],
-      "correctAnswer": 2,
-      "explanation": "\"the body has gone eight to ten hours without food\".",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q022",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Reading a table",
-      "objective": "6.4.2.1",
-      "difficulty": "easy",
-      "question": "How many students in the survey never eat breakfast?",
-      "options": [
-        "30",
-        "45",
-        "75",
-        "150"
-      ],
-      "correctAnswer": 0,
-      "explanation": "The table shows 30 students for \"Never\".",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q023",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Specific information",
-      "objective": "5.4.1.1",
-      "difficulty": "easy",
-      "question": "Which of these is given as a quick, healthy breakfast?",
-      "options": [
-        "Porridge with fruit",
-        "Sugary cereal",
-        "A fizzy drink",
-        "Chocolate"
-      ],
-      "correctAnswer": 0,
-      "explanation": "\"Porridge with fruit, an egg with wholemeal bread, or yoghurt with nuts are all quick options.\"",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q024",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Using data",
-      "objective": "9.4.3.1",
-      "difficulty": "medium",
-      "question": "What percentage of the surveyed students never eat breakfast?",
-      "options": [
-        "10%",
-        "20%",
-        "30%",
-        "45%"
-      ],
-      "correctAnswer": 1,
-      "explanation": "30 ÷ 150 × 100% = 20%.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "calc": "30/150*100",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q025",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Using data",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "What fraction of the surveyed students eat breakfast every day?",
-      "options": [
-        "One third",
-        "Three quarters",
-        "One half",
-        "One quarter"
-      ],
-      "correctAnswer": 2,
-      "explanation": "75 out of 150 is one half.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q026",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Detail",
-      "objective": "7.4.7.1",
-      "difficulty": "medium",
-      "question": "What happens after you have sugary cereal or a fizzy drink, according to the text?",
-      "options": [
-        "You concentrate better",
-        "You become hungry at night",
-        "You feel full all day",
-        "You get quick energy that soon disappears and you feel tired by mid-morning"
-      ],
-      "correctAnswer": 3,
-      "explanation": "\"give a quick burst of energy that soon disappears, leaving you tired by mid-morning\".",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q027",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Main idea",
-      "objective": "9.4.1.1",
-      "difficulty": "medium",
-      "question": "What is the main idea of the article?",
-      "options": [
-        "A healthy breakfast helps teenagers concentrate, and it can be quick and simple",
-        "Teachers prepare breakfast for students",
-        "Teenagers should eat a big breakfast with sweets",
-        "Breakfast is not important for young people"
-      ],
-      "correctAnswer": 0,
-      "explanation": "The article explains why breakfast matters and gives quick healthy ideas.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q028",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Meaning from context",
-      "objective": "9.4.5.1",
-      "difficulty": "medium",
-      "question": "What does \"skip\" mean in \"Many teenagers skip breakfast\"?",
-      "options": [
-        "Share",
-        "Miss or not eat",
-        "Cook",
-        "Eat quickly"
-      ],
-      "correctAnswer": 1,
-      "explanation": "To skip a meal means not to have it.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q029",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Inconsistencies",
-      "objective": "9.4.9.1",
-      "difficulty": "hard",
-      "question": "Which statement is NOT supported by the text?",
-      "options": [
-        "Breakfast gives the brain energy",
-        "Some teenagers say they have no time for breakfast",
-        "A good breakfast must be big and take a long time to prepare",
-        "You can prepare breakfast the evening before"
-      ],
-      "correctAnswer": 2,
-      "explanation": "The text says: \"A good breakfast doesn't have to be big or complicated.\"",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q030",
-      "grade": 9,
-      "variant": 10,
-      "section": "read-en",
-      "subject": "Оқу сауаттылығы (ағылшын тілі)",
-      "topic": "Writer's tone",
-      "objective": "9.4.6.1",
-      "difficulty": "hard",
-      "question": "What is the tone of the last sentence, \"Your body – and your teachers – will thank you!\"?",
-      "options": [
-        "Light-hearted and encouraging",
-        "Angry",
-        "Sad",
-        "Formal and strict"
-      ],
-      "correctAnswer": 0,
-      "explanation": "The writer uses humour (teachers will thank you) to encourage readers to eat breakfast.",
-      "points": 1,
-      "passageId": "G9-V10-RU-P-EN",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V10-RU-Q031",
-      "grade": 9,
-      "variant": 10,
       "section": "math",
       "subject": "Математикалық сауаттылық",
       "topic": "Сравнение действительных чисел",
@@ -777,19 +66,19 @@
       "difficulty": "easy",
       "question": "Между какими двумя целыми числами находится число √17?",
       "options": [
+        "4 и 5",
         "3 и 4",
         "8 и 9",
-        "16 и 17",
-        "4 и 5"
+        "16 и 17"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "4² = 16 < 17 < 25 = 5², значит 4 < √17 < 5.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q032",
+      "id": "G9-V10-RU-Q002",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -800,18 +89,18 @@
       "question": "Упростите выражение a⁵ · a⁻³.",
       "options": [
         "a⁻²",
-        "a⁸",
         "a²",
+        "a⁸",
         "a⁻¹⁵"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "При умножении степеней с одинаковым основанием показатели складываются: 5 + (−3) = 2.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q033",
+      "id": "G9-V10-RU-Q003",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -834,7 +123,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q034",
+      "id": "G9-V10-RU-Q004",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -857,7 +146,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q035",
+      "id": "G9-V10-RU-Q005",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -867,19 +156,19 @@
       "difficulty": "medium",
       "question": "Найдите корни уравнения 3x² − 27 = 0.",
       "options": [
+        "−3 и 3",
         "0 и 9",
         "3",
-        "−9 и 9",
-        "−3 и 3"
+        "−9 и 9"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "3x² = 27, x² = 9, x = ±3.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q036",
+      "id": "G9-V10-RU-Q006",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -902,7 +191,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q037",
+      "id": "G9-V10-RU-Q007",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -913,18 +202,18 @@
       "question": "Один острый угол прямоугольного треугольника 30°, гипотенуза 14 см. Найдите катет, лежащий против угла 30°.",
       "options": [
         "14 см",
-        "7 см",
         "28 см",
+        "7 см",
         "7√3 см"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Катет, лежащий против угла 30°, равен половине гипотенузы: 14 : 2 = 7 см.",
       "points": 1,
       "source": "authored",
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q038",
+      "id": "G9-V10-RU-Q008",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -947,7 +236,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q039",
+      "id": "G9-V10-RU-Q009",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -970,7 +259,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q040",
+      "id": "G9-V10-RU-Q010",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -993,7 +282,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q041",
+      "id": "G9-V10-RU-Q011",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -1016,7 +305,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q042",
+      "id": "G9-V10-RU-Q012",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -1039,7 +328,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q043",
+      "id": "G9-V10-RU-Q013",
       "grade": 9,
       "variant": 10,
       "section": "math",
@@ -1062,7 +351,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q044",
+      "id": "G9-V10-RU-Q014",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1072,12 +361,12 @@
       "difficulty": "easy",
       "question": "Почему лёд плавает в воде?",
       "options": [
-        "Лёд холодный",
-        "Масса льда равна нулю",
         "Внутри льда нет воздуха",
-        "Плотность льда меньше плотности воды"
+        "Лёд холодный",
+        "Плотность льда меньше плотности воды",
+        "Масса льда равна нулю"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Тело, плотность которого меньше плотности жидкости, плавает в ней: 900 < 1 000 кг/м³.",
       "points": 1,
       "passageId": "G9-V10-RU-P-PH1",
@@ -1085,7 +374,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q045",
+      "id": "G9-V10-RU-Q015",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1109,7 +398,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q046",
+      "id": "G9-V10-RU-Q016",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1133,7 +422,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q047",
+      "id": "G9-V10-RU-Q017",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1157,7 +446,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q048",
+      "id": "G9-V10-RU-Q018",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1181,7 +470,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q049",
+      "id": "G9-V10-RU-Q019",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1191,12 +480,12 @@
       "difficulty": "medium",
       "question": "Как, согласно таблице, меняется период при увеличении длины нити в 4 раза?",
       "options": [
-        "Увеличивается в 2 раза",
         "Не меняется",
+        "Увеличивается в 2 раза",
         "Уменьшается в 2 раза",
         "Увеличивается в 4 раза"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "0,25 м → 1 с, 1 м → 2 с: при увеличении длины в 4 раза период увеличивается в 2 раза, так как T = 2π√(l/g).",
       "points": 1,
       "passageId": "G9-V10-RU-P-PH2",
@@ -1204,7 +493,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q050",
+      "id": "G9-V10-RU-Q020",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1228,7 +517,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q051",
+      "id": "G9-V10-RU-Q021",
       "grade": 9,
       "variant": 10,
       "section": "physics",
@@ -1252,7 +541,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q052",
+      "id": "G9-V10-RU-Q022",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1262,12 +551,12 @@
       "difficulty": "easy",
       "question": "Какова химическая формула аммиака?",
       "options": [
-        "NH₃",
+        "N₂",
         "NO₂",
         "HNO₃",
-        "N₂"
+        "NH₃"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Аммиак – молекула из одного атома азота и трёх атомов водорода: NH₃.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH1",
@@ -1275,7 +564,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q053",
+      "id": "G9-V10-RU-Q023",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1285,12 +574,12 @@
       "difficulty": "medium",
       "question": "В какую сторону сместится равновесие при повышении давления?",
       "options": [
-        "Не сместится",
-        "Реакция прекратится",
+        "В сторону образования аммиака (вправо)",
         "В сторону исходных веществ (влево)",
-        "В сторону образования аммиака (вправо)"
+        "Не сместится",
+        "Реакция прекратится"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Принцип Ле Шателье: при повышении давления равновесие смещается в сторону меньшего числа молекул газа. Слева 1 + 3 = 4 моль газа, справа 2 моль.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH1",
@@ -1298,7 +587,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q054",
+      "id": "G9-V10-RU-Q024",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1308,12 +597,12 @@
       "difficulty": "medium",
       "question": "Какова роль железного катализатора в этой реакции?",
       "options": [
-        "Разлагает аммиак",
-        "Смещает равновесие в сторону аммиака",
+        "Вступает в реакцию и расходуется",
         "Ускоряет установление равновесия, но не смещает его",
-        "Вступает в реакцию и расходуется"
+        "Разлагает аммиак",
+        "Смещает равновесие в сторону аммиака"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "Катализатор одинаково ускоряет прямую и обратную реакции, поэтому равновесие устанавливается быстрее, но не смещается.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH1",
@@ -1321,7 +610,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q055",
+      "id": "G9-V10-RU-Q025",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1345,7 +634,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q056",
+      "id": "G9-V10-RU-Q026",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1355,12 +644,12 @@
       "difficulty": "easy",
       "question": "Где в периодической системе расположен алюминий?",
       "options": [
-        "3-й период, III группа (главная подгруппа)",
-        "2-й период, II группа",
         "4-й период, I группа",
-        "3-й период, VII группа"
+        "3-й период, VII группа",
+        "2-й период, II группа",
+        "3-й период, III группа (главная подгруппа)"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "Алюминий (№13) – элемент 3-го периода, главной подгруппы III группы.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH2",
@@ -1368,7 +657,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q057",
+      "id": "G9-V10-RU-Q027",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1378,12 +667,12 @@
       "difficulty": "medium",
       "question": "Почему алюминиевые изделия не ржавеют на воздухе?",
       "options": [
-        "Алюминий совсем не реагирует с кислородом",
-        "Их всегда красят",
+        "На поверхности образуется тонкая плотная оксидная плёнка (Al₂O₃), которая защищает металл от дальнейшего окисления",
         "Алюминий – благородный металл",
-        "На поверхности образуется тонкая плотная оксидная плёнка (Al₂O₃), которая защищает металл от дальнейшего окисления"
+        "Алюминий совсем не реагирует с кислородом",
+        "Их всегда красят"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Алюминий – активный металл, но на воздухе на его поверхности образуется прочная оксидная плёнка, которая защищает металл.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH2",
@@ -1391,7 +680,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q058",
+      "id": "G9-V10-RU-Q028",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1415,7 +704,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q059",
+      "id": "G9-V10-RU-Q029",
       "grade": 9,
       "variant": 10,
       "section": "chemistry",
@@ -1425,12 +714,12 @@
       "difficulty": "hard",
       "question": "Как называется свойство «оксид алюминия реагирует и с кислотами, и со щелочами»?",
       "options": [
-        "Гидролиз",
-        "Амфотерность",
         "Катализ",
-        "Окисление"
+        "Окисление",
+        "Амфотерность",
+        "Гидролиз"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 2,
       "explanation": "Оксиды и гидроксиды, способные реагировать и с кислотами, и с основаниями (щелочами), называются амфотерными.",
       "points": 1,
       "passageId": "G9-V10-RU-P-CH2",
@@ -1438,7 +727,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q060",
+      "id": "G9-V10-RU-Q030",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1448,12 +737,12 @@
       "difficulty": "easy",
       "question": "Что такое транспирация?",
       "options": [
-        "Прорастание семени",
         "Испарение воды растением через листья",
+        "Прорастание семени",
         "Рост корня",
         "Опыление цветка"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Транспирация – испарение воды растением, в основном через устьица листьев.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI1",
@@ -1461,7 +750,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q061",
+      "id": "G9-V10-RU-Q031",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1473,10 +762,10 @@
       "options": [
         "На верхней",
         "На обеих одинаково",
-        "На нижней",
-        "Устьиц нет"
+        "Устьиц нет",
+        "На нижней"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 3,
       "explanation": "Когда смазали нижнюю сторону, потеря воды резко сократилась с 20 до 4 мл, а при смазывании верхней изменилась мало. Значит, большинство устьиц на нижней стороне.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI1",
@@ -1484,7 +773,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q062",
+      "id": "G9-V10-RU-Q032",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1508,7 +797,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q063",
+      "id": "G9-V10-RU-Q033",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1518,12 +807,12 @@
       "difficulty": "hard",
       "question": "Каково значение транспирации для растения?",
       "options": [
-        "Она обеспечивает подъём воды и минеральных веществ от корней к листьям и охлаждает листья",
-        "Она останавливает фотосинтез",
         "Она заставляет расти корень",
-        "Она только тратит воду впустую, пользы нет"
+        "Она обеспечивает подъём воды и минеральных веществ от корней к листьям и охлаждает листья",
+        "Она только тратит воду впустую, пользы нет",
+        "Она останавливает фотосинтез"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "На место испарившейся из листьев воды по стеблю подтягивается новая – так вода с растворёнными минералами поднимается вверх; испарение защищает листья от перегрева.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI1",
@@ -1531,7 +820,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q064",
+      "id": "G9-V10-RU-Q034",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1541,12 +830,12 @@
       "difficulty": "easy",
       "question": "Какой основной парниковый газ выделяется в атмосферу при сжигании топлива?",
       "options": [
-        "Азот",
         "Углекислый газ",
         "Аргон",
-        "Кислород"
+        "Кислород",
+        "Азот"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "При сгорании углеродного топлива образуется CO₂ – один из основных парниковых газов.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI2",
@@ -1554,7 +843,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q065",
+      "id": "G9-V10-RU-Q035",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1578,7 +867,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q066",
+      "id": "G9-V10-RU-Q036",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1588,12 +877,12 @@
       "difficulty": "medium",
       "question": "В чём суть парникового эффекта?",
       "options": [
-        "Газы охлаждают воздух",
-        "Газы совсем не пропускают солнечные лучи к Земле",
         "Газы восстанавливают озоновый слой",
-        "Парниковые газы задерживают тепло, уходящее от поверхности Земли, и нагревают нижний слой атмосферы"
+        "Газы охлаждают воздух",
+        "Парниковые газы задерживают тепло, уходящее от поверхности Земли, и нагревают нижний слой атмосферы",
+        "Газы совсем не пропускают солнечные лучи к Земле"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Солнечные лучи нагревают землю, а тепловое излучение земной поверхности поглощают газы вроде CO₂, удерживая тепло в атмосфере.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI2",
@@ -1601,7 +890,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q067",
+      "id": "G9-V10-RU-Q037",
       "grade": 9,
       "variant": 10,
       "section": "biology",
@@ -1611,12 +900,12 @@
       "difficulty": "hard",
       "question": "Какой набор мер больше всего поможет замедлить рост CO₂ в атмосфере?",
       "options": [
-        "Развивать возобновляемые источники энергии, сажать леса, экономить энергию",
-        "Вырубать леса и сжигать больше угля",
         "Только мыть машины",
-        "Сжигать пластик"
+        "Развивать возобновляемые источники энергии, сажать леса, экономить энергию",
+        "Сжигать пластик",
+        "Вырубать леса и сжигать больше угля"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 1,
       "explanation": "Возобновляемая энергетика сокращает сжигание топлива, леса поглощают CO₂, а экономия снижает потребность в энергии.",
       "points": 1,
       "passageId": "G9-V10-RU-P-BI2",
@@ -1624,7 +913,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q068",
+      "id": "G9-V10-RU-Q038",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1634,12 +923,12 @@
       "difficulty": "easy",
       "question": "Какая точка Казахстана самая высокая?",
       "options": [
-        "Белуха",
         "Пик Хан-Тенгри",
+        "Белуха",
         "Пик Талгар",
         "Впадина Карагие"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "В таблице высшая точка – пик Хан-Тенгри, 7 010 м. Карагие – низшая точка.",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE1",
@@ -1647,7 +936,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q069",
+      "id": "G9-V10-RU-Q039",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1671,7 +960,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q070",
+      "id": "G9-V10-RU-Q040",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1681,12 +970,12 @@
       "difficulty": "medium",
       "question": "К какому типу рельефа относится Сарыарка?",
       "options": [
-        "Мелкосопочник",
         "Низменность",
         "Вулканическое плато",
-        "Высокие горы"
+        "Высокие горы",
+        "Мелкосопочник"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "В таблице Сарыарка – «мелкосопочник». Он образовался в результате длительного разрушения древних гор.",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE1",
@@ -1694,7 +983,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q071",
+      "id": "G9-V10-RU-Q041",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1704,12 +993,12 @@
       "difficulty": "hard",
       "question": "Почему Сарыарка – это невысокие сопки, а не высокие горы?",
       "options": [
-        "Её выровняли люди",
-        "Она недавно поднялась со дна океана",
+        "Это остатки древних гор, миллионы лет разрушавшихся под действием ветра, воды и температуры",
         "Это недавно образовавшиеся молодые горы",
-        "Это остатки древних гор, миллионы лет разрушавшихся под действием ветра, воды и температуры"
+        "Её выровняли люди",
+        "Она недавно поднялась со дна океана"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Древние горы долгое время подвергались выветриванию и разрушению и превратились в невысокие сопки. Молодые горы, как Тянь-Шань, ещё высокие.",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE1",
@@ -1717,7 +1006,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q072",
+      "id": "G9-V10-RU-Q042",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1728,11 +1017,11 @@
       "question": "Какой товар, согласно тексту, главный в экспорте Казахстана?",
       "options": [
         "Хлопок",
-        "Зерно",
         "Нефть",
+        "Зерно",
         "Алюминий"
       ],
-      "correctAnswer": 2,
+      "correctAnswer": 1,
       "explanation": "В тексте: «Нефть – главный товар экспорта Казахстана».",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE2",
@@ -1740,7 +1029,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q073",
+      "id": "G9-V10-RU-Q043",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1763,7 +1052,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q074",
+      "id": "G9-V10-RU-Q044",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1773,12 +1062,12 @@
       "difficulty": "medium",
       "question": "Что повлияло на размещение производства алюминия в Павлодаре?",
       "options": [
-        "Дешёвая электроэнергия, вырабатываемая на основе расположенного рядом экибастузского угля",
-        "Близость гор",
         "Близость к морю",
-        "Хлопковые поля"
+        "Хлопковые поля",
+        "Близость гор",
+        "Дешёвая электроэнергия, вырабатываемая на основе расположенного рядом экибастузского угля"
       ],
-      "correctAnswer": 0,
+      "correctAnswer": 3,
       "explanation": "В тексте сказано, что для производства алюминия нужно очень много электроэнергии. Рядом с Павлодаром есть крупные электростанции, работающие на экибастузском угле.",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE2",
@@ -1786,7 +1075,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V10-RU-Q075",
+      "id": "G9-V10-RU-Q045",
       "grade": 9,
       "variant": 10,
       "section": "geography",
@@ -1796,12 +1085,12 @@
       "difficulty": "hard",
       "question": "В чём главная опасность сильной зависимости экономики от экспорта нефти?",
       "options": [
-        "Нефть развивает сельское хозяйство",
+        "При падении мировых цен на нефть доходы страны резко сокращаются, поэтому нужна диверсификация экономики",
         "Нефть никогда не кончится",
         "Нефть продаётся только на внутреннем рынке",
-        "При падении мировых цен на нефть доходы страны резко сокращаются, поэтому нужна диверсификация экономики"
+        "Нефть развивает сельское хозяйство"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 0,
       "explanation": "Зависимость от одного вида сырья делает экономику уязвимой к колебаниям мировых цен. Поэтому важно развивать обрабатывающую промышленность, сельское хозяйство, сферу услуг.",
       "points": 1,
       "passageId": "G9-V10-RU-P-GE2",
