@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import type { Section, Settings } from "@/lib/types";
 import { BACKEND_NAMES } from "@/components/teacher/useResults";
+import { FORMAT_NAME, FORMAT_VERSION } from "@/lib/sections";
 
 export default function SettingsPage() {
   const [s, setS] = useState<Settings | null>(null);
@@ -26,7 +27,8 @@ export default function SettingsPage() {
   function resetSpec() {
     const next = structuredClone(s!);
     for (const sec of sections) next.grades[String(sec.grade) as "4" | "9"].sections[sec.id] = { enabled: true, count: sec.count, minutes: sec.minutes };
-    next.format = "ББЖМ 2021–2022 спецификациясы (4-сынып: 30 тапсырма / 75 мин; 9-сынып: 75 тапсырма / 150 мин)";
+    next.format = FORMAT_NAME;
+    next.formatVersion = FORMAT_VERSION;
     setS(next);
   }
   async function save() {
@@ -45,7 +47,7 @@ export default function SettingsPage() {
         <div><b>Деректер қоймасы:</b> {BACKEND_NAMES[backend] || backend}</div>
         <label className="label mt-3">Тест форматының атауы</label>
         <input className="input" value={s.format} onChange={(e) => setS({ ...s, format: e.target.value })} />
-        <p className="text-slate-500">Әдепкі мәндер 2021 жылы бекітілген ББЖМ спецификациясынан алынған. Ресми формат өзгерсе, бөлімдердің сұрақ саны мен уақытын төменде өзгертіңіз. Сұрақ саны азайса, әр бөлімнен ID ретімен алғашқы тапсырмалар алынады.</p>
+        <p className="text-slate-500">Әдепкі мәндер ББЖМ-нің 2025 жылғы жарияланған форматына сәйкес (4-сынып: 50 тапсырма / 105 мин; 9-сынып: 65 тапсырма / 135 мин). 2026–2027 оқу жылының жеке спецификациясы жарияланса, қайта тексеріңіз. Ресми формат өзгерсе, бөлімдердің сұрақ саны мен уақытын төменде өзгертіңіз. Сұрақ саны азайса, әр бөлімнен ID ретімен алғашқы тапсырмалар алынады.</p>
         <button className="btn-ghost" onClick={resetSpec}>2022 форматына қайтару</button>
       </div>
       {(["4", "9"] as const).map((g) => {

@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main className="mx-auto max-w-7xl px-4 py-6 sm:py-10">{children}</main>
           <footer className="no-print mx-auto max-w-7xl px-4 pb-8 text-center text-xs text-slate-400">
-            <T kk="SMART ББЖМ · Тапсырмалар авторлық, ресми ББЖМ спецификациясы (2021–2022) негізінде құрастырылған." ru="SMART МОДО · Задания авторские, составлены на основе официальной спецификации МОДО (2021–2022)." />
+            <T kk="SMART ББЖМ · Тапсырмалар авторлық, ББЖМ-нің 2025 жылғы жарияланған форматы мен 2021 жылғы спецификациядағы оқу мақсаттары негізінде құрастырылған." ru="SMART МОДО · Задания авторские, составлены по опубликованному формату МОДО 2025 и целям обучения из спецификации 2021 года." />
           </footer>
           </LangProvider>
         </ThemeProvider>
