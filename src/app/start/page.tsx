@@ -74,7 +74,8 @@ export default function StartPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
-      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(data));
+      // Құрылғы сағаты қате болса да таймер сервер уақытымен жүруі үшін айырмашылықты сақтаймыз
+      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({ ...data, clockOffset: data.startedAt - Date.now() }));
       router.push("/test");
     } catch (err) {
       setError((err as Error).message);

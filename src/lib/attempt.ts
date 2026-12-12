@@ -16,7 +16,48 @@ export interface AttemptPayload {
   st: number; // басталған уақыт (ms)
   dl: number; // аяқталу мерзімі (ms)
   l?: Lang; // тест тілі
+  /** Блоктар (бақылау/қорытынды режимінде): id, бөлімдері, уақыты (с) */
+  bl?: { id: string; s: string[]; t: number }[];
 }
+
+/** Блок жабылғанда жауаптар осы қолтаңбалы белгіге бекітіледі — кейін өзгертуге болмайды. */
+export interface BlockLock {
+  aid: string;
+  i: number; // блок реті
+  a: Record<string, number>; // жауаптар
+  u: number; // жұмсалған уақыт (с)
+  at: number; // жабылған уақыт (ms)
+  p?: string; // алдыңғы блок белгісінің хэші (тізбек: блокты қайта жабуға болмайды)
+}
+export interface BlockOpen {
+  aid: string;
+  i: number;
+  at: number; // блок басталған уақыт (ms)
+  p: string; // алдыңғы блок белгісінің хэші
+}
+/** Блок уақыты біткеннен кейін желі кідірісіне берілетін қосымша уақыт */
+export const BLOCK_GRACE_MS = 90_000;
+
+async function signTyped(typ: string, p: object, expMs: number) {
+  return new SignJWT({ ...p, typ })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(Math.floor(expMs / 1000))
+    .sign(getSecretKey());
+}
+async function verifyTyped<T>(typ: string, token: unknown): Promise<T | null> {
+  if (typeof token !== "string" || !token) return null;
+  try {
+    const { payload } = await jwtVerify(token, getSecretKey());
+    return payload.typ === typ ? (payload as unknown as T) : null;
+  } catch {
+    return null;
+  }
+}
+export const signBlockLock = (p: BlockLock, att: AttemptPayload) => signTyped("block-lock", p, att.dl + 30 * 60_000);
+export const verifyBlockLock = (t: unknown) => verifyTyped<BlockLock>("block-lock", t);
+export const signBlockOpen = (p: BlockOpen, att: AttemptPayload) => signTyped("block-open", p, att.dl + 30 * 60_000);
+export const verifyBlockOpen = (t: unknown) => verifyTyped<BlockOpen>("block-open", t);
 
 export async function signAttempt(p: AttemptPayload) {
   return new SignJWT({ ...p, typ: "attempt" })

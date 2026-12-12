@@ -17,6 +17,11 @@ export interface AttemptState {
   deadline: number;
   durationSec: number;
   sections: { id: string; name: string }[];
+  /** Бақылау/қорытынды режимінде: ББЖМ блоктары (әрқайсысының өз таймері) */
+  blocks?: { id: string; name: string; sections: string[]; seconds: number }[];
+  breakSec?: number;
+  /** Сервер уақыты − құрылғы уақыты (ms) */
+  clockOffset?: number;
   passages: Passage[];
   questions: PublicQuestion[];
 }
@@ -25,6 +30,18 @@ export const ATTEMPT_KEY = "sbjm_attempt";
 export const RESULT_KEY = "sbjm_result";
 export const answersKey = (aid: string) => `sbjm_answers_${aid}`;
 export const checksKey = (aid: string) => `sbjm_checks_${aid}`;
+export const blocksKey = (aid: string) => `sbjm_blocks_${aid}`;
+
+/** Блок күйі: ағымдағы блок, кезең (жұмыс/үзіліс), серверден алынған қолтаңбалы белгілер */
+export interface BlockState {
+  index: number;
+  phase: "run" | "break";
+  open: string;
+  openedAt: number;
+  closedAt?: number;
+  locks: string[];
+  late?: boolean;
+}
 
 export function load<T>(storage: Storage, key: string): T | null {
   try {

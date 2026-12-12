@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { signBlockLock, signBlockOpen, verifyAttempt, verifyBlockLock } from "@/lib/attempt";
+import { getBank } from "@/lib/bank";
+import { blockExpired, blockOpenedAt, blockQuestionIds, nextOpenAt, pickAnswers, tokenHash } from "@/lib/blocks";
+
+export const dynamic = "force-dynamic";
+
+/**
+ * Блок бойынша тест:
+ *  action "close": блоктың жауаптарын бекітеді → қолтаңбалы lock белгісі (кейін өзгертуге болмайды);
+ *  action "open":  алдыңғы блоктың lock белгісі бойынша келесі блокты ашады → open белгісі және басталу уақыты.
+ */
+export async function POST(req: Request) {
+  let body: { token?: string; action?: string; index?: number; open?: string; lock?: string; answers?: unknown };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Сұрау пішімі қате. / Неверный формат запроса." }, { status: 400 });
+  }
+  const att = body.token ? await verifyAttempt(body.token) : null;
+  if (!att || !att.bl?.length) return NextResponse.json({ error: "Тест сессиясы жарамсыз. / Сессия теста недействительна." }, { status: 401 });
+  const ru = att.l === "ru";
+  const T = (kk: string, ru2: string) => (ru ? ru2 : kk);
+  const index = Number(body.index);
+  if (!Number.isInteger(index) || index < 0 || index >= att.bl.length) return NextResponse.json({ error: T("Блок нөмірі қате.", "Неверный номер блока.") }, { status: 400 });
+  const now = Date.now();
+
+  if (body.action === "open") {
+    if (index === 0) return NextResponse.json({ open: "", openedAt: att.st });
+    const prev = await verifyBlockLock(body.lock);
+    if (!prev || prev.aid !== att.aid || prev.i !== index - 1)
+      return NextResponse.json({ error: T("Алдыңғы блок аяқталмаған.", "Предыдущий блок не завершён.") }, { status: 409 });
+    if (now > att.dl + 60_000) return NextResponse.json({ error: T("Тест уақыты аяқталды.", "Время теста истекло.") }, { status: 409 });
+    const openedAt = nextOpenAt(prev, now);
+    const open = await signBlockOpen({ aid: att.aid, i: index, at: openedAt, p: tokenHash(body.lock as string) }, att);
+    return NextResponse.json({ open, openedAt });
+  }
+
+  if (body.action === "close") {
+    const opened = await blockOpenedAt(att, index, body.open);
+    if (opened === null) return NextResponse.json({ error: T("Блок ашылмаған.", "Блок не открыт.") }, { status: 409 });
+    const seconds = att.bl[index].t;
+    const bank = new Map((await getBank()).map((q) => [q.id, q]));
+    const ids = blockQuestionIds(att, index, bank);
+    // Уақыт әбден өтіп кеткен соң жіберілген жауаптар қабылданбайды (блок жауапсыз жабылады)
+    const openedAt = opened.at;
+    const late = blockExpired(openedAt, seconds, now) || now > att.dl + 60_000;
+    const answers = late ? {} : pickAnswers(body.answers, ids, bank);
+    const used = Math.max(0, Math.min(seconds, Math.round((now - openedAt) / 1000)));
+    const lock = await signBlockLock({ aid: att.aid, i: index, a: answers, u: used, at: now, ...(opened.p ? { p: opened.p } : {}) }, att);
+    return NextResponse.json({ lock, late, closedAt: now });
+  }
+
+  return NextResponse.json({ error: T("Әрекет түрі қате.", "Неверное действие.") }, { status: 400 });
+}

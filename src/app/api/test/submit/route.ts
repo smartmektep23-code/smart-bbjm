@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getBackend } from "@/lib/backend";
-import { verifyAttempt, formatDate, formatDuration } from "@/lib/attempt";
+import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
+import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, verifiedLocks } from "@/lib/blocks";
 import { sectionOf, sectionsOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
 import { appendResult, getSettings } from "@/lib/store";
@@ -10,7 +11,7 @@ import { MODES, MODES_RU, type ReviewItem, type SectionScore, type TestResult, t
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  let body: { token?: string; answers?: Record<string, unknown> };
+  let body: { token?: string; answers?: Record<string, unknown>; locks?: unknown; open?: string };
   try {
     body = await req.json();
   } catch {
@@ -21,8 +22,35 @@ export async function POST(req: Request) {
 
   const lang = att.l === "ru" ? "ru" : "kk";
   const T = (kk: string, ru: string) => (lang === "ru" ? ru : kk);
-  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
   const bank = new Map((await getBank()).map((q) => [q.id, q]));
+  const now = Date.now();
+  let answers: Record<string, unknown> = body.answers && typeof body.answers === "object" ? body.answers : {};
+  let blockTimeSec: number | null = null;
+  if (att.bl?.length) {
+    // Блок режимі: жабылған блоктардың жауаптары тек қолтаңбалы белгілерден алынады (браузердегі өзгерістер есептелмейді),
+    // ағымдағы блоктың жауаптары оның уақыты өтпеген болса ғана қабылданады, кейінгі блоктар — ашылмаған, жауапсыз.
+    const tipOpen = await verifyBlockOpen(body.open);
+    const tip = tipOpen && tipOpen.aid === att.aid ? { i: tipOpen.i, p: tipOpen.p } : null;
+    const { locks, lastHash } = await verifiedLocks(att, body.locks, tip);
+    const merged: Record<string, number> = {};
+    let spent = 0;
+    for (const l of locks) {
+      Object.assign(merged, l.a);
+      spent += l.u;
+    }
+    const k = locks.length;
+    if (k < att.bl.length) {
+      const opened = await blockOpenedAt(att, k, body.open);
+      if (opened && (k === 0 || opened.p === lastHash)) {
+        const sec = att.bl[k].t;
+        if (!blockExpired(opened.at, sec, now) && now <= att.dl + 60_000)
+          Object.assign(merged, pickAnswers(body.answers, blockQuestionIds(att, k, bank), bank));
+        spent += Math.max(0, Math.min(sec, Math.round((now - opened.at) / 1000)));
+      }
+    }
+    answers = merged;
+    blockTimeSec = spent;
+  }
   const settings = await getSettings();
 
   const secStats = new Map<string, { correct: number; total: number }>();
@@ -64,9 +92,8 @@ export async function POST(req: Request) {
 
   const total = review.length;
   const percent = maxScore ? Math.round((score / maxScore) * 1000) / 10 : 0;
-  const now = Date.now();
   const limit = att.m === "practice" ? Infinity : Math.round((att.dl - att.st) / 1000);
-  const timeSpentSec = Math.max(0, Math.min(Math.round((now - att.st) / 1000), limit));
+  const timeSpentSec = blockTimeSec ?? Math.max(0, Math.min(Math.round((now - att.st) / 1000), limit));
 
   const sections: SectionScore[] = sectionsOf(att.g)
     .filter((s) => secStats.has(s.id))

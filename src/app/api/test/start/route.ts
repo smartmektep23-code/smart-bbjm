@@ -5,7 +5,7 @@ import { getBank, passagesFor, pickQuestions, toPublic } from "@/lib/bank";
 import { signAttempt } from "@/lib/attempt";
 import { CODE_RE, NAME_RE, deriveStudentId, normalizeName } from "@/lib/student";
 import { MODES, MODES_RU, asLang, gradeOfClass, publishKey, storedClassName, type Mode } from "@/lib/types";
-import { VARIANT_COUNT, sectionOf } from "@/lib/sections";
+import { BREAK_SECONDS, VARIANT_COUNT, planBlocks, sectionOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
 
 export const dynamic = "force-dynamic";
@@ -84,13 +84,18 @@ export async function POST(req: Request) {
   if (questions.length === 0) return bad("Бұл нұсқада белсенді тапсырма жоқ.", "В этом варианте нет активных заданий.");
 
   const startedAt = Date.now();
+  const sectionIds = [...new Set(questions.map((q) => q.section))];
+  // Бақылау мен қорытынды режимінде тест ББЖМ-дегідей блоктарға бөлінеді: әр блоктың өз таймері, арасында үзіліс
+  const blocks = mode === "practice" ? [] : planBlocks(grade, sectionIds, (id) => settings.grades[String(grade) as "4" | "9"].sections[id]?.minutes ?? 1, lang);
   // Дайындық режимінде уақыт шектелмейді (техникалық шек — 4 сағат)
-  const durationSec = mode === "practice" ? 0 : minutes * 60;
-  const deadline = startedAt + (mode === "practice" ? 4 * 3600 : durationSec) * 1000;
+  const durationSec = mode === "practice" ? 0 : blocks.reduce((a, b) => a + b.seconds, 0) || minutes * 60;
+  const breaksSec = Math.max(0, blocks.length - 1) * BREAK_SECONDS;
+  const deadline = startedAt + (mode === "practice" ? 4 * 3600 : durationSec + breaksSec) * 1000;
   const attemptId = randomUUID();
   const token = await signAttempt({
     aid: attemptId, sid: studentId, n: name, c: className, g: grade, v: variant, m: mode, sc: scope,
     q: questions.map((q) => q.id), st: startedAt, dl: deadline, l: lang,
+    ...(blocks.length ? { bl: blocks.map((b) => ({ id: b.id, s: b.sections, t: b.seconds })) } : {}),
   });
   const sec = (id: string) => {
     const s = sectionOf(grade, id)!;
@@ -102,7 +107,8 @@ export async function POST(req: Request) {
     modeName: T(modeName, MODES_RU[mode].name), scope,
     scopeName: scope === "all" ? T("Толық тест", "Полный тест") : sec(scope),
     testTitle: displayTitle(grade, variant, lang), startedAt, deadline, durationSec,
-    sections: [...new Set(questions.map((q) => q.section))].map((id) => ({ id, name: sec(id) })),
+    sections: sectionIds.map((id) => ({ id, name: sec(id) })),
+    blocks, breakSec: BREAK_SECONDS,
     passages: passagesFor(questions),
     questions: questions.map(toPublic),
   });

@@ -3,7 +3,7 @@ import RichText from "@/components/RichText";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ATTEMPT_KEY, RESULT_KEY, answersKey, checksKey, fmtTime, load, type AttemptState } from "@/lib/client";
+import { ATTEMPT_KEY, RESULT_KEY, answersKey, blocksKey, checksKey, fmtTime, load, type AttemptState, type BlockState } from "@/lib/client";
 import { LETTERS } from "@/lib/types";
 import { useLang } from "@/components/LangProvider";
 
@@ -18,22 +18,41 @@ export default function TestPage() {
   const [checks, setChecks] = useState<Record<string, Check>>({});
   const [idx, setIdx] = useState(0);
   const [now, setNow] = useState(Date.now());
+  const offset = useRef(0);
   const [confirm, setConfirm] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [showNav, setShowNav] = useState(false);
   const submitted = useRef(false);
+  const [bs, setBs] = useState<BlockState | null>(null);
+  const [blockBusy, setBlockBusy] = useState(false);
+  const busyRef = useRef(false);
+  const retryAt = useRef(0);
 
   useEffect(() => {
     const a = load<AttemptState>(sessionStorage, ATTEMPT_KEY);
     if (!a) return setMissing(true);
     setAtt(a);
+    offset.current = a.clockOffset ?? 0;
+    setNow(Date.now() + offset.current);
     setAnswers(load(localStorage, answersKey(a.attemptId)) || {});
     setChecks(load(localStorage, checksKey(a.attemptId)) || {});
+    if (a.blocks?.length) {
+      const saved = load<BlockState>(localStorage, blocksKey(a.attemptId));
+      const st = saved || { index: 0, phase: "run", open: "", openedAt: a.startedAt, locks: [] };
+      setBs(st);
+      const first = a.questions.findIndex((x) => a.blocks![st.index].sections.includes(x.section));
+      setIdx(Math.max(0, first));
+    }
   }, []);
 
+  const saveBs = useCallback((next: BlockState) => {
+    setBs(next);
+    if (att) localStorage.setItem(blocksKey(att.attemptId), JSON.stringify(next));
+  }, [att]);
+
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
+    const t = setInterval(() => setNow(Date.now() + offset.current), 1000);
     return () => clearInterval(t);
   }, []);
 
@@ -46,7 +65,7 @@ export default function TestPage() {
       const res = await fetch("/api/test/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: att.token, answers }),
+        body: JSON.stringify(bs ? { token: att.token, answers, locks: bs.locks, open: bs.open } : { token: att.token, answers }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
@@ -54,21 +73,97 @@ export default function TestPage() {
       sessionStorage.removeItem(ATTEMPT_KEY);
       localStorage.removeItem(answersKey(att.attemptId));
       localStorage.removeItem(checksKey(att.attemptId));
+      localStorage.removeItem(blocksKey(att.attemptId));
       router.push("/result");
     } catch (e) {
       submitted.current = false;
       setSubmitting(false);
       setError(`${(e as Error).message} ${t("Интернет байланысын тексеріп, «Аяқтау» батырмасын қайта басыңыз. Жауаптарыңыз сақталған.", "Проверьте интернет и снова нажмите «Завершить». Ваши ответы сохранены.")}`);
     }
-  }, [att, answers, router, t]);
+  }, [att, answers, bs, router, t]);
+
+  const blocks = att?.blocks?.length ? att.blocks : null;
+  const curBlock = blocks && bs ? blocks[bs.index] : null;
+  const lastBlock = !!blocks && !!bs && bs.index === blocks.length - 1;
+
+  /** Ағымдағы блокты жабу: жауаптар серверде қолтаңбамен бекітіледі, оқушы бұл блокқа қайта орала алмайды. */
+  const closeBlock = useCallback(async () => {
+    if (!att || !bs || !curBlock || busyRef.current || Date.now() < retryAt.current) return;
+    busyRef.current = true;
+    setBlockBusy(true);
+    setError("");
+    try {
+      const ids = att.questions.filter((x) => curBlock.sections.includes(x.section)).map((x) => x.id);
+      const part = Object.fromEntries(ids.filter((id) => answers[id] !== undefined).map((id) => [id, answers[id]]));
+      const res = await fetch("/api/test/block", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: att.token, action: "close", index: bs.index, open: bs.open, answers: part }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      offset.current = data.closedAt - Date.now();
+      setNow(data.closedAt);
+      saveBs({ ...bs, phase: "break", closedAt: data.closedAt, locks: [...bs.locks, data.lock], late: !!data.late });
+      setConfirm(false);
+    } catch (e) {
+      retryAt.current = Date.now() + 5000;
+      setError(`${(e as Error).message} ${t("Интернет байланысын тексеріңіз. Жауаптарыңыз сақталған.", "Проверьте интернет. Ваши ответы сохранены.")}`);
+    } finally {
+      busyRef.current = false;
+      setBlockBusy(false);
+    }
+  }, [att, bs, curBlock, answers, saveBs, t]);
+
+  /** Үзілістен кейін келесі блокты ашу */
+  const openNext = useCallback(async () => {
+    if (!att || !bs || !blocks || busyRef.current || Date.now() < retryAt.current) return;
+    busyRef.current = true;
+    setBlockBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/test/block", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: att.token, action: "open", index: bs.index + 1, lock: bs.locks[bs.locks.length - 1] }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      const index = bs.index + 1;
+      saveBs({ index, phase: "run", open: data.open, openedAt: data.openedAt, locks: bs.locks });
+      const first = att.questions.findIndex((x) => blocks[index].sections.includes(x.section));
+      setIdx(Math.max(0, first));
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      retryAt.current = Date.now() + 5000;
+      setError(`${(e as Error).message} ${t("Интернет байланысын тексеріңіз.", "Проверьте интернет.")}`);
+    } finally {
+      busyRef.current = false;
+      setBlockBusy(false);
+    }
+  }, [att, bs, blocks, saveBs, t]);
 
   const timed = att ? att.mode !== "practice" : false;
   const remaining = att ? Math.round((att.deadline - now) / 1000) : 0;
   const elapsed = att ? Math.round((now - att.startedAt) / 1000) : 0;
 
+  const blockRemaining = curBlock && bs ? Math.round((bs.openedAt + curBlock.seconds * 1000 - now) / 1000) : 0;
+  const breakRemaining = bs?.phase === "break" && bs.closedAt ? Math.round((bs.closedAt + (att?.breakSec ?? 300) * 1000 - now) / 1000) : 0;
+
   useEffect(() => {
-    if (att && timed && remaining <= 0 && !submitted.current) submit();
-  }, [att, timed, remaining, submit]);
+    if (!att || !timed || submitted.current) return;
+    if (remaining <= 0) {
+      submit();
+      return;
+    }
+    if (!bs || !curBlock) return;
+    // Блок уақыты біткенде: соңғы блок болса — тест жіберіледі, әйтпесе блок жабылып, үзіліс басталады
+    if (bs.phase === "run" && blockRemaining <= 0) {
+      if (lastBlock) submit();
+      else closeBlock();
+    }
+    if (bs.phase === "break" && breakRemaining <= 0) openNext();
+  }, [att, timed, remaining, submit, bs, curBlock, blockRemaining, breakRemaining, lastBlock, closeBlock, openNext]);
 
   // Беттен абайсыз шығып кетуден сақтандыру
   useEffect(() => {
@@ -90,6 +185,30 @@ export default function TestPage() {
     );
   if (!att) return <div className="py-20 text-center text-slate-400">{t("Жүктелуде…", "Загрузка…")}</div>;
 
+  if (blocks && bs && bs.phase === "break") {
+    const nextB = blocks[bs.index + 1];
+    return (
+      <div className="card mx-auto max-w-lg space-y-4 p-8 text-center">
+        <div className="text-4xl">☕</div>
+        <h1 className="text-xl font-bold">{t("Үзіліс", "Перерыв")}</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          {t(`«${blocks[bs.index].name}» бөлімі аяқталды және жауаптар бекітілді. Бұл бөлімге қайта оралу мүмкін емес.`, `Блок «${blocks[bs.index].name}» завершён, ответы зафиксированы. Вернуться к нему нельзя.`)}
+        </p>
+        {bs.late && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">{t("Бөлім уақыты әбден өтіп кеткендіктен, оның жауаптары қабылданбады.", "Время блока истекло, поэтому ответы этого блока не приняты.")}</p>}
+        <div className="font-mono text-4xl font-bold tabular-nums text-indigo-700 dark:text-indigo-300" aria-live="polite">{fmtTime(Math.max(0, breakRemaining))}</div>
+        <p className="text-sm text-slate-500">
+          {t(`Келесі бөлім: «${nextB.name}» (${Math.round(nextB.seconds / 60)} мин). Үзіліс біткенде ол өздігінен басталады.`, `Следующий блок: «${nextB.name}» (${Math.round(nextB.seconds / 60)} мин). После перерыва он начнётся автоматически.`)}
+        </p>
+        {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
+        <button className="btn-primary" onClick={() => { retryAt.current = 0; openNext(); }} disabled={blockBusy}>{t("Келесі бөлімді бастау", "Начать следующий блок")} →</button>
+      </div>
+    );
+  }
+
+  const inBlock = (x: { section: string }) => !curBlock || curBlock.sections.includes(x.section);
+  const visible = att.questions.map((x, i) => ({ x, i })).filter(({ x }) => inBlock(x));
+  const lastVisible = visible[visible.length - 1]?.i ?? att.questions.length - 1;
+  const firstVisible = visible[0]?.i ?? 0;
   const q = att.questions[idx];
   const passage = q.passageId ? passages.get(q.passageId) : undefined;
   const answered = Object.keys(answers).filter((k) => att.questions.some((x) => x.id === k)).length;
@@ -118,7 +237,10 @@ export default function TestPage() {
     localStorage.setItem(checksKey(att!.attemptId), JSON.stringify(next));
   }
 
-  const lowTime = timed && remaining < 300;
+  const shownRemaining = curBlock ? Math.min(blockRemaining, remaining) : remaining;
+  const lowTime = timed && shownRemaining < 300;
+  const blockAnswered = visible.filter(({ x }) => answers[x.id] !== undefined).length;
+  const finishLabel = blocks && !lastBlock ? t("Бөлімді аяқтау", "Завершить блок") : t("Тестті аяқтау", "Завершить тест");
 
   return (
     <div className="space-y-4">
@@ -128,9 +250,18 @@ export default function TestPage() {
           <div className="truncate text-xs text-slate-500">{att.name} · {att.className} · {att.modeName} · {att.scopeName}</div>
         </div>
         <div className={`rounded-xl px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${lowTime ? "animate-pulse bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300" : "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300"}`} aria-live="polite">
-          ⏱ {timed ? fmtTime(remaining) : fmtTime(elapsed)}
+          ⏱ {timed ? fmtTime(shownRemaining) : fmtTime(elapsed)}
         </div>
         <button className="btn-ghost lg:hidden" onClick={() => setShowNav((s) => !s)}>№ {idx + 1}/{att.questions.length}</button>
+        {blocks && bs && (
+          <div className="flex w-full flex-wrap gap-1.5 text-xs">
+            {blocks.map((b, i) => (
+              <span key={b.id} className={`chip ${i < bs.index ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" : i === bs.index ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"}`}>
+                {i < bs.index ? "✓" : i === bs.index ? "▶" : "🔒"} {b.name} · {Math.round(b.seconds / 60)} {t("мин", "мин")}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="w-full">
           <div className="flex justify-between text-xs text-slate-500"><span>{t("Орындалуы", "Выполнено")}</span><span>{answered}/{att.questions.length} · {progress}%</span></div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
@@ -191,18 +322,18 @@ export default function TestPage() {
           </div>
           {error && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{error}</p>}
           <div className="flex items-center justify-between gap-3">
-            <button className="btn-ghost" onClick={() => setIdx((i) => Math.max(0, i - 1))} disabled={idx === 0}>← {t("Алдыңғы", "Назад")}</button>
-            {idx < att.questions.length - 1 ? (
+            <button className="btn-ghost" onClick={() => setIdx((i) => Math.max(firstVisible, i - 1))} disabled={idx <= firstVisible}>← {t("Алдыңғы", "Назад")}</button>
+            {idx < lastVisible ? (
               <button className="btn-primary" onClick={() => setIdx((i) => i + 1)}>{t("Келесі", "Далее")} →</button>
             ) : (
-              <button className="btn-primary" onClick={() => setConfirm(true)}>{t("Тестті аяқтау", "Завершить тест")}</button>
+              <button className="btn-primary" onClick={() => setConfirm(true)}>{finishLabel}</button>
             )}
           </div>
         </div>
 
         <aside className={`${showNav ? "block" : "hidden"} lg:block`}>
           <div className="card sticky top-48 max-h-[70vh] space-y-4 overflow-y-auto p-4">
-            {att.sections.map((s) => (
+            {att.sections.filter((s) => !curBlock || curBlock.sections.includes(s.id)).map((s) => (
               <div key={s.id}>
                 <div className="mb-2 text-xs font-semibold text-slate-500">{s.name}</div>
                 <div className="grid grid-cols-6 gap-1.5">
@@ -225,12 +356,28 @@ export default function TestPage() {
                 </div>
               </div>
             ))}
-            <button className="btn-primary w-full" onClick={() => setConfirm(true)}>{t("Тестті аяқтау", "Завершить тест")}</button>
+            <button className="btn-primary w-full" onClick={() => setConfirm(true)}>{finishLabel}</button>
           </div>
         </aside>
       </div>
 
-      {confirm && (
+      {confirm && blocks && !lastBlock && curBlock && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+          <div className="card w-full max-w-sm animate-pop p-6">
+            <h2 className="text-lg font-bold">{t(`«${curBlock.name}» бөлімін аяқтайсыз ба?`, `Завершить блок «${curBlock.name}»?`)}</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              {t("Жауап берілді", "Отвечено")}: {blockAnswered}/{visible.length}.{" "}
+              {blockAnswered < visible.length && <b className="text-rose-600">{t(`${visible.length - blockAnswered} сұрақ жауапсыз қалды.`, `Без ответа: ${visible.length - blockAnswered}.`)}</b>}
+            </p>
+            <p className="mt-2 text-sm font-semibold text-amber-700 dark:text-amber-300">{t("Бөлім жабылған соң оған қайта оралу мүмкін емес. Содан кейін 5 минут үзіліс болады.", "После завершения блока вернуться к нему нельзя. Затем будет перерыв 5 минут.")}</p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button className="btn-ghost" onClick={() => setConfirm(false)} disabled={blockBusy}>{t("Оралу", "Вернуться")}</button>
+              <button className="btn-primary" onClick={() => { retryAt.current = 0; closeBlock(); }} disabled={blockBusy}>{blockBusy ? t("Жіберілуде…", "Отправка…") : t("Бөлімді аяқтау", "Завершить блок")}</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {confirm && (!blocks || lastBlock) && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
           <div className="card w-full max-w-sm animate-pop p-6">
             <h2 className="text-lg font-bold">{t("Тестті аяқтайсыз ба?", "Завершить тест?")}</h2>
