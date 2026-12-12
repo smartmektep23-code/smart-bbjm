@@ -107,6 +107,7 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
         else if (l.startsWith(">")) explanation += (explanation ? " " : "") + l.slice(1).trim();
         else if (l.startsWith("=")) calc = l.slice(1).trim();
         else if (l.trim() === "~fixed") fixed = true;
+        else if (l.startsWith("//")) { /* түсініктеме */ }
         else if (l.startsWith("! source:")) {
           const [s, ref] = l.slice(9).split("|").map((x) => x.trim());
           source = s === "official" ? "official" : "authored";

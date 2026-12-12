@@ -1200,45 +1200,23 @@
       "section": "biology",
       "subject": "Биология",
       "topic": "Жасуша құрылысы",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "Кесте бойынша өсімдік жасушасын жануар жасушасынан қай белгілер жиыны ажыратады?",
-      "options": [
-        "Целлюлоза қабырғасы, хлоропласт және ірі орталық вакуоль",
-        "Ядро мен цитоплазма",
-        "Тек ядро",
-        "Хитин қабырғасы"
-      ],
-      "correctAnswer": 0,
-      "explanation": "Кестеде осы үш белгі өсімдікте бар, жануарда жоқ. Ядро екеуінде де бар, хитин – саңырауқұлаққа тән.",
-      "points": 1,
-      "passageId": "G9-V02-P-BI2",
-      "source": "authored"
-    },
-    {
-      "id": "G9-V02-Q052",
-      "grade": 9,
-      "variant": 2,
-      "section": "biology",
-      "subject": "Биология",
-      "topic": "Жасуша құрылысы",
       "objective": "8.4.2.2",
       "difficulty": "hard",
       "question": "Микроскоппен қарағанда жасушада ядро мен хитинді жасуша қабырғасы көрінді, бірақ хлоропласт жоқ. Кесте бойынша бұл қай ағзаның жасушасы?",
       "options": [
-        "Жасыл жапырақтың",
         "Саңырауқұлақтың",
         "Бактерияның",
-        "Жануардың"
+        "Жануардың",
+        "Жасыл жапырақтың"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "Ядросы бар – эукариот (бактерия емес). Жасуша қабырғасы бар – жануар емес. Хитинді қабырға және хлоропласттың болмауы – саңырауқұлаққа тән.",
       "points": 1,
       "passageId": "G9-V02-P-BI2",
       "source": "authored"
     },
     {
-      "id": "G9-V02-Q053",
+      "id": "G9-V02-Q052",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1261,7 +1239,7 @@
       "calc": "360/24"
     },
     {
-      "id": "G9-V02-Q054",
+      "id": "G9-V02-Q053",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1271,19 +1249,19 @@
       "difficulty": "medium",
       "question": "Мәтін бойынша 2024 жылғы 1 наурыздан бастап Қазақстанда қандай уақыт қолданылады?",
       "options": [
-        "Бірыңғай UTC+6 уақыты",
         "Мәскеу уақыты (UTC+3)",
         "Екі уақыт белдеуі: UTC+5 және UTC+6",
-        "Бірыңғай UTC+5 уақыты"
+        "Бірыңғай UTC+5 уақыты",
+        "Бірыңғай UTC+6 уақыты"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Мәтінде: «Қазақстанның барлық аумағында бірыңғай UTC+5 уақыты қолданылады».",
       "points": 1,
       "passageId": "G9-V02-P-GE1",
       "source": "authored"
     },
     {
-      "id": "G9-V02-Q055",
+      "id": "G9-V02-Q054",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1305,7 +1283,7 @@
       "source": "authored"
     },
     {
-      "id": "G9-V02-Q056",
+      "id": "G9-V02-Q055",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1327,7 +1305,7 @@
       "source": "authored"
     },
     {
-      "id": "G9-V02-Q057",
+      "id": "G9-V02-Q056",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1350,7 +1328,7 @@
       "calc": "200000/100000"
     },
     {
-      "id": "G9-V02-Q058",
+      "id": "G9-V02-Q057",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1373,30 +1351,7 @@
       "calc": "7.5*2"
     },
     {
-      "id": "G9-V02-Q059",
-      "grade": 9,
-      "variant": 2,
-      "section": "geography",
-      "subject": "География",
-      "topic": "Географиялық координаттар",
-      "objective": "9.2.1.1",
-      "difficulty": "medium",
-      "question": "Астана мен Алматының ендіктерінің айырмасы қанша?",
-      "options": [
-        "4°",
-        "8°",
-        "43°",
-        "94°"
-      ],
-      "correctAnswer": 1,
-      "explanation": "51° − 43° = 8°.",
-      "points": 1,
-      "passageId": "G9-V02-P-GE2",
-      "source": "authored",
-      "calc": "51-43"
-    },
-    {
-      "id": "G9-V02-Q060",
+      "id": "G9-V02-Q058",
       "grade": 9,
       "variant": 2,
       "section": "geography",

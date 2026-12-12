@@ -1,7 +1,7 @@
 import "server-only";
 import { getBackend } from "./backend";
 import type { Question, ResultRow, Settings, SectionSettings } from "./types";
-import { defaultSettings, sectionsOf } from "./sections";
+import { FORMAT_VERSION, defaultSettings, sectionsOf } from "./sections";
 
 export const TABS = {
   results: "Нәтижелер",
@@ -85,6 +85,8 @@ export async function saveCustomQuestions(list: Question[]) {
 // ---------------- Баптаулар ----------------
 export function sanitizeSettings(input: Partial<Settings>): Settings {
   const d = defaultSettings();
+  // Формат ауысқанда (мысалы, 2021 → 2025) ескі бөлім саны мен уақыты қолданылмайды, тек жариялау мен режим баптаулары сақталады
+  const sameFormat = input.formatVersion === FORMAT_VERSION;
   const clamp = (n: unknown, a: number, b: number, def: number) => {
     const x = Math.round(Number(n));
     return Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : def;
@@ -95,7 +97,7 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
     d.grades[g].finalOneAttempt = src.finalOneAttempt ?? d.grades[g].finalOneAttempt;
     d.grades[g].finalShowAnswers = src.finalShowAnswers ?? d.grades[g].finalShowAnswers;
     for (const s of sectionsOf(Number(g) as 4 | 9)) {
-      const ss: Partial<SectionSettings> = src.sections?.[s.id] || {};
+      const ss: Partial<SectionSettings> = (sameFormat && src.sections?.[s.id]) || {};
       const def = d.grades[g].sections[s.id];
       d.grades[g].sections[s.id] = {
         enabled: ss.enabled ?? def.enabled,
@@ -104,7 +106,7 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
       };
     }
   }
-  if (typeof input.format === "string" && input.format.trim()) d.format = input.format.trim().slice(0, 200);
+  if (sameFormat && typeof input.format === "string" && input.format.trim()) d.format = input.format.trim().slice(0, 200);
   if (input.published && typeof input.published === "object") {
     for (const [k, v] of Object.entries(input.published)) if (/^(4|9)-\d{1,2}(-ru)?$/.test(k)) d.published[k] = Boolean(v);
   }

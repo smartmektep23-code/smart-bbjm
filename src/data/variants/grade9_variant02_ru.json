@@ -1245,39 +1245,16 @@
       "section": "biology",
       "subject": "Биология",
       "topic": "Строение клетки",
-      "objective": "9.4.2.1",
-      "difficulty": "medium",
-      "question": "Какой набор признаков, согласно таблице, отличает клетку растения от клетки животного?",
-      "options": [
-        "Хитиновая стенка",
-        "Ядро и цитоплазма",
-        "Целлюлозная стенка, хлоропласты и крупная центральная вакуоль",
-        "Только ядро"
-      ],
-      "correctAnswer": 2,
-      "explanation": "В таблице эти три признака есть у растения и отсутствуют у животного. Ядро есть у обоих, хитин характерен для грибов.",
-      "points": 1,
-      "passageId": "G9-V02-RU-P-BI2",
-      "source": "authored",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V02-RU-Q052",
-      "grade": 9,
-      "variant": 2,
-      "section": "biology",
-      "subject": "Биология",
-      "topic": "Строение клетки",
       "objective": "8.4.2.2",
       "difficulty": "hard",
       "question": "Под микроскопом в клетке видны ядро и хитиновая клеточная стенка, но нет хлоропластов. Чья это клетка, согласно таблице?",
       "options": [
-        "Бактерии",
-        "Животного",
         "Зелёного листа",
-        "Гриба"
+        "Бактерии",
+        "Гриба",
+        "Животного"
       ],
-      "correctAnswer": 3,
+      "correctAnswer": 2,
       "explanation": "Есть ядро – эукариот (не бактерия). Есть клеточная стенка – не животное. Хитиновая стенка и отсутствие хлоропластов характерны для грибов.",
       "points": 1,
       "passageId": "G9-V02-RU-P-BI2",
@@ -1285,7 +1262,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q053",
+      "id": "G9-V02-RU-Q052",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1309,7 +1286,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q054",
+      "id": "G9-V02-RU-Q053",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1319,12 +1296,12 @@
       "difficulty": "medium",
       "question": "Какое время, согласно тексту, действует в Казахстане с 1 марта 2024 года?",
       "options": [
-        "Два часовых пояса: UTC+5 и UTC+6",
         "Единое время UTC+5",
+        "Два часовых пояса: UTC+5 и UTC+6",
         "Единое время UTC+6",
         "Московское время (UTC+3)"
       ],
-      "correctAnswer": 1,
+      "correctAnswer": 0,
       "explanation": "В тексте: «на всей территории Казахстана действует единое время UTC+5».",
       "points": 1,
       "passageId": "G9-V02-RU-P-GE1",
@@ -1332,7 +1309,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q055",
+      "id": "G9-V02-RU-Q054",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1355,7 +1332,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q056",
+      "id": "G9-V02-RU-Q055",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1378,7 +1355,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q057",
+      "id": "G9-V02-RU-Q056",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1402,7 +1379,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q058",
+      "id": "G9-V02-RU-Q057",
       "grade": 9,
       "variant": 2,
       "section": "geography",
@@ -1426,31 +1403,7 @@
       "lang": "ru"
     },
     {
-      "id": "G9-V02-RU-Q059",
-      "grade": 9,
-      "variant": 2,
-      "section": "geography",
-      "subject": "География",
-      "topic": "Географические координаты",
-      "objective": "9.2.1.1",
-      "difficulty": "medium",
-      "question": "Какова разница широт Астаны и Алматы?",
-      "options": [
-        "4°",
-        "8°",
-        "43°",
-        "94°"
-      ],
-      "correctAnswer": 1,
-      "explanation": "51° − 43° = 8°.",
-      "points": 1,
-      "passageId": "G9-V02-RU-P-GE2",
-      "source": "authored",
-      "calc": "51-43",
-      "lang": "ru"
-    },
-    {
-      "id": "G9-V02-RU-Q060",
+      "id": "G9-V02-RU-Q058",
       "grade": 9,
       "variant": 2,
       "section": "geography",

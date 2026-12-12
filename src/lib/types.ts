@@ -111,6 +111,8 @@ export interface GradeSettings {
 
 export interface Settings {
   format: string;
+  /** Формат нұсқасы: өзгерсе, бұрын сақталған бөлім саны мен уақыты жаңа әдепкі мәндермен ауыстырылады */
+  formatVersion?: number;
   grades: Record<"4" | "9", GradeSettings>;
   /** "4-1" (қазақша) немесе "4-1-ru" (орысша) кілті: нұсқа жарияланған ба */
   published: Record<string, boolean>;
