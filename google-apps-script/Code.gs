@@ -15,8 +15,9 @@ function doPost(e) {
   var out;
   try {
     var req = JSON.parse(e.postData.contents);
-    var secret = PropertiesService.getScriptProperties().getProperty('SECRET');
-    if (!secret || req.secret !== secret) throw new Error('unauthorized');
+    var secret = String(PropertiesService.getScriptProperties().getProperty('SECRET') || '').trim();
+    if (!secret) throw new Error('unauthorized: Script properties ішінде SECRET қасиеті табылмады (атауы дәл SECRET болуы керек)');
+    if (String(req.secret || '').trim() !== secret) throw new Error('unauthorized: SECRET мәні Vercel-дегі APPS_SCRIPT_SECRET мәнімен сәйкес емес');
     out = handle_(req);
     out.ok = true;
   } catch (err) {

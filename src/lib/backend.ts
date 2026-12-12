@@ -187,7 +187,7 @@ export function getBackend(): TabBackend {
   if (GOOGLE_SHEET_ID && GOOGLE_SERVICE_ACCOUNT_EMAIL && GOOGLE_PRIVATE_KEY) {
     cached = new SheetsApiBackend(GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n"));
   } else if (APPS_SCRIPT_URL && APPS_SCRIPT_SECRET) {
-    cached = new AppsScriptBackend(APPS_SCRIPT_URL, APPS_SCRIPT_SECRET);
+    cached = new AppsScriptBackend(APPS_SCRIPT_URL.trim(), APPS_SCRIPT_SECRET.trim());
   } else {
     if (process.env.VERCEL) {
       console.warn("[SMART ББЖМ] Google байланысы бапталмаған: Vercel-де жергілікті файлға жазу сақталмайды.");
