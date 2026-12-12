@@ -19,8 +19,7 @@
  *   ! source: official | дереккөзі   ← (міндетті емес)
  *
  * Орыс сыныптарына арналған нұсқалар: content/gradeX/ru/vNN.txt (сол пішім, тек орысша).
- * 9-сыныптың орысша файлында «@reuse-reading» жолы оқу сауаттылығының үш тілдегі бөлімін
- * (қазақ/орыс/ағылшын мәтіндері — спецификация бойынша бәріне ортақ) сол нөмірлі қазақша нұсқадан алады.
+ * Әр тілдің оқу сауаттылығы бөлімі өз файлында жазылады (9-сынып: 15 сұрақ, A–E нұсқалары).
  */
 import { promises as fs } from "fs";
 import path from "path";
@@ -68,20 +67,6 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
   while (i < lines.length) {
     const line = lines[i];
     if (!line.trim() || line.startsWith("//")) {
-      i++;
-      continue;
-    }
-    if (line.trim() === "@reuse-reading") {
-      if (!base) fail("@reuse-reading: сол нөмірлі қазақша нұсқа табылмады");
-      const readIds = new Set(["read-kk", "read-ru", "read-en"]);
-      const qs = base!.questions.filter((q) => readIds.has(q.section));
-      const pids = new Set(qs.map((q) => q.passageId));
-      const remap = (id?: string) => (id ? id.replace(/^G\d-V\d{2}/, pfx) : id);
-      for (const p of base!.passages) if (pids.has(p.id)) passages.push({ ...p, id: remap(p.id)! });
-      for (const q of qs) {
-        const qid = `${pfx}-Q${String(questions.length + 1).padStart(3, "0")}`;
-        questions.push({ ...q, id: qid, passageId: remap(q.passageId), lang: "ru", sourceRef: q.sourceRef });
-      }
       i++;
       continue;
     }
