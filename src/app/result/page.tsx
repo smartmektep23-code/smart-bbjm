@@ -33,6 +33,7 @@ export default function ResultPage() {
   return (
     <div className="space-y-6 animate-fade-up">
       {r.saved === "duplicate" && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">{t("Бұл әрекеттің нәтижесі бұрын сақталған, қайта жазылған жоқ.", "Результат этой попытки уже сохранён и повторно не записан.")}</p>}
+      {r.saved === "temporary" && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">{t("Нәтиже Google кестесіне жазылмады: сайтқа Google байланысы әлі қосылмаған, сондықтан нәтиже уақытша ғана сақталды. Мұғаліміңізге хабарлаңыз.", "Результат не записан в Google-таблицу: подключение к Google ещё не настроено, поэтому результат сохранён лишь временно. Сообщите учителю.")}</p>}
       {r.saved === "error" && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{r.saveError}</p>}
       {r.saved === "ok" && <p className="no-print rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">✓ {t("Нәтиже мұғалімнің кестесіне сақталды.", "Результат сохранён в таблицу учителя.")}</p>}
 

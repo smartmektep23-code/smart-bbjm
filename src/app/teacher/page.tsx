@@ -52,7 +52,7 @@ export default function Overview() {
         <div className="flex gap-2"><Filters value={f} onChange={setF} /><button className="btn-ghost" onClick={reload} title="Жаңарту">↻</button></div>
       </div>
       {data.backend === "local" && (
-        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">Google Sheets байланысы бапталмаған: нәтижелер серверде data/ қалтасына жазылуда. Vercel-ге жарияламас бұрын орнату нұсқаулығы бойынша Google байланысын қосыңыз.</p>
+        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">Google Sheets байланысы бапталмаған: нәтижелер тек сервердің уақытша жадына жазылады. Vercel-де олар бірнеше минуттан кейін немесе жаңа жариялаудан соң жоғалады. Vercel → Settings → Environment Variables бөліміне APPS_SCRIPT_URL және APPS_SCRIPT_SECRET қосыңыз (README-дегі нұсқаулық бойынша), содан кейін Redeploy жасаңыз.</p>
       )}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Тапсырылған тест" value={rows.length} />

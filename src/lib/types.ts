@@ -169,7 +169,7 @@ export interface TestResult {
   recommendations: string[];
   review: ReviewItem[];
   answersHidden: boolean;
-  saved: "ok" | "duplicate" | "error";
+  saved: "ok" | "duplicate" | "error" | "temporary";
   saveError?: string;
 }
 

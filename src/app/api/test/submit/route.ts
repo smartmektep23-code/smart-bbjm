@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getBackend } from "@/lib/backend";
 import { verifyAttempt, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
 import { sectionOf, sectionsOf } from "@/lib/sections";
@@ -107,6 +108,8 @@ export async function POST(req: Request) {
       total, correct, wrong, score, maxScore, percent, time: formatDuration(timeSpentSec), timeSec: timeSpentSec,
       sectionsText, topicsText, wrongIds, attemptId: att.aid,
     });
+    // Vercel-де Google байланысы жоқ болса, жазба /tmp ішінде ғана қалады және жоғалады — оқушыға «сақталды» деп көрсетпейміз
+    if (saved === "ok" && getBackend().kind === "local" && process.env.VERCEL) saved = "temporary";
   } catch (e) {
     saved = "error";
     saveError = T("Нәтиже кестеге сақталмады. Мұғаліміңізге хабарлаңыз.", "Результат не сохранился в таблицу. Сообщите учителю.");
