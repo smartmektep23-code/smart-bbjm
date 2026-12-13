@@ -35,14 +35,14 @@ export function useLang() {
 export function LangToggle() {
   const { lang, setLang } = useLang();
   return (
-    <div className="flex overflow-hidden rounded-lg border border-slate-200 text-xs font-bold dark:border-slate-700" role="group" aria-label="Тіл / Язык">
+    <div className="flex overflow-hidden rounded-xl border border-slate-200 text-sm font-bold dark:border-slate-700" role="group" aria-label="Тіл / Язык">
       {(["kk", "ru"] as Lang[]).map((l) => (
         <button
           key={l}
           type="button"
           onClick={() => setLang(l)}
           aria-pressed={lang === l}
-          className={`px-2.5 py-1.5 transition ${lang === l ? "bg-indigo-600 text-white" : "hover:bg-slate-100 dark:hover:bg-slate-800"}`}
+          className={`px-2.5 py-1.5 transition sm:px-3 sm:py-2 ${lang === l ? "bg-indigo-600 text-white" : "hover:bg-slate-100 dark:hover:bg-slate-800"}`}
         >
           {l === "kk" ? "ҚАЗ" : "РУС"}
         </button>
