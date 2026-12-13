@@ -80,13 +80,15 @@ export async function POST(req: Request) {
   }
 
   const bank = await getBank();
-  const { questions, minutes } = pickQuestions(bank, grade, variant, scope, settings, lang);
+  // Бақылау мен қорытынды сынақта құрылым әрқашан ББЖМ стандарты бойынша (саны мен уақыты)
+  const official = mode !== "practice";
+  const { questions, minutes } = pickQuestions(bank, grade, variant, scope, settings, lang, { official, random: true });
   if (questions.length === 0) return bad("Бұл нұсқада белсенді тапсырма жоқ.", "В этом варианте нет активных заданий.");
 
   const startedAt = Date.now();
   const sectionIds = [...new Set(questions.map((q) => q.section))];
   // Бақылау мен қорытынды режимінде тест ББЖМ-дегідей блоктарға бөлінеді: әр блоктың өз таймері, арасында үзіліс
-  const blocks = mode === "practice" ? [] : planBlocks(grade, sectionIds, (id) => settings.grades[String(grade) as "4" | "9"].sections[id]?.minutes ?? 1, lang);
+  const blocks = mode === "practice" ? [] : planBlocks(grade, sectionIds, (id) => sectionOf(grade, id)?.minutes ?? 1, lang);
   // Дайындық режимінде уақыт шектелмейді (техникалық шек — 4 сағат)
   const durationSec = mode === "practice" ? 0 : blocks.reduce((a, b) => a + b.seconds, 0) || minutes * 60;
   const breaksSec = Math.max(0, blocks.length - 1) * BREAK_SECONDS;

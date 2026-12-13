@@ -31,28 +31,101 @@ export async function getBank(): Promise<Question[]> {
 }
 
 /**
- * Нұсқаның тапсырмаларын баптау бойынша іріктеу.
+ * Нұсқаның тапсырмаларын іріктеу.
  * scope = "all" — толық тест; әйтпесе тек бір бөлім.
- * Әр бөлімнен ID ретімен алғашқы count тапсырма алынады (белсенді емес тапсырмалар өткізіледі).
+ * official = true (Бақылау, Қорытынды сынақ): бөлім саны мен уақыты әрқашан ББЖМ стандарты бойынша
+ *   (4-сынып 10/20/20, 9-сынып 15/20/8/7/8/7), мұғалімнің баптауы бұл режимдерге әсер етпейді.
+ * Бөлімде стандарттан көп тапсырма болса (мысалы, мұғалім қосқан болса), әр әрекетте дәл стандарт санын
+ *   іріктейміз: мәтінге байланған сұрақтар мәтінімен бірге алынады, қиындық үлесі сақталады.
+ * random = false болса (санды көрсету үшін), ID ретімен алғашқылары алынады.
  */
-export function pickQuestions(bank: Question[], grade: Grade, variant: number, scope: string, settings: Settings, lang: Lang = "kk") {
+export function pickQuestions(
+  bank: Question[],
+  grade: Grade,
+  variant: number,
+  scope: string,
+  settings: Settings,
+  lang: Lang = "kk",
+  opts: { official?: boolean; random?: boolean } = {},
+) {
   const gs = settings.grades[String(grade) as "4" | "9"];
   const out: Question[] = [];
   let minutes = 0;
   for (const s of sectionsOf(grade)) {
-    const ss = gs.sections[s.id];
+    const ss = opts.official ? { enabled: true, count: s.count, minutes: s.minutes } : gs.sections[s.id];
     if (!ss?.enabled) continue;
     if (scope !== "all" && scope !== s.id) continue;
-    const list = bank
+    const pool = bank
       .filter((q) => q.grade === grade && q.variant === variant && (q.lang ?? "kk") === lang && q.section === s.id && !q.disabled)
-      .sort((a, b) => a.id.localeCompare(b.id))
-      .slice(0, ss.count);
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const list = pool.length <= ss.count ? pool : opts.random ? drawBalanced(pool, ss.count) : firstUnits(pool, ss.count);
     if (list.length) {
       out.push(...list);
       minutes += ss.minutes;
     }
   }
   return { questions: out, minutes };
+}
+
+type Unit = Question[];
+function unitsOf(pool: Question[]): Unit[] {
+  const byPassage = new Map<string, Unit>();
+  const units: Unit[] = [];
+  for (const q of pool) {
+    if (!q.passageId) units.push([q]);
+    else if (byPassage.has(q.passageId)) byPassage.get(q.passageId)!.push(q);
+    else {
+      const u = [q];
+      byPassage.set(q.passageId, u);
+      units.push(u);
+    }
+  }
+  return units;
+}
+
+/** Мәтін тобын бөлмей, ID ретімен алғашқы count тапсырма */
+function firstUnits(pool: Question[], count: number): Question[] {
+  const res: Question[] = [];
+  for (const u of unitsOf(pool)) if (res.length + u.length <= count) res.push(...u);
+  return res;
+}
+
+function shuffle<T>(a: T[]): T[] {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+/** Кездейсоқ, бірақ теңгерімді іріктеу: мәтін топтары толық алынады, жеке тапсырмаларда қиындық үлесі сақталады. */
+function drawBalanced(pool: Question[], count: number): Question[] {
+  const units = unitsOf(pool);
+  const groups = units.filter((u) => u.length > 1 || u[0].passageId);
+  const singles = units.filter((u) => !(u.length > 1 || u[0].passageId)).map((u) => u[0]);
+  let best: Question[] = [];
+  // Мәтін топтарынан санға ең жақын жиынды табамыз (бірнеше кездейсоқ әрекет)
+  for (let t = 0; t < 60 && groups.length; t++) {
+    const pick: Question[] = [];
+    for (const g of shuffle(groups)) if (pick.length + g.length <= count) pick.push(...g);
+    if (pick.length > best.length) best = pick;
+    if (best.length === count) break;
+  }
+  const need = count - best.length;
+  if (need > 0 && singles.length) {
+    // Қиындық бойынша квота: пулдағы үлеске пропорционал
+    const byD = new Map<string, Question[]>();
+    for (const q of shuffle(singles)) byD.set(q.difficulty, [...(byD.get(q.difficulty) || []), q]);
+    const chosen: Question[] = [];
+    const quotas = [...byD.entries()].map(([d, qs]) => ({ d, qs, q: Math.floor((qs.length / singles.length) * need) }));
+    for (const x of quotas) chosen.push(...x.qs.slice(0, x.q));
+    const rest = shuffle(singles.filter((q) => !chosen.includes(q)));
+    chosen.push(...rest.slice(0, need - chosen.length));
+    best.push(...chosen);
+  }
+  const ids = new Set(best.map((q) => q.id));
+  return pool.filter((q) => ids.has(q.id));
 }
 
 export function toPublic(q: Question): PublicQuestion {

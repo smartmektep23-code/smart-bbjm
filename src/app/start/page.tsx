@@ -11,8 +11,9 @@ interface VariantInfo {
   available: boolean;
   ready: boolean;
   questionCount: number;
+  practiceCount?: number;
   minutes: number;
-  sections: { id: string; name: string; count: number; minutes: number }[];
+  sections: { id: string; name: string; count: number; practiceCount?: number; minutes: number }[];
 }
 interface Config {
   grades: { grade: 4 | 9; variants: VariantInfo[] }[];
@@ -84,7 +85,10 @@ export default function StartPage() {
   }
 
   const minutes = current ? (scope === "all" ? current.minutes : current.sections.find((s) => s.id === scope)?.minutes ?? 0) : 0;
-  const count = current ? (scope === "all" ? current.questionCount : current.sections.find((s) => s.id === scope)?.count ?? 0) : 0;
+  const pr = mode === "practice";
+  const secCount = (s: { count: number; practiceCount?: number }) => (pr ? s.practiceCount ?? s.count : s.count);
+  const fullCount = current ? (pr ? current.practiceCount ?? current.questionCount : current.questionCount) : 0;
+  const count = current ? (scope === "all" ? fullCount : secCount(current.sections.find((s) => s.id === scope) ?? { count: 0 })) : 0;
 
   return (
     <div className="mx-auto max-w-4xl animate-fade-up">
@@ -191,9 +195,9 @@ export default function StartPage() {
             <div className="mt-4">
               <label className="label" htmlFor="scope">{t("Бөлім", "Раздел")}</label>
               <select id="scope" className="input" value={scope} onChange={(e) => setScope(e.target.value)}>
-                <option value="all">{t("Толық тест", "Полный тест")} ({current.questionCount} {t("тапсырма", "заданий")})</option>
+                <option value="all">{t("Толық тест", "Полный тест")} ({fullCount} {t("тапсырма", "заданий")})</option>
                 {current.sections.map((s) => (
-                  <option key={s.id} value={s.id}>{s.name} ({s.count} {t("тапсырма", "заданий")})</option>
+                  <option key={s.id} value={s.id}>{s.name} ({secCount(s)} {t("тапсырма", "заданий")})</option>
                 ))}
               </select>
             </div>

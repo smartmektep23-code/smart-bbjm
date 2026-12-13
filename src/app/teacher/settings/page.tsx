@@ -47,18 +47,17 @@ export default function SettingsPage() {
         <div><b>Деректер қоймасы:</b> {BACKEND_NAMES[backend] || backend}</div>
         <label className="label mt-3">Тест форматының атауы</label>
         <input className="input" value={s.format} onChange={(e) => setS({ ...s, format: e.target.value })} />
-        <p className="text-slate-500">Әдепкі мәндер ББЖМ-нің 2025 жылғы жарияланған форматына сәйкес (4-сынып: 50 тапсырма / 105 мин; 9-сынып: 65 тапсырма / 135 мин). 2026–2027 оқу жылының жеке спецификациясы жарияланса, қайта тексеріңіз. Ресми формат өзгерсе, бөлімдердің сұрақ саны мен уақытын төменде өзгертіңіз. Сұрақ саны азайса, әр бөлімнен ID ретімен алғашқы тапсырмалар алынады.</p>
-        <button className="btn-ghost" onClick={resetSpec}>2022 форматына қайтару</button>
+        <p className="text-slate-500">Әдепкі мәндер ББЖМ-нің 2025 жылғы жарияланған форматына сәйкес (4-сынып: 50 тапсырма / 105 мин; 9-сынып: 65 тапсырма / 135 мин). 2026–2027 оқу жылының жеке спецификациясы жарияланса, қайта тексеріңіз. <b>Бақылау</b> мен <b>Қорытынды сынақ</b> әрқашан ББЖМ стандарты бойынша өтеді: әр бөлімнің сұрақ саны мен уақыты тұрақты, нұсқада сұрақ көп болса да оқушыға дәл стандарт саны (мәтін топтары бүтін, қиындық үлесі сақталып) кездейсоқ іріктеледі. Төмендегі кесте тек <b>Дайындық</b> режиміне қолданылады (онда уақыт шектелмейді).</p>
+        <button className="btn-ghost" onClick={resetSpec}>Стандарт мәндерге қайтару</button>
       </div>
       {(["4", "9"] as const).map((g) => {
         const secs = sections.filter((x) => String(x.grade) === g);
         const total = secs.reduce((a, x) => a + (s.grades[g].sections[x.id].enabled ? s.grades[g].sections[x.id].count : 0), 0);
-        const mins = secs.reduce((a, x) => a + (s.grades[g].sections[x.id].enabled ? s.grades[g].sections[x.id].minutes : 0), 0);
         return (
           <div key={g} className="card overflow-x-auto p-5">
-            <h2 className="font-bold">{g}-сынып · барлығы {total} тапсырма · {mins} минут</h2>
+            <h2 className="font-bold">{g}-сынып · Дайындық режимі: {total} тапсырма</h2>
             <table className="mt-3 w-full min-w-[520px] text-sm">
-              <thead className="text-left text-xs text-slate-500"><tr><th>Бөлім</th><th>Қосулы</th><th>Сұрақ саны</th><th>Уақыты (мин)</th></tr></thead>
+              <thead className="text-left text-xs text-slate-500"><tr><th>Бөлім</th><th>Қосулы</th><th>Сұрақ саны</th></tr></thead>
               <tbody>
                 {secs.map((x) => {
                   const v = s.grades[g].sections[x.id];
@@ -67,7 +66,6 @@ export default function SettingsPage() {
                       <td className="py-2">{x.name}</td>
                       <td><input type="checkbox" checked={v.enabled} onChange={(e) => upd(g, x.id, "enabled", e.target.checked)} /></td>
                       <td><input type="number" min={1} max={100} className="input w-24" value={v.count} onChange={(e) => upd(g, x.id, "count", Number(e.target.value))} /></td>
-                      <td><input type="number" min={1} max={300} className="input w-24" value={v.minutes} onChange={(e) => upd(g, x.id, "minutes", Number(e.target.value))} /></td>
                     </tr>
                   );
                 })}

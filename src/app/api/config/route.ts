@@ -15,7 +15,9 @@ export async function GET(req: Request) {
   const grades = ([4, 9] as Grade[]).map((grade) => {
     const variants = [];
     for (let v = 1; v <= VARIANT_COUNT; v++) {
-      const full = pickQuestions(bank, grade, v, "all", settings, lang);
+      // Бақылау/қорытынды — ББЖМ стандарты; дайындық — мұғалім баптауы бойынша
+      const full = pickQuestions(bank, grade, v, "all", settings, lang, { official: true });
+      const prac = pickQuestions(bank, grade, v, "all", settings, lang);
       const published = Boolean(settings.published[publishKey(grade, v, lang)]);
       variants.push({
         variant: v,
@@ -23,13 +25,15 @@ export async function GET(req: Request) {
         available: published && full.questions.length > 0,
         ready: full.questions.length > 0,
         questionCount: full.questions.length,
+        practiceCount: prac.questions.length,
         minutes: full.minutes,
         sections: sectionsOf(grade)
           .map((s) => {
-            const p = pickQuestions(bank, grade, v, s.id, settings, lang);
-            return { id: s.id, name: ru ? s.nameRu : s.name, count: p.questions.length, minutes: p.minutes };
+            const p = pickQuestions(bank, grade, v, s.id, settings, lang, { official: true });
+            const pp = pickQuestions(bank, grade, v, s.id, settings, lang);
+            return { id: s.id, name: ru ? s.nameRu : s.name, count: p.questions.length, practiceCount: pp.questions.length, minutes: p.minutes };
           })
-          .filter((s) => s.count > 0),
+          .filter((s) => s.count > 0 || s.practiceCount > 0),
       });
     }
     return { grade, variants };
