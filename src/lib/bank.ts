@@ -18,12 +18,8 @@ export function allPassages(): Passage[] {
 
 /** Кіріктірілген база + мұғалім өзгерістері (бірдей ID — мұғалімнің нұсқасы басым) */
 export async function getBank(school: string): Promise<Question[]> {
-  let custom: Question[] = [];
-  try {
-    custom = await getCustomQuestions(school);
-  } catch (e) {
-    console.error("Мұғалім өзгерістерін оқу мүмкін болмады:", (e as Error).message);
-  }
+  // Оқу қатесі жоғары лақтырылады: мұғалім қосқан сұрақтарсыз бағаласа, олар бағаланбай қалып, ұпай қате шығар еді
+  const custom = await getCustomQuestions(school);
   const map = new Map<string, Question>();
   for (const q of builtinQuestions()) map.set(q.id, q);
   for (const q of custom) map.set(q.id, q);

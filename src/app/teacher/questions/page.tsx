@@ -1,4 +1,5 @@
 "use client";
+import { fetchJson } from "@/lib/fetchJson";
 import RichText from "@/components/RichText";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LETTERS, publishKey, type Lang, type Passage, type Question } from "@/lib/types";
@@ -27,10 +28,9 @@ export default function QuestionsPage() {
 
   const load = useCallback(() => {
     setErr("");
-    fetch(`/api/teacher/questions?grade=${grade}&variant=${variant}&lang=${lang}`, { cache: "no-store" })
-      .then(async (r) => {
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error);
+    fetchJson<NonNullable<typeof data>>(`/api/teacher/questions?grade=${grade}&variant=${variant}&lang=${lang}`)
+      .then(async ({ ok, data: d }) => {
+        if (!ok) throw new Error(d.error);
         setData(d);
       })
       .catch((e) => setErr(e.message));

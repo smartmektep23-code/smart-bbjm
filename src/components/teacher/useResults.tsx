@@ -1,4 +1,5 @@
 "use client";
+import { fetchJson } from "@/lib/fetchJson";
 import { useEffect, useState } from "react";
 import type { ResultRow } from "@/lib/types";
 
@@ -10,11 +11,10 @@ export function useResults() {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     let alive = true;
-    fetch("/api/teacher/results", { cache: "no-store" })
-      .then(async (r) => {
-        const d = await r.json();
-        if (r.status === 401) window.location.href = "/teacher/login";
-        if (!r.ok) throw new Error(d.error);
+    fetchJson<NonNullable<typeof data>>("/api/teacher/results")
+      .then(async ({ ok, status, data: d }) => {
+        if (status === 401) window.location.href = "/teacher/login";
+        if (!ok) throw new Error(d.error);
         if (alive) setData(d);
       })
       .catch((e) => alive && setError(e.message));

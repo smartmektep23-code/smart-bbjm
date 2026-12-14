@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { checkPassword, createTeacherSession, loginRateLimited, registerFailedLogin, resetLogin, sameOrigin } from "@/lib/auth";
 import { MAIN_SCHOOL, listSchools, passwordVersion, verifyPassword } from "@/lib/schools";
 
@@ -6,7 +7,9 @@ import { MAIN_SCHOOL, listSchools, passwordVersion, verifyPassword } from "@/lib
  * Кіру: логин бос немесе «admin» болса — бас әкімші (TEACHER_PASSWORD, негізгі мектеп),
  * әйтпесе «Мектептер» парағындағы мектептің логині мен құпиясөзі.
  */
-export async function POST(req: Request) {
+export const maxDuration = 60;
+
+export const POST = safeRoute(async (req: Request) => {
   if (!sameOrigin(req)) return NextResponse.json({ error: "Рұқсат жоқ." }, { status: 403 });
   const ip = (req.headers.get("x-forwarded-for") || "local").split(",")[0].trim();
   if (loginRateLimited(ip)) return NextResponse.json({ error: "Тым көп сәтсіз әрекет. 10 минуттан кейін қайталаңыз." }, { status: 429 });
@@ -45,4 +48,4 @@ export async function POST(req: Request) {
   resetLogin(ip);
   await createTeacherSession({ school: s.id, admin: false, pv: passwordVersion(s.hash) });
   return NextResponse.json({ ok: true });
-}
+});

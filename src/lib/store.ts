@@ -56,26 +56,41 @@ const TTL = 30_000;
 const qCache = new Map<string, { at: number; data: Question[] }>();
 const sCache = new Map<string, { at: number; data: Settings }>();
 const rCache = new Map<string, { at: number; data: RosterEntry[] }>();
-const fresh = <T,>(m: Map<string, { at: number; data: T }>, k: string) => {
+/**
+ * Кэшпен оқу. Google кестесі уақытша жауап бермесе, ескі (бірақ бұрын сәтті оқылған) деректер қолданылады.
+ * Ескі дерек жоқ болса, қате лақтырылады: бос/әдепкі мәнді кэштеп қою (мысалы, «нұсқа жарияланбаған»
+ * немесе «оқушылар тізімі жоқ» деп 30 секунд бойы қате жауап беру) болмайды.
+ */
+async function cachedLoad<T>(m: Map<string, { at: number; data: T }>, k: string, load: () => Promise<T>): Promise<T> {
   const c = m.get(k);
-  return c && Date.now() - c.at < TTL ? c.data : null;
-};
+  if (c && Date.now() - c.at < TTL) return c.data;
+  try {
+    const data = await load();
+    m.set(k, { at: Date.now(), data });
+    return data;
+  } catch (e) {
+    if (c) {
+      console.warn(`[SMART ББЖМ] Кестені оқу қатесі, ескі деректер қолданылды: ${(e as Error).message}`);
+      return c.data;
+    }
+    throw e;
+  }
+}
 
 // ---------------- Мұғалім өзгерткен сұрақтар ----------------
 export async function getCustomQuestions(school: string): Promise<Question[]> {
-  const c = fresh(qCache, school);
-  if (c) return c;
-  const rows = await getBackend().read(schoolTab(TABS.questions, school));
-  const data: Question[] = [];
-  for (const r of rows.slice(1)) {
-    try {
-      if (r[1]) data.push({ ...(JSON.parse(r[1]) as Question), custom: true });
-    } catch {
-      /* бұзылған жол өткізіледі */
+  return cachedLoad(qCache, school, async () => {
+    const rows = await getBackend().read(schoolTab(TABS.questions, school));
+    const data: Question[] = [];
+    for (const r of rows.slice(1)) {
+      try {
+        if (r[1]) data.push({ ...(JSON.parse(r[1]) as Question), custom: true });
+      } catch {
+        /* бұзылған жол өткізіледі */
+      }
     }
-  }
-  qCache.set(school, { at: Date.now(), data });
-  return data;
+    return data;
+  });
 }
 
 export async function saveCustomQuestions(school: string, list: Question[]) {
@@ -129,20 +144,19 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
 }
 
 export async function getSettings(school: string): Promise<Settings> {
-  const c = fresh(sCache, school);
-  if (c) return c;
-  let data = defaultSettings();
-  try {
+  return cachedLoad(sCache, school, async () => {
+    // Кестені оқу қатесі жоғары лақтырылады (әдепкі баптаулармен «нұсқа жарияланбаған» деп қате жауап бермеу үшін)
     const rows = await getBackend().read(schoolTab(TABS.settings, school));
+    let data = defaultSettings();
     const row = rows.find((r) => r[0] === "settings");
-    if (row?.[1]) data = sanitizeSettings(JSON.parse(row[1]));
-  } catch (e) {
-    console.error("Баптауларды оқу қатесі:", (e as Error).message);
-  }
-  // PUBLISHED_VARIANTS тек негізгі мектепке қолданылады: басқа мектептер нұсқаларын өздері жариялайды
-  if (school === MAIN_SCHOOL) data = applyEnvPublished(data);
-  sCache.set(school, { at: Date.now(), data });
-  return data;
+    try {
+      if (row?.[1]) data = sanitizeSettings(JSON.parse(row[1]));
+    } catch (e) {
+      console.error("Баптаулар JSON-ы бұзылған:", (e as Error).message);
+    }
+    // PUBLISHED_VARIANTS тек негізгі мектепке қолданылады: басқа мектептер нұсқаларын өздері жариялайды
+    return school === MAIN_SCHOOL ? applyEnvPublished(data) : data;
+  });
 }
 
 /**
@@ -167,8 +181,9 @@ function applyEnvPublished(s: Settings): Settings {
 export async function saveSettings(school: string, s: Settings) {
   const clean = sanitizeSettings(s);
   await getBackend().overwrite(schoolTab(TABS.settings, school), [["Кілт", "JSON"], ["settings", JSON.stringify(clean)]]);
-  sCache.delete(school);
-  return school === MAIN_SCHOOL ? applyEnvPublished(clean) : clean;
+  const data = school === MAIN_SCHOOL ? applyEnvPublished(clean) : clean;
+  sCache.set(school, { at: Date.now(), data });
+  return data;
 }
 
 // ---------------- Оқушылар тізімі (міндетті емес) ----------------
@@ -180,20 +195,19 @@ export interface RosterEntry {
 
 /** «Оқушылар» парағы толтырылса, тіркелу осы тізім бойынша тексеріледі. Бағандар: Код | Аты-жөні | Сыныбы */
 export async function getRoster(school: string): Promise<RosterEntry[]> {
-  const c = fresh(rCache, school);
-  if (c) return c;
-  let data: RosterEntry[] = [];
   const tab = schoolTab(TABS.students, school);
-  try {
+  // Оқу қатесі жоғары лақтырылады: бос тізімді кэштесе, тексеру 30 секундқа өшіп, оқушы ID басқаша есептелер еді
+  return cachedLoad(rCache, school, async () => {
     const rows = await getBackend().read(tab);
-    if (rows.length === 0) await getBackend().overwrite(tab, [["Код", "Аты-жөні", "Сыныбы"]]);
-    data = rows
+    if (rows.length === 0) {
+      // Тақырып жолын жазу — тек ыңғайлылық үшін, сәтсіз болса да тест жалғасады
+      getBackend()
+        .overwrite(tab, [["Код", "Аты-жөні", "Сыныбы"]])
+        .catch((e) => console.warn("Оқушылар парағының тақырыбын жазу мүмкін болмады:", (e as Error).message));
+    }
+    return rows
       .slice(1)
       .filter((r) => r[0] && r[1] && r[2])
       .map((r) => ({ code: r[0].trim(), name: r[1].trim(), className: r[2].trim() }));
-  } catch (e) {
-    console.error("Оқушылар тізімін оқу қатесі:", (e as Error).message);
-  }
-  rCache.set(school, { at: Date.now(), data });
-  return data;
+  });
 }

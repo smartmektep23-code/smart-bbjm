@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ATTEMPT_KEY } from "@/lib/client";
+import { fetchJson } from "@/lib/fetchJson";
 import { classesOf, type Mode } from "@/lib/types";
 import { useLang } from "@/components/LangProvider";
 
@@ -52,14 +53,13 @@ export default function StartPage() {
     if (school === null) return;
     setLoadErr("");
     setNoSchool(false);
-    fetch(`/api/config?lang=${lang}&school=${encodeURIComponent(school)}`)
-      .then(async (r) => {
-        const d = await r.json().catch(() => ({}));
-        if (r.ok) return setCfg(d);
+    fetchJson<Config & { noSchool?: boolean }>(`/api/config?lang=${lang}&school=${encodeURIComponent(school)}`)
+      .then(async ({ ok, data: d }) => {
+        if (ok) return setCfg(d);
         if (d.noSchool) {
           setCfg(null);
           setNoSchool(true);
-          return setLoadErr(d.error);
+          return setLoadErr(d.error || "");
         }
         throw new Error();
       })
@@ -92,13 +92,10 @@ export default function StartPage() {
     if (!variant) return setError(t("Тест нұсқасын таңдаңыз.", "Выберите вариант теста."));
     setBusy(true);
     try {
-      const res = await fetch("/api/test/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode, lang, school }),
+      const { ok, data } = await fetchJson<{ startedAt: number }>("/api/test/start", {
+        json: { name: n, className, code: code.trim(), variant, scope, mode, lang, school },
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       // Құрылғы сағаты қате болса да таймер сервер уақытымен жүруі үшін айырмашылықты сақтаймыз
       sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({ ...data, clockOffset: data.startedAt - Date.now() }));
       router.push("/test");

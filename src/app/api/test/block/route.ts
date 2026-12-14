@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { signBlockLock, signBlockOpen, verifyAttempt, verifyBlockLock } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
 import { MAIN_SCHOOL } from "@/lib/schools";
 import { blockExpired, blockOpenedAt, blockQuestionIds, nextOpenAt, pickAnswers, tokenHash } from "@/lib/blocks";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
 /**
  * Блок бойынша тест:
  *  action "close": блоктың жауаптарын бекітеді → қолтаңбалы lock белгісі (кейін өзгертуге болмайды);
  *  action "open":  алдыңғы блоктың lock белгісі бойынша келесі блокты ашады → open белгісі және басталу уақыты.
  */
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   let body: { token?: string; action?: string; index?: number; open?: string; lock?: string; answers?: unknown };
   try {
     body = await req.json();
@@ -53,4 +56,4 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ error: T("Әрекет түрі қате.", "Неверное действие.") }, { status: 400 });
-}
+});

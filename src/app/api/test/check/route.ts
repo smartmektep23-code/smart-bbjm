@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { verifyAttempt } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
 import { MAIN_SCHOOL } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
 /** Тек «Дайындық» режимінде: оқушы жауап бергеннен кейін бір сұрақтың дұрыс жауабын қайтарады */
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   let body: { token?: string; id?: string; answer?: unknown };
   try {
     body = await req.json();
@@ -22,4 +25,4 @@ export async function POST(req: Request) {
   const q = (await getBank(att.s || MAIN_SCHOOL)).find((x) => x.id === body.id);
   if (!q) return NextResponse.json({ error: T("Сұрақ табылмады.", "Вопрос не найден.") }, { status: 404 });
   return NextResponse.json({ correct: body.answer === q.correctAnswer, correctAnswer: q.correctAnswer, explanation: q.explanation });
-}
+});
