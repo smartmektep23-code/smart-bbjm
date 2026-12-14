@@ -60,8 +60,9 @@ export async function getTeacherSession(): Promise<TeacherSession | null> {
   const admin = payload.sch === undefined ? true : payload.adm === true;
   if (admin) {
     if (school === MAIN_SCHOOL) return { school, admin };
+    // Мектеп табылмаса, негізгі мектепке үнсіз ауыспаймыз (әйтпесе басқа мектептің деректері «негізгіде» көрінеді)
     const s = await resolveSchool(school);
-    return { school: s ? s.id : MAIN_SCHOOL, admin };
+    return s ? { school: s.id, admin } : null;
   }
   try {
     const s = (await listSchools()).find((x) => x.id === school);

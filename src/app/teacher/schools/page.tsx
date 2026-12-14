@@ -23,6 +23,7 @@ export default function SchoolsPage() {
   const [form, setForm] = useState({ id: "", name: "", login: "", password: "" });
   const [created, setCreated] = useState<{ name: string; login: string; password: string; link: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [warning, setWarning] = useState("");
 
   async function call(method: string, body?: unknown) {
     setBusy(true);
@@ -39,6 +40,7 @@ export default function SchoolsPage() {
       return false;
     }
     setList(d.schools);
+    if (d.warning !== undefined || method === "GET") setWarning(d.warning || "");
     return true;
   }
   useEffect(() => {
@@ -73,6 +75,7 @@ export default function SchoolsPage() {
         </p>
       </div>
 
+      {warning && <p className="rounded-xl bg-rose-50 p-4 text-sm font-semibold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">⚠ {warning}</p>}
       {created && (
         <div className="card space-y-1 border-emerald-300 bg-emerald-50 p-5 text-sm dark:border-emerald-500/40 dark:bg-emerald-500/10">
           <div className="font-bold">✓ {created.name}: кіру мәліметтері</div>
