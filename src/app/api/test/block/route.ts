@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { signBlockLock, signBlockOpen, verifyAttempt, verifyBlockLock } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
+import { MAIN_SCHOOL } from "@/lib/schools";
 import { blockExpired, blockOpenedAt, blockQuestionIds, nextOpenAt, pickAnswers, tokenHash } from "@/lib/blocks";
 
 export const dynamic = "force-dynamic";
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
     const opened = await blockOpenedAt(att, index, body.open);
     if (opened === null) return NextResponse.json({ error: T("Блок ашылмаған.", "Блок не открыт.") }, { status: 409 });
     const seconds = att.bl[index].t;
-    const bank = new Map((await getBank()).map((q) => [q.id, q]));
+    const bank = new Map((await getBank(att.s || MAIN_SCHOOL)).map((q) => [q.id, q]));
     const ids = blockQuestionIds(att, index, bank);
     // Уақыт әбден өтіп кеткен соң жіберілген жауаптар қабылданбайды (блок жауапсыз жабылады)
     const openedAt = opened.at;

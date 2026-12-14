@@ -17,10 +17,10 @@ export function allPassages(): Passage[] {
 }
 
 /** Кіріктірілген база + мұғалім өзгерістері (бірдей ID — мұғалімнің нұсқасы басым) */
-export async function getBank(): Promise<Question[]> {
+export async function getBank(school: string): Promise<Question[]> {
   let custom: Question[] = [];
   try {
-    custom = await getCustomQuestions();
+    custom = await getCustomQuestions(school);
   } catch (e) {
     console.error("Мұғалім өзгерістерін оқу мүмкін болмады:", (e as Error).message);
   }

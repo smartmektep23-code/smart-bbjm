@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBackend } from "@/lib/backend";
 import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
+import { MAIN_SCHOOL } from "@/lib/schools";
 import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, verifiedLocks } from "@/lib/blocks";
 import { sectionOf, sectionsOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
 
   const lang = att.l === "ru" ? "ru" : "kk";
   const T = (kk: string, ru: string) => (lang === "ru" ? ru : kk);
-  const bank = new Map((await getBank()).map((q) => [q.id, q]));
+  const bank = new Map((await getBank(att.s || MAIN_SCHOOL)).map((q) => [q.id, q]));
   const now = Date.now();
   let answers: Record<string, unknown> = body.answers && typeof body.answers === "object" ? body.answers : {};
   let blockTimeSec: number | null = null;
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     answers = merged;
     blockTimeSec = spent;
   }
-  const settings = await getSettings();
+  const settings = await getSettings(att.s || MAIN_SCHOOL);
 
   const secStats = new Map<string, { correct: number; total: number }>();
   const topicStats = new Map<string, TopicScore>();
@@ -130,7 +131,7 @@ export async function POST(req: Request) {
   let saved: TestResult["saved"] = "ok";
   let saveError: string | undefined;
   try {
-    saved = await appendResult({
+    saved = await appendResult(att.s || MAIN_SCHOOL, {
       date, studentId: att.sid, name: att.n, className: att.c, variant: att.v, testTitle, mode: modeName, scope: scopeName,
       total, correct, wrong, score, maxScore, percent, time: formatDuration(timeSpentSec), timeSec: timeSpentSec,
       sectionsText, topicsText, wrongIds, attemptId: att.aid,

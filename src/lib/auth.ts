@@ -3,6 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { timingSafeEqual, createHash } from "crypto";
 import { getSecretKey, TEACHER_COOKIE } from "./secret";
+import { MAIN_SCHOOL, listSchools, passwordVersion, resolveSchool } from "./schools";
 
 const SESSION_HOURS = 8;
 
@@ -15,8 +16,15 @@ export function checkPassword(input: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-export async function createTeacherSession() {
-  const token = await new SignJWT({ role: "teacher" })
+export interface TeacherSession {
+  /** Мұғалім қазір жұмыс істеп отырған мектеп */
+  school: string;
+  /** Бас әкімші (TEACHER_PASSWORD): мектептерді басқарады, кез келген мектепті көре алады */
+  admin: boolean;
+}
+
+export async function createTeacherSession(s: TeacherSession & { pv?: string }) {
+  const token = await new SignJWT({ role: "teacher", sch: s.school, adm: s.admin, ...(s.pv ? { pv: s.pv } : {}) })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${SESSION_HOURS}h`)
@@ -34,15 +42,38 @@ export async function clearTeacherSession() {
   (await cookies()).delete(TEACHER_COOKIE);
 }
 
-export async function isTeacher(): Promise<boolean> {
+/**
+ * Сессияны тексеру. Мектеп мұғалімінің сессиясы мектеп өшірілсе немесе құпиясөзі ауыстырылса бірден жарамсыз болады.
+ * Бұрынғы (мектепсіз) сессиялар — TEACHER_PASSWORD арқылы кірген, яғни негізгі мектептің әкімшісі.
+ */
+export async function getTeacherSession(): Promise<TeacherSession | null> {
   const token = (await cookies()).get(TEACHER_COOKIE)?.value;
-  if (!token) return false;
+  if (!token) return null;
+  let payload: Record<string, unknown>;
   try {
-    const { payload } = await jwtVerify(token, getSecretKey());
-    return payload.role === "teacher";
+    payload = (await jwtVerify(token, getSecretKey())).payload as Record<string, unknown>;
   } catch {
-    return false;
+    return null;
   }
+  if (payload.role !== "teacher") return null;
+  const school = typeof payload.sch === "string" && payload.sch ? payload.sch : MAIN_SCHOOL;
+  const admin = payload.sch === undefined ? true : payload.adm === true;
+  if (admin) {
+    if (school === MAIN_SCHOOL) return { school, admin };
+    const s = await resolveSchool(school);
+    return { school: s ? s.id : MAIN_SCHOOL, admin };
+  }
+  try {
+    const s = (await listSchools()).find((x) => x.id === school);
+    if (!s || !s.active || passwordVersion(s.hash) !== payload.pv) return null;
+  } catch {
+    return null;
+  }
+  return { school, admin: false };
+}
+
+export async function isTeacher(): Promise<boolean> {
+  return (await getTeacherSession()) !== null;
 }
 
 // --- Кіру әрекеттерін шектеу (бір сервер данасы ішінде) ---

@@ -7,6 +7,7 @@ import { CODE_RE, NAME_RE, deriveStudentId, normalizeName } from "@/lib/student"
 import { MODES, MODES_RU, asLang, gradeOfClass, publishKey, storedClassName, type Mode } from "@/lib/types";
 import { BREAK_SECONDS, VARIANT_COUNT, planBlocks, sectionOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
+import { resolveSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,10 @@ export async function POST(req: Request) {
 
   if (!NAME_RE.test(name) || name.split(" ").length < 2)
     return bad("Аты-жөніңізді толық жазыңыз (тек әріптер, кемінде екі сөз).", "Напишите фамилию и имя полностью (только буквы, не менее двух слов).");
-  const grade = gradeOfClass(chosenClass, lang);
+  const school = await resolveSchool(body.school);
+  if (!school) return bad("Мектеп табылмады немесе өшірілген. Сілтемені мұғаліміңізден тексеріңіз.", "Школа не найдена или отключена. Проверьте ссылку у учителя.", 404);
+  const settings = await getSettings(school.id);
+  const grade = gradeOfClass(chosenClass, lang, settings.classes);
   if (!grade) return bad("Сыныпты тізімнен таңдаңыз.", "Выберите класс из списка.");
   // Орыс сыныптары «4А (орыс)» болып сақталады, қазақ 4А сыныбымен араласпайды
   const className = storedClassName(chosenClass, lang);
@@ -40,12 +44,11 @@ export async function POST(req: Request) {
   if (scope !== "all" && !sectionOf(grade, scope)) return bad("Бөлім дұрыс таңдалмаған.", "Раздел выбран неверно.");
   if (mode === "final" && scope !== "all") return bad("Қорытынды сынақ тек толық тест түрінде тапсырылады.", "Итоговый тест сдаётся только полностью.");
 
-  const settings = await getSettings();
   if (!settings.published[publishKey(grade, variant, lang)])
     return bad("Бұл нұсқаны мұғалім әлі жарияламаған.", "Учитель ещё не опубликовал этот вариант.", 403);
 
   let studentId: string;
-  const roster = await getRoster();
+  const roster = await getRoster(school.id);
   if (roster.length > 0) {
     const entry = roster.find((r) => r.code.toUpperCase() === code.toUpperCase());
     if (!entry || entry.className !== className || normalizeName(entry.name).toLowerCase() !== name.toLowerCase()) {
@@ -66,7 +69,7 @@ export async function POST(req: Request) {
 
   if (mode === "final" && settings.grades[String(grade) as "4" | "9"].finalOneAttempt) {
     try {
-      const prev = await listResults();
+      const prev = await listResults(school.id);
       if (prev.some((r) => r.studentId === studentId && r.testTitle === stored && r.mode === modeName)) {
         return bad(
           "Сіз бұл нұсқаның қорытынды сынағын тапсырып қойғансыз. Дайындық немесе бақылау режимін таңдаңыз.",
@@ -79,7 +82,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const bank = await getBank();
+  const bank = await getBank(school.id);
   // Бақылау мен қорытынды сынақта құрылым әрқашан ББЖМ стандарты бойынша (саны мен уақыты)
   const official = mode !== "practice";
   const { questions, minutes } = pickQuestions(bank, grade, variant, scope, settings, lang, { official, random: true });
@@ -96,7 +99,7 @@ export async function POST(req: Request) {
   const attemptId = randomUUID();
   const token = await signAttempt({
     aid: attemptId, sid: studentId, n: name, c: className, g: grade, v: variant, m: mode, sc: scope,
-    q: questions.map((q) => q.id), st: startedAt, dl: deadline, l: lang,
+    q: questions.map((q) => q.id), st: startedAt, dl: deadline, l: lang, s: school.id,
     ...(blocks.length ? { bl: blocks.map((b) => ({ id: b.id, s: b.sections, t: b.seconds })) } : {}),
   });
   const sec = (id: string) => {

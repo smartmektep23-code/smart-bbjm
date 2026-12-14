@@ -1,8 +1,15 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
-type IconName = "overview" | "students" | "results" | "questions" | "settings" | "logout";
+type IconName = "overview" | "students" | "results" | "questions" | "settings" | "schools" | "logout";
+
+interface Me {
+  school: { id: string; name: string };
+  admin: boolean;
+  schools?: { id: string; name: string; active: boolean }[];
+}
 
 // Inline SVG icons: emoji render differently on each OS (on Windows "🧑‍🎓" splits into two pictures).
 function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
@@ -14,6 +21,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
       {name === "results" && (<><path d="M3 3v18h18" /><path d="M7 15l4-4 3 3 6-6" /></>)}
       {name === "questions" && (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /><path d="M10 8.5a2 2 0 1 1 2.5 1.94c-.3.08-.5.36-.5.67V12" /><path d="M12 14.5h.01" /></>)}
       {name === "settings" && (<><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></>)}
+      {name === "schools" && (<><path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M9 21v-5h6v5" /><path d="M12 9v.01" /></>)}
       {name === "logout" && (<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></>)}
     </svg>
   );
@@ -27,10 +35,35 @@ const items: [string, IconName, string, string][] = [
   ["/teacher/settings", "settings", "Баптаулар", "Жариялау, уақыт"],
 ];
 
+export function studentLink(schoolId: string) {
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  return schoolId === "main" ? `${origin}/start` : `${origin}/start?school=${schoolId}`;
+}
+
 export default function TeacherNav() {
   const path = usePathname();
   const router = useRouter();
+  const [me, setMe] = useState<Me | null>(null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (path === "/teacher/login") return;
+    fetch("/api/teacher/me", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(setMe)
+      .catch(() => undefined);
+  }, [path]);
   if (path === "/teacher/login") return null;
+  const nav = me?.admin ? [...items, ["/teacher/schools", "schools", "Мектептер", "Логин, құпиясөз"] as (typeof items)[number]] : items;
+  async function switchSchool(id: string) {
+    const r = await fetch("/api/teacher/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ school: id }) });
+    if (r.ok) window.location.reload();
+  }
+  async function copy() {
+    if (!me) return;
+    await navigator.clipboard?.writeText(studentLink(me.school.id)).catch(() => undefined);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     router.replace("/teacher/login");
@@ -38,9 +71,29 @@ export default function TeacherNav() {
   }
   return (
     <nav aria-label="Мұғалім панелі" className="no-print card p-2 lg:sticky lg:top-24 lg:p-3">
+      {me && (
+        <div className="mb-2 rounded-xl bg-indigo-50 p-3 text-sm dark:bg-indigo-500/10">
+          <div className="text-xs font-bold uppercase tracking-wider text-indigo-400">{me.admin ? "Бас әкімші · мектеп" : "Мектеп"}</div>
+          {me.admin && me.schools && me.schools.length > 1 ? (
+            <select
+              aria-label="Мектепті таңдау"
+              className="input mt-1 py-1.5 text-sm font-semibold"
+              value={me.school.id}
+              onChange={(e) => switchSchool(e.target.value)}
+            >
+              {me.schools.filter((x) => x.active || x.id === me.school.id).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+            </select>
+          ) : (
+            <div className="mt-0.5 font-bold text-indigo-900 dark:text-indigo-100">{me.school.name}</div>
+          )}
+          <button onClick={copy} className="mt-2 text-xs font-semibold text-indigo-600 underline dark:text-indigo-300" title={studentLink(me.school.id)}>
+            {copied ? "✓ Көшірілді" : "Оқушыларға сілтемені көшіру"}
+          </button>
+        </div>
+      )}
       <p className="hidden px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wider text-slate-400 lg:block">Мұғалім панелі</p>
       <div className="flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-1">
-        {items.map(([href, icon, label, hint]) => {
+        {nav.map(([href, icon, label, hint]) => {
           const active = href === "/teacher" ? path === href : path.startsWith(href);
           return (
             <Link

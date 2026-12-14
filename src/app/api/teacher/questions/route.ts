@@ -9,18 +9,19 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   const g = await guard(req);
-  if (g) return g;
+  if (g instanceof NextResponse) return g;
+  const school = g.school;
   const url = new URL(req.url);
   const grade = Number(url.searchParams.get("grade") || 4);
   const variant = Number(url.searchParams.get("variant") || 1);
   const lang = asLang(url.searchParams.get("lang"));
-  const bank = await getBank();
+  const bank = await getBank(school);
   const builtinIds = new Set(builtinQuestions().map((q) => q.id));
   const passages = allPassages();
   const report = validateBank(bank, passages);
   const qs = bank.filter((q) => q.grade === grade && q.variant === variant && (q.lang ?? "kk") === lang).sort((a, b) => a.id.localeCompare(b.id));
   const ids = new Set(qs.map((q) => q.id));
-  const settings = await getSettings();
+  const settings = await getSettings(school);
   const counts: Record<string, number> = {};
   for (const q of bank) {
     const k = publishKey(q.grade, q.variant, q.lang ?? "kk");
@@ -39,9 +40,10 @@ export async function GET(req: Request) {
 /** Сұрақты қосу немесе өзгерту (мұғалім өзгерісі ретінде сақталады) */
 export async function POST(req: Request) {
   const g = await guard(req, true);
-  if (g) return g;
+  if (g instanceof NextResponse) return g;
+  const school = g.school;
   const body = (await req.json()) as Partial<Question>;
-  const bank = await getBank();
+  const bank = await getBank(school);
   const existing = body.id ? bank.find((q) => q.id === body.id) : undefined;
   const grade = (existing?.grade ?? Number(body.grade)) as 4 | 9;
   const variant = existing?.variant ?? Number(body.variant);
@@ -76,18 +78,19 @@ export async function POST(req: Request) {
   };
   const errors = validateQuestion(q, new Map(allPassages().map((p) => [p.id, p]))).filter((i) => i.level === "error");
   if (errors.length && !q.disabled) return NextResponse.json({ error: errors.map((e) => e.message).join(" ") }, { status: 400 });
-  const custom = (await getCustomQuestions()).filter((x) => x.id !== q.id);
+  const custom = (await getCustomQuestions(school)).filter((x) => x.id !== q.id);
   custom.push(q);
-  await saveCustomQuestions(custom);
+  await saveCustomQuestions(school, custom);
   return NextResponse.json({ question: q });
 }
 
 /** Мұғалім өзгерісін жою: кіріктірілген сұрақ бастапқы күйге қайтады, мұғалім қосқан сұрақ өшіріледі */
 export async function DELETE(req: Request) {
   const g = await guard(req, true);
-  if (g) return g;
+  if (g instanceof NextResponse) return g;
+  const school = g.school;
   const id = new URL(req.url).searchParams.get("id");
-  const custom = await getCustomQuestions();
-  await saveCustomQuestions(custom.filter((x) => x.id !== id));
+  const custom = await getCustomQuestions(school);
+  await saveCustomQuestions(school, custom.filter((x) => x.id !== id));
   return NextResponse.json({ ok: true });
 }

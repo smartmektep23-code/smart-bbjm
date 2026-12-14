@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import ExcelJS from "exceljs";
 import { guard } from "@/lib/teacherApi";
 import { listResults, RESULT_HEADERS } from "@/lib/store";
@@ -8,11 +9,12 @@ export const runtime = "nodejs";
 
 export async function GET(req: Request) {
   const g = await guard(req);
-  if (g) return g;
+  if (g instanceof NextResponse) return g;
+  const school = g.school;
   const url = new URL(req.url);
   const cls = url.searchParams.get("class") || "";
   const variant = url.searchParams.get("variant") || "";
-  let rows = await listResults();
+  let rows = await listResults(school);
   if (cls) rows = rows.filter((r) => r.className === cls);
   if (variant) rows = rows.filter((r) => String(r.variant) === variant);
 

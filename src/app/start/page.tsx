@@ -19,7 +19,12 @@ interface Config {
   grades: { grade: 4 | 9; variants: VariantInfo[] }[];
   modes: { id: Mode; name: string; desc: string }[];
   format: string;
+  school?: { id: string; name: string };
+  classes?: string[];
 }
+
+/** Мектеп сілтемесі (/start?school=ID) осы құрылғыда есте сақталады */
+const SCHOOL_KEY = "sbjm_school";
 
 export default function StartPage() {
   const router = useRouter();
@@ -34,17 +39,41 @@ export default function StartPage() {
   const [mode, setMode] = useState<Mode>("control");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [school, setSchool] = useState<string | null>(null);
+  const [noSchool, setNoSchool] = useState(false);
 
   useEffect(() => {
+    const fromUrl = (new URLSearchParams(window.location.search).get("school") || "").trim().toLowerCase();
+    if (fromUrl) localStorage.setItem(SCHOOL_KEY, fromUrl);
+    setSchool(fromUrl || localStorage.getItem(SCHOOL_KEY) || "");
+  }, []);
+
+  useEffect(() => {
+    if (school === null) return;
     setLoadErr("");
-    fetch(`/api/config?lang=${lang}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setCfg)
+    setNoSchool(false);
+    fetch(`/api/config?lang=${lang}&school=${encodeURIComponent(school)}`)
+      .then(async (r) => {
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) return setCfg(d);
+        if (d.noSchool) {
+          setCfg(null);
+          setNoSchool(true);
+          return setLoadErr(d.error);
+        }
+        throw new Error();
+      })
       .catch(() => setLoadErr(t("Баптауларды жүктеу мүмкін болмады. Бетті жаңартыңыз.", "Не удалось загрузить настройки. Обновите страницу.")));
     setVariant(null);
     setScope("all");
     setClassName("");
-  }, [lang, t]);
+  }, [lang, t, school]);
+
+  function leaveSchool() {
+    localStorage.removeItem(SCHOOL_KEY);
+    window.history.replaceState(null, "", "/start");
+    setSchool("");
+  }
 
   const grade = className ? (className.startsWith("4") ? 4 : 9) : null;
   const variants = useMemo(() => cfg?.grades.find((g) => g.grade === grade)?.variants ?? [], [cfg, grade]);
@@ -71,7 +100,7 @@ export default function StartPage() {
       const res = await fetch("/api/test/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode, lang }),
+        body: JSON.stringify({ name: n, className, code: code.trim(), variant, scope, mode, lang, school }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
@@ -94,15 +123,29 @@ export default function StartPage() {
     <div className="mx-auto max-w-4xl animate-fade-up">
       <h1 className="text-3xl font-black tracking-tight">{t("Тест нұсқалары", "Варианты теста")}</h1>
       <p className="mt-1 text-slate-500">{t("Мәліметтеріңізді толтырып, нұсқа мен режимді таңдаңыз.", "Заполните данные, выберите вариант и режим.")}</p>
-      {loadErr && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{loadErr}</p>}
+      {cfg?.school && (
+        <p className="mt-3 inline-flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+          🏫 {cfg.school.name}
+        </p>
+      )}
+      {loadErr && (
+        <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
+          {loadErr}
+          {noSchool && (
+            <button type="button" onClick={leaveSchool} className="ml-2 underline">
+              {t("Негізгі бетке өту", "Перейти на основную страницу")}
+            </button>
+          )}
+        </p>
+      )}
 
       <form onSubmit={submit} className="mt-6 space-y-6">
         <div className="card p-5">
           <div className="label">1. Тестілеу тілі / Язык тестирования</div>
           <div className="mt-2 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Тестілеу тілі / Язык тестирования">
             {([
-              ["kk", "Қазақ тілінде", "4А, 4Ә, 4Б, 9А, 9Ә, 9Б (қазақ сыныптары)"],
-              ["ru", "На русском языке", "4А, 4Б, 9А, 9Б (русские классы)"],
+              ["kk", "Қазақ тілінде", "Қазақ сыныптары"],
+              ["ru", "На русском языке", "Русские классы"],
             ] as const).map(([l, title, sub]) => (
               <button
                 key={l}
@@ -127,7 +170,7 @@ export default function StartPage() {
             <label className="label" htmlFor="cls">{t("3. Сыныбы", "3. Класс")}</label>
             <select id="cls" className="input" value={className} onChange={(e) => setClassName(e.target.value)}>
               <option value="">{t("Таңдаңыз", "Выберите")}</option>
-              {classesOf(lang).map((c) => <option key={c} value={c}>{c}</option>)}
+              {(cfg?.classes ?? classesOf(lang)).map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="sm:col-span-2">
