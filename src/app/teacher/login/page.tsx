@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 
 function LoginForm() {
   const sp = useSearchParams();
+  const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -12,7 +13,7 @@ function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const res = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password }) });
+    const res = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ login, password }) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       setError(data.error || "Қате");
@@ -28,9 +29,17 @@ function LoginForm() {
       <div className="text-center">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-xl text-white">🔐</div>
         <h1 className="mt-3 text-xl font-black">Мұғалім панелі</h1>
-        <p className="text-sm text-slate-500">Кіру үшін құпиясөзді енгізіңіз</p>
+        <p className="text-sm text-slate-500">Мектебіңіздің логині мен құпиясөзін енгізіңіз</p>
       </div>
-      <input type="password" className="input" placeholder="Құпиясөз" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus autoComplete="current-password" />
+      <div>
+        <label className="label" htmlFor="login">Логин</label>
+        <input id="login" className="input" placeholder="мысалы: sch12" value={login} onChange={(e) => setLogin(e.target.value)} autoFocus autoComplete="username" autoCapitalize="none" spellCheck={false} />
+        <p className="mt-1 text-xs text-slate-400">Бас әкімші: <b>admin</b> (немесе бос қалдырыңыз)</p>
+      </div>
+      <div>
+        <label className="label" htmlFor="pw">Құпиясөз</label>
+        <input id="pw" type="password" className="input" placeholder="Құпиясөз" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+      </div>
       {error && <p className="text-sm text-rose-600">{error}</p>}
       <button className="btn-primary w-full" disabled={busy || !password}>{busy ? "Тексерілуде…" : "Кіру"}</button>
     </form>

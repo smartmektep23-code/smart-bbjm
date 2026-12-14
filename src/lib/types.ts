@@ -118,6 +118,8 @@ export interface Settings {
   grades: Record<"4" | "9", GradeSettings>;
   /** "4-1" (қазақша) немесе "4-1-ru" (орысша) кілті: нұсқа жарияланған ба */
   published: Record<string, boolean>;
+  /** Мектептің өз сыныптары. Берілмесе — әдепкі CLASSES / CLASSES_RU */
+  classes?: { kk: string[]; ru: string[] };
 }
 
 export interface SectionScore {
@@ -204,15 +206,18 @@ export const CLASSES = ["4А", "4Ә", "4Б", "9А", "9Ә", "9Б"] as const;
 /** Орыс сыныптары. Атаулары қазақ сыныптарымен сәйкес келетіндіктен, кестеге «4А (орыс)» түрінде жазылады. */
 export const CLASSES_RU = ["4А", "4Б", "9А", "9Б"] as const;
 export const RU_SUFFIX = " (орыс)";
-export function classesOf(lang: Lang): readonly string[] {
+/** Сынып атауы: 4 немесе 9, одан кейін әріп (4А, 9Ә, 4В ...) */
+export const CLASS_RE = /^(4|9)[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]{1,2}$/;
+export function classesOf(lang: Lang, custom?: Settings["classes"]): readonly string[] {
+  if (custom && (custom.kk.length || custom.ru.length)) return lang === "ru" ? custom.ru : custom.kk;
   return lang === "ru" ? CLASSES_RU : CLASSES;
 }
 /** Оқушы таңдаған сынып → кестеде сақталатын атау */
 export function storedClassName(c: string, lang: Lang) {
   return lang === "ru" ? c + RU_SUFFIX : c;
 }
-export function gradeOfClass(c: string, lang: Lang = "kk"): Grade | null {
-  if (!classesOf(lang).includes(c)) return null;
+export function gradeOfClass(c: string, lang: Lang = "kk", custom?: Settings["classes"]): Grade | null {
+  if (!classesOf(lang, custom).includes(c)) return null;
   return c.startsWith("4") ? 4 : 9;
 }
 

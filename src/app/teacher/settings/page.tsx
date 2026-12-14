@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Section, Settings } from "@/lib/types";
+import { CLASSES, CLASSES_RU, type Section, type Settings } from "@/lib/types";
 import { BACKEND_NAMES } from "@/components/teacher/useResults";
 import { FORMAT_NAME, FORMAT_VERSION } from "@/lib/sections";
 
@@ -9,11 +9,13 @@ export default function SettingsPage() {
   const [sections, setSections] = useState<Section[]>([]);
   const [backend, setBackend] = useState("");
   const [msg, setMsg] = useState("");
+  const [cls, setCls] = useState({ kk: "", ru: "" });
   useEffect(() => {
     fetch("/api/teacher/settings", { cache: "no-store" }).then(async (r) => {
       const d = await r.json();
       if (!r.ok) return setMsg(d.error);
       setS(d.settings);
+      setCls({ kk: (d.settings.classes?.kk ?? CLASSES).join(", "), ru: (d.settings.classes?.ru ?? CLASSES_RU).join(", ") });
       setSections(d.sections);
       setBackend(d.backend);
     });
@@ -33,16 +35,33 @@ export default function SettingsPage() {
   }
   async function save() {
     setMsg("Сақталуда…");
-    const r = await fetch("/api/teacher/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(s) });
+    const r = await fetch("/api/teacher/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...s, classes: { kk: split(cls.kk), ru: split(cls.ru) } }) });
     const d = await r.json();
     if (!r.ok) return setMsg(d.error);
     setS(d.settings);
+    setCls({ kk: (d.settings.classes?.kk ?? CLASSES).join(", "), ru: (d.settings.classes?.ru ?? CLASSES_RU).join(", ") });
     setMsg("✓ Сақталды");
   }
+
+  const split = (x: string) => x.split(/[\s,;]+/).map((c) => c.trim().toUpperCase()).filter(Boolean);
 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-black">Баптаулар</h1>
+      <div className="card space-y-3 p-5 text-sm">
+        <div className="font-bold">Мектептің сыныптары</div>
+        <p className="text-slate-500">Оқушы тест бастағанда осы тізімнен сыныбын таңдайды. Үтірмен бөліп жазыңыз; сынып 4 немесе 9 санынан басталуы керек (4А, 4Ә, 9В ...).</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className="label" htmlFor="ckk">Қазақ сыныптары</label>
+            <input id="ckk" className="input" value={cls.kk} onChange={(e) => setCls({ ...cls, kk: e.target.value })} />
+          </div>
+          <div>
+            <label className="label" htmlFor="cru">Орыс сыныптары (бос болса — жоқ)</label>
+            <input id="cru" className="input" value={cls.ru} onChange={(e) => setCls({ ...cls, ru: e.target.value })} />
+          </div>
+        </div>
+      </div>
       <div className="card space-y-2 p-5 text-sm">
         <div><b>Деректер қоймасы:</b> {BACKEND_NAMES[backend] || backend}</div>
         <label className="label mt-3">Тест форматының атауы</label>

@@ -16,6 +16,7 @@ export interface AttemptPayload {
   st: number; // басталған уақыт (ms)
   dl: number; // аяқталу мерзімі (ms)
   l?: Lang; // тест тілі
+  s?: string; // мектеп ID (жоқ болса — негізгі мектеп)
   /** Блоктар (бақылау/қорытынды режимінде): id, бөлімдері, уақыты (с) */
   bl?: { id: string; s: string[]; t: number }[];
 }

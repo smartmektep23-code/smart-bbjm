@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyAttempt } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
+import { MAIN_SCHOOL } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   if (att.m !== "practice") return NextResponse.json({ error: T("Жауапты тексеру тек дайындық режимінде қолжетімді.", "Проверка ответа доступна только в режиме подготовки.") }, { status: 403 });
   if (!body.id || !att.q.includes(body.id)) return NextResponse.json({ error: T("Сұрақ бұл тестке жатпайды.", "Вопрос не относится к этому тесту.") }, { status: 400 });
   if (typeof body.answer !== "number") return NextResponse.json({ error: T("Алдымен жауапты таңдаңыз.", "Сначала выберите ответ.") }, { status: 400 });
-  const q = (await getBank()).find((x) => x.id === body.id);
+  const q = (await getBank(att.s || MAIN_SCHOOL)).find((x) => x.id === body.id);
   if (!q) return NextResponse.json({ error: T("Сұрақ табылмады.", "Вопрос не найден.") }, { status: 404 });
   return NextResponse.json({ correct: body.answer === q.correctAnswer, correctAnswer: q.correctAnswer, explanation: q.explanation });
 }

@@ -8,9 +8,10 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   const g = await guard(req);
-  if (g) return g;
+  if (g instanceof NextResponse) return g;
+  const school = g.school;
   try {
-    const [results, bank] = await Promise.all([listResults(), getBank()]);
+    const [results, bank] = await Promise.all([listResults(school), getBank(school)]);
     const meta: Record<string, { s: string; t: string; x: string; g: number; v: number }> = {};
     for (const q of bank) meta[q.id] = { s: q.section, t: q.topic, x: q.question.slice(0, 140), g: q.grade, v: q.variant };
     return NextResponse.json({ results, meta, backend: getBackend().kind });

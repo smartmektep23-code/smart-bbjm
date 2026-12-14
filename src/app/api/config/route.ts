@@ -2,16 +2,21 @@ import { NextResponse } from "next/server";
 import { getSettings } from "@/lib/store";
 import { getBank, pickQuestions } from "@/lib/bank";
 import { VARIANT_COUNT, VARIANT_TITLES, VARIANT_TITLES_RU, sectionsOf } from "@/lib/sections";
-import { MODES, MODES_RU, asLang, publishKey, type Grade } from "@/lib/types";
+import { MODES, MODES_RU, asLang, classesOf, publishKey, type Grade } from "@/lib/types";
+import { resolveSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
 
 /** Оқушы бетіне арналған жария ақпарат (жауап кілттерінсіз). ?lang=ru — орыс сыныптарына арналған тест. */
 export async function GET(req: Request) {
-  const lang = asLang(new URL(req.url).searchParams.get("lang"));
+  const sp = new URL(req.url).searchParams;
+  const lang = asLang(sp.get("lang"));
   const ru = lang === "ru";
-  const settings = await getSettings();
-  const bank = await getBank();
+  const school = await resolveSchool(sp.get("school"));
+  if (!school)
+    return NextResponse.json({ error: ru ? "Школа не найдена или отключена. Проверьте ссылку у учителя." : "Мектеп табылмады немесе өшірілген. Сілтемені мұғаліміңізден тексеріңіз.", noSchool: true }, { status: 404 });
+  const settings = await getSettings(school.id);
+  const bank = await getBank(school.id);
   const grades = ([4, 9] as Grade[]).map((grade) => {
     const variants = [];
     for (let v = 1; v <= VARIANT_COUNT; v++) {
@@ -39,5 +44,5 @@ export async function GET(req: Request) {
     return { grade, variants };
   });
   const modes = MODES.map((m) => (ru ? { id: m.id, ...MODES_RU[m.id] } : m));
-  return NextResponse.json({ lang, grades, modes, format: settings.format });
+  return NextResponse.json({ lang, grades, modes, format: settings.format, school, classes: classesOf(lang, settings.classes) });
 }

@@ -1,7 +1,8 @@
 import "server-only";
 import { getBackend } from "./backend";
-import type { Question, ResultRow, Settings, SectionSettings } from "./types";
+import { CLASS_RE, type Question, type ResultRow, type Settings, type SectionSettings } from "./types";
 import { FORMAT_VERSION, defaultSettings, sectionsOf } from "./sections";
+import { MAIN_SCHOOL, schoolTab } from "./schools";
 
 export const TABS = {
   results: "Нәтижелер",
@@ -17,13 +18,13 @@ export const RESULT_HEADERS = [
 ];
 const ATTEMPT_COL = 18;
 
-export async function appendResult(r: ResultRow) {
+export async function appendResult(school: string, r: ResultRow) {
   const v = [
     r.date, r.studentId, r.name, r.className, String(r.variant), r.testTitle, r.mode, r.scope,
     String(r.total), String(r.correct), String(r.wrong), String(r.score), String(r.maxScore), String(r.percent),
     r.time, r.sectionsText, r.topicsText, r.wrongIds.join(","), r.attemptId,
   ];
-  return getBackend().append(TABS.results, RESULT_HEADERS, v, { col: ATTEMPT_COL, key: r.attemptId });
+  return getBackend().append(schoolTab(TABS.results, school), RESULT_HEADERS, v, { col: ATTEMPT_COL, key: r.attemptId });
 }
 
 export function parseTime(t: string): number {
@@ -34,8 +35,8 @@ export function parseTime(t: string): number {
 
 const num = (x: string | undefined) => Number(String(x ?? "").replace(",", ".")) || 0;
 
-export async function listResults(): Promise<ResultRow[]> {
-  const rows = await getBackend().read(TABS.results);
+export async function listResults(school: string): Promise<ResultRow[]> {
+  const rows = await getBackend().read(schoolTab(TABS.results, school));
   return rows
     .slice(1)
     .filter((r) => r.some((c) => c))
@@ -51,14 +52,20 @@ export async function listResults(): Promise<ResultRow[]> {
 
 // ---------------- Кэш ----------------
 const TTL = 30_000;
-let qCache: { at: number; data: Question[] } | null = null;
-let sCache: { at: number; data: Settings } | null = null;
-let rCache: { at: number; data: RosterEntry[] } | null = null;
+// Әр мектептің өз кэші
+const qCache = new Map<string, { at: number; data: Question[] }>();
+const sCache = new Map<string, { at: number; data: Settings }>();
+const rCache = new Map<string, { at: number; data: RosterEntry[] }>();
+const fresh = <T,>(m: Map<string, { at: number; data: T }>, k: string) => {
+  const c = m.get(k);
+  return c && Date.now() - c.at < TTL ? c.data : null;
+};
 
 // ---------------- Мұғалім өзгерткен сұрақтар ----------------
-export async function getCustomQuestions(): Promise<Question[]> {
-  if (qCache && Date.now() - qCache.at < TTL) return qCache.data;
-  const rows = await getBackend().read(TABS.questions);
+export async function getCustomQuestions(school: string): Promise<Question[]> {
+  const c = fresh(qCache, school);
+  if (c) return c;
+  const rows = await getBackend().read(schoolTab(TABS.questions, school));
   const data: Question[] = [];
   for (const r of rows.slice(1)) {
     try {
@@ -67,19 +74,19 @@ export async function getCustomQuestions(): Promise<Question[]> {
       /* бұзылған жол өткізіледі */
     }
   }
-  qCache = { at: Date.now(), data };
+  qCache.set(school, { at: Date.now(), data });
   return data;
 }
 
-export async function saveCustomQuestions(list: Question[]) {
+export async function saveCustomQuestions(school: string, list: Question[]) {
   const rows = [["ID", "JSON", "Сынып", "Нұсқа", "Бөлім", "Сұрақ", "Өшірілген"]];
   for (const q of list) {
     const { custom: _c, ...clean } = q;
     void _c;
     rows.push([q.id, JSON.stringify(clean), String(q.grade), String(q.variant), q.section, q.question.slice(0, 200), q.disabled ? "иә" : ""]);
   }
-  await getBackend().overwrite(TABS.questions, rows);
-  qCache = null;
+  await getBackend().overwrite(schoolTab(TABS.questions, school), rows);
+  qCache.delete(school);
 }
 
 // ---------------- Баптаулар ----------------
@@ -106,6 +113,14 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
       };
     }
   }
+  // Мектептің өз сыныптары (бос болса — әдепкі тізім)
+  if (input.classes && typeof input.classes === "object") {
+    const clean = (xs: unknown) =>
+      [...new Set((Array.isArray(xs) ? xs : []).map((x) => String(x).trim().toUpperCase()).filter((x) => CLASS_RE.test(x)))].slice(0, 40);
+    const kk = clean(input.classes.kk);
+    const ru = clean(input.classes.ru);
+    if (kk.length || ru.length) d.classes = { kk, ru };
+  }
   if (sameFormat && typeof input.format === "string" && input.format.trim()) d.format = input.format.trim().slice(0, 200);
   if (input.published && typeof input.published === "object") {
     for (const [k, v] of Object.entries(input.published)) if (/^(4|9)-\d{1,2}(-ru)?$/.test(k)) d.published[k] = Boolean(v);
@@ -113,18 +128,20 @@ export function sanitizeSettings(input: Partial<Settings>): Settings {
   return d;
 }
 
-export async function getSettings(): Promise<Settings> {
-  if (sCache && Date.now() - sCache.at < TTL) return sCache.data;
+export async function getSettings(school: string): Promise<Settings> {
+  const c = fresh(sCache, school);
+  if (c) return c;
   let data = defaultSettings();
   try {
-    const rows = await getBackend().read(TABS.settings);
+    const rows = await getBackend().read(schoolTab(TABS.settings, school));
     const row = rows.find((r) => r[0] === "settings");
     if (row?.[1]) data = sanitizeSettings(JSON.parse(row[1]));
   } catch (e) {
     console.error("Баптауларды оқу қатесі:", (e as Error).message);
   }
-  data = applyEnvPublished(data);
-  sCache = { at: Date.now(), data };
+  // PUBLISHED_VARIANTS тек негізгі мектепке қолданылады: басқа мектептер нұсқаларын өздері жариялайды
+  if (school === MAIN_SCHOOL) data = applyEnvPublished(data);
+  sCache.set(school, { at: Date.now(), data });
   return data;
 }
 
@@ -147,11 +164,11 @@ function applyEnvPublished(s: Settings): Settings {
   return { ...s, published };
 }
 
-export async function saveSettings(s: Settings) {
+export async function saveSettings(school: string, s: Settings) {
   const clean = sanitizeSettings(s);
-  await getBackend().overwrite(TABS.settings, [["Кілт", "JSON"], ["settings", JSON.stringify(clean)]]);
-  sCache = null;
-  return applyEnvPublished(clean);
+  await getBackend().overwrite(schoolTab(TABS.settings, school), [["Кілт", "JSON"], ["settings", JSON.stringify(clean)]]);
+  sCache.delete(school);
+  return school === MAIN_SCHOOL ? applyEnvPublished(clean) : clean;
 }
 
 // ---------------- Оқушылар тізімі (міндетті емес) ----------------
@@ -162,12 +179,14 @@ export interface RosterEntry {
 }
 
 /** «Оқушылар» парағы толтырылса, тіркелу осы тізім бойынша тексеріледі. Бағандар: Код | Аты-жөні | Сыныбы */
-export async function getRoster(): Promise<RosterEntry[]> {
-  if (rCache && Date.now() - rCache.at < TTL) return rCache.data;
+export async function getRoster(school: string): Promise<RosterEntry[]> {
+  const c = fresh(rCache, school);
+  if (c) return c;
   let data: RosterEntry[] = [];
+  const tab = schoolTab(TABS.students, school);
   try {
-    const rows = await getBackend().read(TABS.students);
-    if (rows.length === 0) await getBackend().overwrite(TABS.students, [["Код", "Аты-жөні", "Сыныбы"]]);
+    const rows = await getBackend().read(tab);
+    if (rows.length === 0) await getBackend().overwrite(tab, [["Код", "Аты-жөні", "Сыныбы"]]);
     data = rows
       .slice(1)
       .filter((r) => r[0] && r[1] && r[2])
@@ -175,6 +194,6 @@ export async function getRoster(): Promise<RosterEntry[]> {
   } catch (e) {
     console.error("Оқушылар тізімін оқу қатесі:", (e as Error).message);
   }
-  rCache = { at: Date.now(), data };
+  rCache.set(school, { at: Date.now(), data });
   return data;
 }
