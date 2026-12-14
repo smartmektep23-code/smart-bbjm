@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { guard } from "@/lib/teacherApi";
 import { allPassages, builtinQuestions, getBank } from "@/lib/bank";
 import { getCustomQuestions, getSettings, saveCustomQuestions } from "@/lib/store";
@@ -6,8 +7,10 @@ import { validateBank, validateQuestion } from "@/lib/validate";
 import { asLang, publishKey, type Question } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
-export async function GET(req: Request) {
+export const GET = safeRoute(async (req: Request) => {
   const g = await guard(req);
   if (g instanceof NextResponse) return g;
   const school = g.school;
@@ -35,10 +38,10 @@ export async function GET(req: Request) {
     counts,
     published: settings.published,
   });
-}
+}, { detail: true });
 
 /** Сұрақты қосу немесе өзгерту (мұғалім өзгерісі ретінде сақталады) */
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   const g = await guard(req, true);
   if (g instanceof NextResponse) return g;
   const school = g.school;
@@ -82,10 +85,10 @@ export async function POST(req: Request) {
   custom.push(q);
   await saveCustomQuestions(school, custom);
   return NextResponse.json({ question: q });
-}
+}, { detail: true });
 
 /** Мұғалім өзгерісін жою: кіріктірілген сұрақ бастапқы күйге қайтады, мұғалім қосқан сұрақ өшіріледі */
-export async function DELETE(req: Request) {
+export const DELETE = safeRoute(async (req: Request) => {
   const g = await guard(req, true);
   if (g instanceof NextResponse) return g;
   const school = g.school;
@@ -93,4 +96,4 @@ export async function DELETE(req: Request) {
   const custom = await getCustomQuestions(school);
   await saveCustomQuestions(school, custom.filter((x) => x.id !== id));
   return NextResponse.json({ ok: true });
-}
+}, { detail: true });

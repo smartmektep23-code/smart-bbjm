@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { getBackend } from "@/lib/backend";
 import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
@@ -10,8 +11,10 @@ import { appendResult, getSettings } from "@/lib/store";
 import { MODES, MODES_RU, type ReviewItem, type SectionScore, type TestResult, type TopicScore } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   let body: { token?: string; answers?: Record<string, unknown>; locks?: unknown; open?: string };
   try {
     body = await req.json();
@@ -52,7 +55,11 @@ export async function POST(req: Request) {
     answers = merged;
     blockTimeSec = spent;
   }
-  const settings = await getSettings(att.s || MAIN_SCHOOL);
+  // Баптауларды оқу сәтсіз болса да нәтиже сақталуы керек: бұл жағдайда қорытынды сынақтың жауаптары жасырылады
+  const settings = await getSettings(att.s || MAIN_SCHOOL).catch((e) => {
+    console.error("Баптауларды оқу мүмкін болмады:", (e as Error).message);
+    return null;
+  });
 
   const secStats = new Map<string, { correct: number; total: number }>();
   const topicStats = new Map<string, TopicScore>();
@@ -144,7 +151,7 @@ export async function POST(req: Request) {
     console.error("Нәтижені сақтау қатесі:", (e as Error).message);
   }
 
-  const answersHidden = att.m === "final" && !settings.grades[String(att.g) as "4" | "9"].finalShowAnswers;
+  const answersHidden = att.m === "final" && !settings?.grades[String(att.g) as "4" | "9"].finalShowAnswers;
   const result: TestResult = {
     attemptId: att.aid, studentId: att.sid, name: att.n, className: att.c, grade: att.g, variant: att.v,
     testTitle: displayTitle(att.g, att.v, lang), mode: att.m,
@@ -156,4 +163,4 @@ export async function POST(req: Request) {
       : review,
   };
   return NextResponse.json(result);
-}
+});

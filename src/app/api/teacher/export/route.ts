@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import ExcelJS from "exceljs";
 import { guard } from "@/lib/teacherApi";
 import { listResults, RESULT_HEADERS } from "@/lib/store";
 import { groupAvg, sectionAverages, topicStats } from "@/lib/analytics";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 export const runtime = "nodejs";
 
-export async function GET(req: Request) {
+export const GET = safeRoute(async (req: Request) => {
   const g = await guard(req);
   if (g instanceof NextResponse) return g;
   const school = g.school;
@@ -75,4 +78,4 @@ export async function GET(req: Request) {
       "Cache-Control": "no-store",
     },
   });
-}
+}, { detail: true });

@@ -58,7 +58,14 @@ let cache: { at: number; data: School[] } | null = null;
 
 export async function listSchools(fresh = false): Promise<School[]> {
   if (!fresh && cache && Date.now() - cache.at < TTL) return cache.data;
-  const rows = await getBackend().read(SCHOOLS_TAB);
+  let rows: string[][];
+  try {
+    rows = await getBackend().read(SCHOOLS_TAB);
+  } catch (e) {
+    // Кесте уақытша жауап бермесе, оқушыларға ескі тізім жеткілікті (әкімшінің өзгертуі үшін fresh=true — қате лақтырылады)
+    if (!fresh && cache) return cache.data;
+    throw e;
+  }
   const data = rows
     .slice(1)
     .filter((r) => r[0] && SCHOOL_ID_RE.test(r[0].trim()))
@@ -87,13 +94,9 @@ export async function resolveSchool(id: unknown): Promise<{ id: string; name: st
   const sid = String(id ?? "").trim().toLowerCase();
   if (!sid || sid === MAIN_SCHOOL) return { id: MAIN_SCHOOL, name: mainSchoolName() };
   if (!SCHOOL_ID_RE.test(sid)) return null;
-  try {
-    const s = (await listSchools()).find((x) => x.id === sid);
-    return s && s.active ? { id: s.id, name: s.name } : null;
-  } catch (e) {
-    console.error("Мектептер тізімін оқу қатесі:", (e as Error).message);
-    return null;
-  }
+  // Оқу қатесі жоғары лақтырылады («қайталаңыз» деп жауап беріледі), «мектеп табылмады» деп көрсетілмейді
+  const s = (await listSchools()).find((x) => x.id === sid);
+  return s && s.active ? { id: s.id, name: s.name } : null;
 }
 
 export async function schoolName(id: string) {

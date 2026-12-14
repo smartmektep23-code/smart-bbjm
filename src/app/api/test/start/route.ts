@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { randomUUID } from "crypto";
 import { getRoster, getSettings, listResults } from "@/lib/store";
 import { getBank, passagesFor, pickQuestions, toPublic } from "@/lib/bank";
@@ -10,8 +11,10 @@ import { displayTitle, storedTitle } from "@/lib/titles";
 import { resolveSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -33,7 +36,8 @@ export async function POST(req: Request) {
     return bad("Аты-жөніңізді толық жазыңыз (тек әріптер, кемінде екі сөз).", "Напишите фамилию и имя полностью (только буквы, не менее двух слов).");
   const school = await resolveSchool(body.school);
   if (!school) return bad("Мектеп табылмады немесе өшірілген. Сілтемені мұғаліміңізден тексеріңіз.", "Школа не найдена или отключена. Проверьте ссылку у учителя.", 404);
-  const settings = await getSettings(school.id);
+  // Баптаулар, оқушылар тізімі және сұрақтар базасы қатар оқылады (Google кестесіне тізбекті сұраулар баяу)
+  const [settings, roster, bank] = await Promise.all([getSettings(school.id), getRoster(school.id), getBank(school.id)]);
   const grade = gradeOfClass(chosenClass, lang, settings.classes);
   if (!grade) return bad("Сыныпты тізімнен таңдаңыз.", "Выберите класс из списка.");
   // Орыс сыныптары «4А (орыс)» болып сақталады, қазақ 4А сыныбымен араласпайды
@@ -48,7 +52,6 @@ export async function POST(req: Request) {
     return bad("Бұл нұсқаны мұғалім әлі жарияламаған.", "Учитель ещё не опубликовал этот вариант.", 403);
 
   let studentId: string;
-  const roster = await getRoster(school.id);
   if (roster.length > 0) {
     const entry = roster.find((r) => r.code.toUpperCase() === code.toUpperCase());
     if (!entry || entry.className !== className || normalizeName(entry.name).toLowerCase() !== name.toLowerCase()) {
@@ -82,7 +85,6 @@ export async function POST(req: Request) {
     }
   }
 
-  const bank = await getBank(school.id);
   // Бақылау мен қорытынды сынақта құрылым әрқашан ББЖМ стандарты бойынша (саны мен уақыты)
   const official = mode !== "practice";
   const { questions, minutes } = pickQuestions(bank, grade, variant, scope, settings, lang, { official, random: true });
@@ -117,4 +119,4 @@ export async function POST(req: Request) {
     passages: passagesFor(questions),
     questions: questions.map(toPublic),
   });
-}
+});

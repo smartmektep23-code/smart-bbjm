@@ -32,6 +32,53 @@ async function withLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
 
 const toStr = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 
+// ---------- уақытша қателерде қайталау ----------
+/** Бір сұрауға берілетін ең көп уақыт (Apps Script кейде 5–15 с «суық» іске қосылады) */
+const CALL_TIMEOUT_MS = 20_000;
+/** Барлық қайталауларға ортақ уақыт шегі (Vercel функциясы 60 с-та тоқтатылады) */
+const TOTAL_BUDGET_MS = 45_000;
+const ATTEMPTS = 3;
+
+/** Қайталауға болатын (уақытша) қате */
+export class TransientError extends Error {}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * fn-ді уақытша қатеде 3 ретке дейін қайталайды (0,6 с, 1,8 с кідіріспен).
+ * Тек TransientError, желі қатесі және уақыт шегі қайталанады; «unauthorized» сияқты тұрақты қате бірден қайтарылады.
+ */
+async function withRetry<T>(label: string, fn: (attempt: number, signal: AbortSignal) => Promise<T>, attempts = ATTEMPTS): Promise<T> {
+  const started = Date.now();
+  let last: unknown;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const left = TOTAL_BUDGET_MS - (Date.now() - started);
+    if (attempt > 0 && left < 3_000) break;
+    try {
+      return await fn(attempt, AbortSignal.timeout(Math.min(CALL_TIMEOUT_MS, Math.max(3_000, left))));
+    } catch (e) {
+      last = e;
+      const err = e as Error;
+      const transient =
+        e instanceof TransientError ||
+        err?.name === "TimeoutError" ||
+        err?.name === "AbortError" ||
+        (err instanceof TypeError && /fetch|network|socket|ECONN|terminated/i.test(err.message + String((err as { cause?: unknown }).cause ?? "")));
+      if (!transient) throw e;
+      console.warn(`[SMART ББЖМ] ${label}: уақытша қате (${attempt + 1}/${attempts}): ${err?.message}`);
+      if (attempt < attempts - 1) await sleep(600 * 3 ** attempt);
+    }
+  }
+  const err = last as Error;
+  if (err?.name === "TimeoutError" || err?.name === "AbortError")
+    throw new Error(`${label}: Google кестесі уақытында жауап бермеді. Сәлден соң қайталаңыз.`);
+  throw last;
+}
+
+/** Apps Script/Google уақытша қателерінің мәтіні */
+const TRANSIENT_TEXT = /timed? ?out|timeout|too many|rate|quota|unavailable|try again|internal error|server error|lock|backend error|service error|exceeded/i;
+const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+
 // ====================== Google Sheets API ======================
 class SheetsApiBackend implements TabBackend {
   kind = "sheets" as const;
@@ -43,18 +90,23 @@ class SheetsApiBackend implements TabBackend {
   private base() {
     return `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(this.sheetId)}`;
   }
-  private async call(url: string, init?: RequestInit) {
-    const { token } = await this.client.getAccessToken();
-    const res = await fetch(url, {
-      ...init,
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(init?.headers || {}) },
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      const body = await res.text();
-      throw new Error(`Google Sheets API қатесі ${res.status}: ${body.slice(0, 300)}`);
-    }
-    return res.json();
+  /** retry=false: жолды қосу (append) қайталанбайды, әйтпесе жауабы жоғалған сұрау екі жол жазып қоюы мүмкін */
+  private async call(url: string, init?: RequestInit, retry = true) {
+    return withRetry("Google Sheets API", async (_attempt, signal) => {
+      const { token } = await this.client.getAccessToken();
+      const res = await fetch(url, {
+        ...init,
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", ...(init?.headers || {}) },
+        cache: "no-store",
+        signal,
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        const msg = `Google Sheets API қатесі ${res.status}: ${body.slice(0, 300)}`;
+        throw TRANSIENT_STATUS.has(res.status) ? new TransientError(msg) : new Error(msg);
+      }
+      return res.json();
+    }, retry ? ATTEMPTS : 1);
   }
   private range(tab: string, a1 = "A:Z") {
     return encodeURIComponent(`'${tab.replace(/'/g, "''")}'!${a1}`);
@@ -91,6 +143,7 @@ class SheetsApiBackend implements TabBackend {
       await this.call(
         `${this.base()}/values/${this.range(tab, "A1")}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
         { method: "POST", body: JSON.stringify({ values: [row] }) },
+        false,
       );
       return "ok" as const;
     });
@@ -113,24 +166,38 @@ class SheetsApiBackend implements TabBackend {
 class AppsScriptBackend implements TabBackend {
   kind = "apps-script" as const;
   constructor(private url: string, private secret: string) {}
+  /**
+   * Барлық әрекет қайталауға қауіпсіз: read — тек оқу, overwrite — бірдей нәтиже береді,
+   * append — Әрекет ID бойынша қайталанбайды (Code.gs dedup), сондықтан қайта жіберу екі жол жазбайды.
+   */
   private async call(payload: Record<string, unknown>) {
-    const res = await fetch(this.url, {
-      method: "POST",
-      // text/plain: Apps Script CORS алдын ала сұрауын қажет етпейді
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...payload, secret: this.secret }),
-      redirect: "follow",
-      cache: "no-store",
+    return withRetry("Apps Script", async (attempt, signal) => {
+      const res = await fetch(this.url, {
+        method: "POST",
+        // text/plain: Apps Script CORS алдын ала сұрауын қажет етпейді
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, secret: this.secret }),
+        redirect: "follow",
+        cache: "no-store",
+        signal,
+      });
+      const text = await res.text();
+      let data: { ok?: boolean; error?: string; [k: string]: unknown };
+      try {
+        data = JSON.parse(text);
+      } catch {
+        // Google кейде уақытша HTML қате бетін қайтарады (503, «Service unavailable», т.б.)
+        const msg = `Apps Script жауабы JSON емес (${res.status}). Веб-қолданба «Anyone» үшін ашық па? ${text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 150)}`;
+        throw TRANSIENT_STATUS.has(res.status) || TRANSIENT_TEXT.test(text.slice(0, 2000)) ? new TransientError(msg) : new Error(msg);
+      }
+      if (!data.ok) {
+        const msg = `Apps Script қатесі: ${data.error || "белгісіз"}`;
+        throw !/unauthorized/i.test(msg) && TRANSIENT_TEXT.test(msg) ? new TransientError(msg) : new Error(msg);
+      }
+      // Алдыңғы әрекет жазылып үлгеріп, жауабы жетпей қалса — қайталағанда «duplicate» келеді: бұл да сәтті жазба
+      if (attempt > 0 && data.duplicate) data.duplicate = false;
+      return data;
     });
-    const text = await res.text();
-    let data: { ok?: boolean; error?: string; [k: string]: unknown };
-    try {
-      data = JSON.parse(text);
-    } catch {
-      throw new Error(`Apps Script жауабы JSON емес (${res.status}). Веб-қолданба «Anyone» үшін ашық па? ${text.slice(0, 150)}`);
-    }
-    if (!data.ok) throw new Error(`Apps Script қатесі: ${data.error || "белгісіз"}`);
-    return data;
   }
   async read(tab: string) {
     const d = await this.call({ action: "read", tab });

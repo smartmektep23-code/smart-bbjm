@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ATTEMPT_KEY, RESULT_KEY, answersKey, blocksKey, checksKey, fmtTime, load, type AttemptState, type BlockState } from "@/lib/client";
-import { LETTERS } from "@/lib/types";
+import { LETTERS, type TestResult } from "@/lib/types";
+import { fetchJson } from "@/lib/fetchJson";
 import { useLang } from "@/components/LangProvider";
 
 type Check = { correct: boolean; correctAnswer: number; explanation: string };
@@ -62,13 +63,15 @@ export default function TestPage() {
     setSubmitting(true);
     setError("");
     try {
-      const res = await fetch("/api/test/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bs ? { token: att.token, answers, locks: bs.locks, open: bs.open } : { token: att.token, answers }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      const payload = bs ? { token: att.token, answers, locks: bs.locks, open: bs.open } : { token: att.token, answers };
+      let { ok, data } = await fetchJson<TestResult>("/api/test/submit", { json: payload, retries: 3 });
+      if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      // Нәтиже кестеге жазылмай қалса, тағы екі рет жібереміз (Әрекет ID бойынша екі рет жазылмайды)
+      for (let i = 0; i < 2 && data.saved === "error"; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        const again = await fetchJson<TestResult>("/api/test/submit", { json: payload, retries: 1 }).catch(() => null);
+        if (again?.ok) ({ ok, data } = again);
+      }
       sessionStorage.setItem(RESULT_KEY, JSON.stringify(data));
       sessionStorage.removeItem(ATTEMPT_KEY);
       localStorage.removeItem(answersKey(att.attemptId));
@@ -95,13 +98,10 @@ export default function TestPage() {
     try {
       const ids = att.questions.filter((x) => curBlock.sections.includes(x.section)).map((x) => x.id);
       const part = Object.fromEntries(ids.filter((id) => answers[id] !== undefined).map((id) => [id, answers[id]]));
-      const res = await fetch("/api/test/block", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: att.token, action: "close", index: bs.index, open: bs.open, answers: part }),
+      const { ok, data } = await fetchJson<{ lock: string; late: boolean; closedAt: number }>("/api/test/block", {
+        json: { token: att.token, action: "close", index: bs.index, open: bs.open, answers: part },
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       offset.current = data.closedAt - Date.now();
       setNow(data.closedAt);
       saveBs({ ...bs, phase: "break", closedAt: data.closedAt, locks: [...bs.locks, data.lock], late: !!data.late });
@@ -122,13 +122,10 @@ export default function TestPage() {
     setBlockBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/test/block", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token: att.token, action: "open", index: bs.index + 1, lock: bs.locks[bs.locks.length - 1] }),
+      const { ok, data } = await fetchJson<{ open: string; openedAt: number }>("/api/test/block", {
+        json: { token: att.token, action: "open", index: bs.index + 1, lock: bs.locks[bs.locks.length - 1] },
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       const index = bs.index + 1;
       saveBs({ index, phase: "run", open: data.open, openedAt: data.openedAt, locks: bs.locks });
       const first = att.questions.findIndex((x) => blocks[index].sections.includes(x.section));
@@ -225,14 +222,17 @@ export default function TestPage() {
 
   async function doCheck() {
     if (answers[q.id] === undefined) return;
-    const res = await fetch("/api/test/check", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: att!.token, id: q.id, answer: answers[q.id] }),
-    });
-    const data = await res.json();
-    if (!res.ok) return setError(data.error);
-    const next = { ...checks, [q.id]: data };
+    let res;
+    try {
+      res = await fetchJson<Check>("/api/test/check", { json: { token: att!.token, id: q.id, answer: answers[q.id] } });
+    } catch (e) {
+      return setError((e as Error).message);
+    }
+    const data = res.data;
+    if (!res.ok) return setError(data.error || t("Қате", "Ошибка"));
+    const { error: _e, ...check } = data;
+    void _e;
+    const next = { ...checks, [q.id]: check as Check };
     setChecks(next);
     localStorage.setItem(checksKey(att!.attemptId), JSON.stringify(next));
   }

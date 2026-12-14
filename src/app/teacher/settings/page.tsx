@@ -1,4 +1,5 @@
 "use client";
+import { fetchJson } from "@/lib/fetchJson";
 import { useEffect, useState } from "react";
 import { CLASSES, CLASSES_RU, type Section, type Settings } from "@/lib/types";
 import { BACKEND_NAMES } from "@/components/teacher/useResults";
@@ -11,14 +12,14 @@ export default function SettingsPage() {
   const [msg, setMsg] = useState("");
   const [cls, setCls] = useState({ kk: "", ru: "" });
   useEffect(() => {
-    fetch("/api/teacher/settings", { cache: "no-store" }).then(async (r) => {
-      const d = await r.json();
-      if (!r.ok) return setMsg(d.error);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    fetchJson<any>("/api/teacher/settings").then(async ({ ok, data: d }) => {
+      if (!ok) return setMsg(d.error);
       setS(d.settings);
       setCls({ kk: (d.settings.classes?.kk ?? CLASSES).join(", "), ru: (d.settings.classes?.ru ?? CLASSES_RU).join(", ") });
       setSections(d.sections);
       setBackend(d.backend);
-    });
+    }).catch((e) => setMsg((e as Error).message));
   }, []);
   if (!s) return <div className="py-20 text-center text-slate-400">{msg || "Жүктелуде…"}</div>;
 

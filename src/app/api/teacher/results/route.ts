@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { guard } from "@/lib/teacherApi";
 import { listResults } from "@/lib/store";
 import { getBank } from "@/lib/bank";
 import { getBackend } from "@/lib/backend";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
-export async function GET(req: Request) {
+export const GET = safeRoute(async (req: Request) => {
   const g = await guard(req);
   if (g instanceof NextResponse) return g;
   const school = g.school;
@@ -18,4 +21,4 @@ export async function GET(req: Request) {
   } catch (e) {
     return NextResponse.json({ error: `Нәтижелерді оқу мүмкін болмады: ${(e as Error).message}` }, { status: 502 });
   }
-}
+}, { detail: true });

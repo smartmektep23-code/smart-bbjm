@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { guard } from "@/lib/teacherApi";
 import { formatDate } from "@/lib/attempt";
 import { getBackend } from "@/lib/backend";
 import { LOGIN_RE, MAIN_SCHOOL, SCHOOL_ID_RE, hashPassword, listSchools, saveSchools, toPublicSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
 const err = (error: string, status = 400) => NextResponse.json({ error }, { status });
 const PW_MIN = 8;
@@ -14,7 +17,7 @@ const NO_STORAGE =
 const noStorage = () => getBackend().kind === "local" && Boolean(process.env.VERCEL);
 
 /** Мектептер тізімі (тек бас әкімші) */
-export async function GET(req: Request) {
+export const GET = safeRoute(async (req: Request) => {
   const g = await guard(req, false, true);
   if (g instanceof NextResponse) return g;
   try {
@@ -22,10 +25,10 @@ export async function GET(req: Request) {
   } catch (e) {
     return err(`Мектептер тізімін оқу мүмкін болмады: ${(e as Error).message}`, 502);
   }
-}
+}, { detail: true });
 
 /** Жаңа мектеп: ID, атауы, логин, құпиясөз */
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   const g = await guard(req, true, true);
   if (g instanceof NextResponse) return g;
   if (noStorage()) return err(NO_STORAGE, 503);
@@ -49,10 +52,10 @@ export async function POST(req: Request) {
   } catch (e) {
     return err(`Сақтау мүмкін болмады: ${(e as Error).message}`, 502);
   }
-}
+}, { detail: true });
 
 /** Мектепті өзгерту: атауы, логин, жаңа құпиясөз, белсенді/өшірулі */
-export async function PATCH(req: Request) {
+export const PATCH = safeRoute(async (req: Request) => {
   const g = await guard(req, true, true);
   if (g instanceof NextResponse) return g;
   const b = await req.json().catch(() => ({}));
@@ -81,4 +84,4 @@ export async function PATCH(req: Request) {
   } catch (e) {
     return err(`Сақтау мүмкін болмады: ${(e as Error).message}`, 502);
   }
-}
+}, { detail: true });

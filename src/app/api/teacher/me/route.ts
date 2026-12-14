@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
+import { safeRoute } from "@/lib/http";
 import { guard } from "@/lib/teacherApi";
 import { createTeacherSession } from "@/lib/auth";
 import { MAIN_SCHOOL, listSchools, mainSchoolName, resolveSchool, schoolName } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
+// Google кестесіне баяу сұрауларды қайталауға уақыт жетуі үшін
+export const maxDuration = 60;
 
 /** Ағымдағы мұғалім: қай мектеп, бас әкімші ме; әкімшіге — ауыса алатын мектептер тізімі */
-export async function GET(req: Request) {
+export const GET = safeRoute(async (req: Request) => {
   const g = await guard(req);
   if (g instanceof NextResponse) return g;
   let schools: { id: string; name: string; active: boolean }[] | undefined;
@@ -19,10 +22,10 @@ export async function GET(req: Request) {
     }
   }
   return NextResponse.json({ school: { id: g.school, name: await schoolName(g.school) }, admin: g.admin, schools });
-}
+}, { detail: true });
 
 /** Бас әкімші басқа мектептің панелін ашады (сол мектептің нәтижелері, баптаулары, сұрақтары) */
-export async function POST(req: Request) {
+export const POST = safeRoute(async (req: Request) => {
   const g = await guard(req, true, true);
   if (g instanceof NextResponse) return g;
   const body = await req.json().catch(() => ({}));
@@ -30,4 +33,4 @@ export async function POST(req: Request) {
   if (!s) return NextResponse.json({ error: "Мектеп табылмады немесе өшірілген." }, { status: 404 });
   await createTeacherSession({ school: s.id, admin: true });
   return NextResponse.json({ ok: true, school: s });
-}
+}, { detail: true });
