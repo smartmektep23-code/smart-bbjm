@@ -4,7 +4,7 @@ import { getBackend } from "@/lib/backend";
 import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration } from "@/lib/attempt";
 import { getBank } from "@/lib/bank";
 import { MAIN_SCHOOL } from "@/lib/schools";
-import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, verifiedLocks } from "@/lib/blocks";
+import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, savedAnswers, verifiedLocks } from "@/lib/blocks";
 import { sectionOf, sectionsOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
 import { appendResult, getSettings } from "@/lib/store";
@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 export const POST = safeRoute(async (req: Request) => {
-  let body: { token?: string; answers?: Record<string, unknown>; locks?: unknown; open?: string };
+  let body: { token?: string; answers?: Record<string, unknown>; locks?: unknown; open?: string; save?: string };
   try {
     body = await req.json();
   } catch {
@@ -47,8 +47,10 @@ export const POST = safeRoute(async (req: Request) => {
       const opened = await blockOpenedAt(att, k, body.open);
       if (opened && (k === 0 || opened.p === lastHash)) {
         const sec = att.bl[k].t;
-        if (!blockExpired(opened.at, sec, now) && now <= att.dl + 60_000)
-          Object.assign(merged, pickAnswers(body.answers, blockQuestionIds(att, k, bank), bank));
+        const ids = blockQuestionIds(att, k, bank);
+        if (!blockExpired(opened.at, sec, now) && now <= att.dl + 60_000) Object.assign(merged, pickAnswers(body.answers, ids, bank));
+        // Уақыт өтіп кетсе (оқушы шығып кетіп, кеш оралды) — блок уақыты ішінде сақталған көшірмедегі жауаптар
+        else Object.assign(merged, await savedAnswers(att, k, body.open, body.save, ids, bank));
         spent += Math.max(0, Math.min(sec, Math.round((now - opened.at) / 1000)));
       }
     }

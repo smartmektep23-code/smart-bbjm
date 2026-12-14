@@ -36,6 +36,17 @@ export interface BlockOpen {
   at: number; // блок басталған уақыт (ms)
   p: string; // алдыңғы блок белгісінің хэші
 }
+/**
+ * Ағымдағы блок жауаптарының аралық көшірмесі: оқушы беттен шығып кетіп, блок уақыты өткен соң оралса да,
+ * уақытында берген жауаптары осы қолтаңбалы көшірме арқылы қабылданады.
+ */
+export interface BlockSave {
+  aid: string;
+  i: number; // блок реті
+  o: string; // блоктың «ашу» белгісінің хэші (1-блокта бос)
+  a: Record<string, number>;
+  at: number; // сақталған уақыт (ms)
+}
 /** Блок уақыты біткеннен кейін желі кідірісіне берілетін қосымша уақыт */
 export const BLOCK_GRACE_MS = 90_000;
 
@@ -59,6 +70,9 @@ export const signBlockLock = (p: BlockLock, att: AttemptPayload) => signTyped("b
 export const verifyBlockLock = (t: unknown) => verifyTyped<BlockLock>("block-lock", t);
 export const signBlockOpen = (p: BlockOpen, att: AttemptPayload) => signTyped("block-open", p, att.dl + 30 * 60_000);
 export const verifyBlockOpen = (t: unknown) => verifyTyped<BlockOpen>("block-open", t);
+
+export const signBlockSave = (p: BlockSave, att: AttemptPayload) => signTyped("block-save", p, att.dl + 30 * 60_000);
+export const verifyBlockSave = (t: unknown) => verifyTyped<BlockSave>("block-save", t);
 
 export async function signAttempt(p: AttemptPayload) {
   return new SignJWT({ ...p, typ: "attempt" })
