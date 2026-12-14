@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ATTEMPT_KEY } from "@/lib/client";
+import { saveAttempt, selectAttempt, unfinishedAttempts, type AttemptState } from "@/lib/client";
 import { fetchJson } from "@/lib/fetchJson";
 import { classesOf, type Mode } from "@/lib/types";
 import { useLang } from "@/components/LangProvider";
@@ -42,12 +42,26 @@ export default function StartPage() {
   const [busy, setBusy] = useState(false);
   const [school, setSchool] = useState<string | null>(null);
   const [noSchool, setNoSchool] = useState(false);
+  const [pending, setPending] = useState<AttemptState[]>([]);
+  const [resumeCode, setResumeCode] = useState<Record<string, string>>({});
+  const [resumeErr, setResumeErr] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const fromUrl = (new URLSearchParams(window.location.search).get("school") || "").trim().toLowerCase();
     if (fromUrl) localStorage.setItem(SCHOOL_KEY, fromUrl);
     setSchool(fromUrl || localStorage.getItem(SCHOOL_KEY) || "");
+    setPending(unfinishedAttempts());
   }, []);
+
+  /** Аяқталмаған тестті жалғастыру: бөгде оқушы ашып алмауы үшін оқушы кодын сұраймыз */
+  function resume(a: AttemptState) {
+    const c = (resumeCode[a.attemptId] || "").trim().toUpperCase();
+    if (a.code && c !== a.code.toUpperCase()) {
+      return setResumeErr((r) => ({ ...r, [a.attemptId]: t("Оқушы коды сәйкес келмейді.", "Код ученика не совпадает.") }));
+    }
+    selectAttempt(a);
+    router.push("/test");
+  }
 
   useEffect(() => {
     if (school === null) return;
@@ -90,6 +104,17 @@ export default function StartPage() {
     if (!className) return setError(t("Сыныбыңызды таңдаңыз.", "Выберите класс."));
     if (!/^[A-Za-z0-9]{3,12}$/.test(code.trim())) return setError(t("Оқушы коды 3–12 латын әрпі немесе цифр болуы керек.", "Код ученика: 3–12 латинских букв или цифр."));
     if (!variant) return setError(t("Тест нұсқасын таңдаңыз.", "Выберите вариант теста."));
+    // Осы оқушының осы нұсқа бойынша аяқталмаған тесті бар болса — жаңасын бастамай, тоқтаған жерінен жалғастырамыз
+    const same = pending.find(
+      (a) =>
+        (a.school ?? "") === (school ?? "") && a.variant === variant && a.mode === mode && a.scope === scope &&
+        (a.code ?? "").toUpperCase() === code.trim().toUpperCase() &&
+        a.name.toLowerCase() === n.toLowerCase() && (a.className === className || a.className.startsWith(`${className} `)),
+    );
+    if (same) {
+      selectAttempt(same);
+      return router.push("/test");
+    }
     setBusy(true);
     try {
       const { ok, data } = await fetchJson<{ startedAt: number }>("/api/test/start", {
@@ -97,7 +122,8 @@ export default function StartPage() {
       });
       if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       // Құрылғы сағаты қате болса да таймер сервер уақытымен жүруі үшін айырмашылықты сақтаймыз
-      sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({ ...data, clockOffset: data.startedAt - Date.now() }));
+      // Тест құрылғыда сақталады: оқушы беттен шығып кетсе де, сол сілтеме арқылы оралып жалғастырады
+      saveAttempt({ ...(data as unknown as AttemptState), clockOffset: data.startedAt - Date.now(), code: code.trim().toUpperCase(), school: school ?? "" });
       router.push("/test");
     } catch (err) {
       setError((err as Error).message);
@@ -119,6 +145,36 @@ export default function StartPage() {
         <p className="mt-3 inline-flex items-center gap-2 rounded-xl bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
           🏫 {cfg.school.name}
         </p>
+      )}
+      {pending.length > 0 && (
+        <div className="mt-4 space-y-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 dark:border-amber-500/40 dark:bg-amber-500/10">
+          <p className="font-bold text-amber-900 dark:text-amber-200">
+            {t("Аяқталмаған тест бар. Жауаптар сақталған, тест тоқтаған жерінен жалғасады.", "Есть незавершённый тест. Ответы сохранены, тест продолжится с того же места.")}
+          </p>
+          {pending.map((a) => (
+            <div key={a.attemptId} className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 text-sm dark:bg-slate-900">
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold">{a.name} · {a.className}</div>
+                <div className="text-xs text-slate-500">{a.testTitle} · {a.modeName} · {a.scopeName}</div>
+                {a.mode !== "practice" && (
+                  <div className="text-xs text-amber-700 dark:text-amber-300">{t("Уақыт тоқтамайды: оралған соң қалған уақытпен жалғасады.", "Время не останавливается: тест продолжится с оставшимся временем.")}</div>
+                )}
+              </div>
+              {a.code && (
+                <input
+                  className="input w-32 font-mono uppercase"
+                  placeholder={t("Оқушы коды", "Код ученика")}
+                  aria-label={t("Оқушы коды", "Код ученика")}
+                  value={resumeCode[a.attemptId] || ""}
+                  onChange={(e) => setResumeCode((r) => ({ ...r, [a.attemptId]: e.target.value }))}
+                  maxLength={12}
+                />
+              )}
+              <button type="button" className="btn-primary" onClick={() => resume(a)}>{t("Жалғастыру", "Продолжить")} →</button>
+              {resumeErr[a.attemptId] && <p className="w-full text-xs text-rose-600">{resumeErr[a.attemptId]}</p>}
+            </div>
+          ))}
+        </div>
       )}
       {loadErr && (
         <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">

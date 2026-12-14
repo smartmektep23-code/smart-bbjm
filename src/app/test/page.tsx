@@ -3,7 +3,7 @@ import RichText from "@/components/RichText";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ATTEMPT_KEY, RESULT_KEY, answersKey, blocksKey, checksKey, fmtTime, load, type AttemptState, type BlockState } from "@/lib/client";
+import { RESULT_KEY, answersKey, blocksKey, checksKey, clearAttempt, fmtTime, load, loadCurrentAttempt, saveKey, type AttemptState, type BlockState } from "@/lib/client";
 import { LETTERS, type TestResult } from "@/lib/types";
 import { fetchJson } from "@/lib/fetchJson";
 import { useLang } from "@/components/LangProvider";
@@ -29,21 +29,33 @@ export default function TestPage() {
   const [blockBusy, setBlockBusy] = useState(false);
   const busyRef = useRef(false);
   const retryAt = useRef(0);
+  /** Блок жауаптарының серверде қол қойылған соңғы көшірмесі */
+  const saveTok = useRef<{ i: number; token: string } | null>(null);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const answersRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
-    const a = load<AttemptState>(sessionStorage, ATTEMPT_KEY);
+    const a = loadCurrentAttempt();
     if (!a) return setMissing(true);
     setAtt(a);
     offset.current = a.clockOffset ?? 0;
     setNow(Date.now() + offset.current);
-    setAnswers(load(localStorage, answersKey(a.attemptId)) || {});
+    const saved = load<Record<string, number>>(localStorage, answersKey(a.attemptId)) || {};
+    answersRef.current = saved;
+    setAnswers(saved);
+    saveTok.current = load(localStorage, saveKey(a.attemptId));
     setChecks(load(localStorage, checksKey(a.attemptId)) || {});
     if (a.blocks?.length) {
-      const saved = load<BlockState>(localStorage, blocksKey(a.attemptId));
-      const st = saved || { index: 0, phase: "run", open: "", openedAt: a.startedAt, locks: [] };
+      const savedBs = load<BlockState>(localStorage, blocksKey(a.attemptId));
+      const st = savedBs || { index: 0, phase: "run", open: "", openedAt: a.startedAt, locks: [] };
       setBs(st);
-      const first = a.questions.findIndex((x) => a.blocks![st.index].sections.includes(x.section));
-      setIdx(Math.max(0, first));
+      const inB = (x: { section: string }) => a.blocks![st.index].sections.includes(x.section);
+      // Оралғанда ағымдағы блоктың алғашқы жауапсыз сұрағынан жалғасады
+      const open = a.questions.findIndex((x) => inB(x) && saved[x.id] === undefined);
+      setIdx(Math.max(0, open >= 0 ? open : a.questions.findIndex(inB)));
+    } else {
+      const open = a.questions.findIndex((x) => saved[x.id] === undefined);
+      setIdx(Math.max(0, open));
     }
   }, []);
 
@@ -63,7 +75,8 @@ export default function TestPage() {
     setSubmitting(true);
     setError("");
     try {
-      const payload = bs ? { token: att.token, answers, locks: bs.locks, open: bs.open } : { token: att.token, answers };
+      const sv = bs && saveTok.current?.i === bs.index ? saveTok.current.token : undefined;
+      const payload = bs ? { token: att.token, answers, locks: bs.locks, open: bs.open, save: sv } : { token: att.token, answers };
       let { ok, data } = await fetchJson<TestResult>("/api/test/submit", { json: payload, retries: 3 });
       if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       // Нәтиже кестеге жазылмай қалса, тағы екі рет жібереміз (Әрекет ID бойынша екі рет жазылмайды)
@@ -73,10 +86,7 @@ export default function TestPage() {
         if (again?.ok) ({ ok, data } = again);
       }
       sessionStorage.setItem(RESULT_KEY, JSON.stringify(data));
-      sessionStorage.removeItem(ATTEMPT_KEY);
-      localStorage.removeItem(answersKey(att.attemptId));
-      localStorage.removeItem(checksKey(att.attemptId));
-      localStorage.removeItem(blocksKey(att.attemptId));
+      clearAttempt(att.attemptId);
       router.push("/result");
     } catch (e) {
       submitted.current = false;
@@ -99,7 +109,7 @@ export default function TestPage() {
       const ids = att.questions.filter((x) => curBlock.sections.includes(x.section)).map((x) => x.id);
       const part = Object.fromEntries(ids.filter((id) => answers[id] !== undefined).map((id) => [id, answers[id]]));
       const { ok, data } = await fetchJson<{ lock: string; late: boolean; closedAt: number }>("/api/test/block", {
-        json: { token: att.token, action: "close", index: bs.index, open: bs.open, answers: part },
+        json: { token: att.token, action: "close", index: bs.index, open: bs.open, answers: part, save: saveTok.current?.i === bs.index ? saveTok.current.token : undefined },
       });
       if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
       offset.current = data.closedAt - Date.now();
@@ -139,6 +149,47 @@ export default function TestPage() {
       setBlockBusy(false);
     }
   }, [att, bs, blocks, saveBs, t]);
+
+  /**
+   * Жауап өзгергеннен кейін бірнеше секундтан соң ағымдағы блоктың жауаптары серверге жіберіліп, қолтаңбалы
+   * көшірме алынады. Оқушы беттен шығып кетіп, блок уақыты өткен соң оралса да, уақытында берген жауаптары есептеледі.
+   */
+  const pushSave = useCallback(async () => {
+    if (!att || !bs || bs.phase !== "run" || !curBlock || submitted.current) return;
+    const index = bs.index;
+    const ids = att.questions.filter((x) => curBlock.sections.includes(x.section)).map((x) => x.id);
+    const cur = answersRef.current;
+    const part = Object.fromEntries(ids.filter((id) => cur[id] !== undefined).map((id) => [id, cur[id]]));
+    try {
+      const { ok, data } = await fetchJson<{ save: string }>("/api/test/block", {
+        json: { token: att.token, action: "save", index, open: bs.open, answers: part },
+        retries: 1,
+      });
+      if (!ok || !data.save) return;
+      saveTok.current = { i: index, token: data.save };
+      localStorage.setItem(saveKey(att.attemptId), JSON.stringify(saveTok.current));
+    } catch {
+      // Интернет жоқ: жауаптар құрылғыда сақталған, келесі жауапта қайта жіберіледі
+    }
+  }, [att, bs, curBlock]);
+
+  const scheduleSave = useCallback(() => {
+    if (saveTimer.current) clearTimeout(saveTimer.current);
+    saveTimer.current = setTimeout(() => void pushSave(), 3000);
+  }, [pushSave]);
+
+  // Бет жасырылғанда (басқа қолданбаға ауысу, бетті жабу) көшірмені бірден жібереміз
+  useEffect(() => {
+    const h = () => {
+      if (document.visibilityState === "hidden" && saveTimer.current) {
+        clearTimeout(saveTimer.current);
+        saveTimer.current = null;
+        void pushSave();
+      }
+    };
+    document.addEventListener("visibilitychange", h);
+    return () => document.removeEventListener("visibilitychange", h);
+  }, [pushSave]);
 
   const timed = att ? att.mode !== "practice" : false;
   const remaining = att ? Math.round((att.deadline - now) / 1000) : 0;
@@ -216,8 +267,10 @@ export default function TestPage() {
   function choose(i: number) {
     if (check) return;
     const next = { ...answers, [q.id]: i };
+    answersRef.current = next;
     setAnswers(next);
     localStorage.setItem(answersKey(att!.attemptId), JSON.stringify(next));
+    if (bs) scheduleSave();
   }
 
   async function doCheck() {

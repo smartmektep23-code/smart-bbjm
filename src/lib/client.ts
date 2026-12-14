@@ -24,9 +24,17 @@ export interface AttemptState {
   clockOffset?: number;
   passages: Passage[];
   questions: PublicQuestion[];
+  /** Құрылғыда ғана: оқушы коды мен мектеп (тестті қайта жалғастыру үшін) */
+  code?: string;
+  school?: string;
 }
 
+/** Ескі нұсқа: әрекет sessionStorage-та сақталатын (бет жабылса, жоғалатын) */
 export const ATTEMPT_KEY = "sbjm_attempt";
+/** Ағымдағы әрекет ID (localStorage) */
+export const CURRENT_KEY = "sbjm_current";
+export const attemptKey = (aid: string) => `sbjm_att_${aid}`;
+export const saveKey = (aid: string) => `sbjm_save_${aid}`;
 export const RESULT_KEY = "sbjm_result";
 export const answersKey = (aid: string) => `sbjm_answers_${aid}`;
 export const checksKey = (aid: string) => `sbjm_checks_${aid}`;
@@ -50,6 +58,62 @@ export function load<T>(storage: Storage, key: string): T | null {
   } catch {
     return null;
   }
+}
+
+/** Әрекет мерзімі өткен соң сервер оны қабылдамайды (белгі мерзімі: аяқталу + 30 мин) */
+const EXPIRE_MS = 30 * 60_000;
+
+/**
+ * Тест әрекеті localStorage-та сақталады: бет жабылса, қайта жүктелсе немесе телефон бетті жауып тастаса да
+ * оқушы сол сілтеме арқылы оралып, тоқтаған жерінен жалғастырады.
+ */
+export function saveAttempt(a: AttemptState) {
+  try {
+    localStorage.setItem(attemptKey(a.attemptId), JSON.stringify(a));
+    localStorage.setItem(CURRENT_KEY, a.attemptId);
+  } catch {
+    // Жад толы болса — кем дегенде осы бет үшін сақтаймыз
+    sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(a));
+  }
+}
+
+export function loadCurrentAttempt(): AttemptState | null {
+  const aid = localStorage.getItem(CURRENT_KEY);
+  const a = aid ? load<AttemptState>(localStorage, attemptKey(aid)) : null;
+  if (a && Date.now() < a.deadline + EXPIRE_MS) return a;
+  const old = load<AttemptState>(sessionStorage, ATTEMPT_KEY);
+  if (old && Date.now() < old.deadline + EXPIRE_MS) {
+    sessionStorage.removeItem(ATTEMPT_KEY);
+    saveAttempt(old);
+    return old;
+  }
+  return null;
+}
+
+export function clearAttempt(aid: string) {
+  for (const k of [attemptKey(aid), answersKey(aid), checksKey(aid), blocksKey(aid), saveKey(aid)]) localStorage.removeItem(k);
+  if (localStorage.getItem(CURRENT_KEY) === aid) localStorage.removeItem(CURRENT_KEY);
+  sessionStorage.removeItem(ATTEMPT_KEY);
+}
+
+/** Осы құрылғыдағы аяқталмаған әрекеттер (мерзімі өткендері өшіріледі) */
+export function unfinishedAttempts(): AttemptState[] {
+  const out: AttemptState[] = [];
+  const keys: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k?.startsWith("sbjm_att_")) keys.push(k);
+  }
+  for (const k of keys) {
+    const a = load<AttemptState>(localStorage, k);
+    if (!a || Date.now() >= a.deadline + EXPIRE_MS) clearAttempt(k.slice("sbjm_att_".length));
+    else out.push(a);
+  }
+  return out.sort((x, y) => y.startedAt - x.startedAt);
+}
+
+export function selectAttempt(a: AttemptState) {
+  localStorage.setItem(CURRENT_KEY, a.attemptId);
 }
 
 export type { TestResult };
