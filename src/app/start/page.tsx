@@ -69,11 +69,6 @@ export default function StartPage() {
     setClassName("");
   }, [lang, t, school]);
 
-  function leaveSchool() {
-    localStorage.removeItem(SCHOOL_KEY);
-    window.history.replaceState(null, "", "/start");
-    setSchool("");
-  }
 
   const grade = className ? (className.startsWith("4") ? 4 : 9) : null;
   const variants = useMemo(() => cfg?.grades.find((g) => g.grade === grade)?.variants ?? [], [cfg, grade]);
@@ -131,11 +126,7 @@ export default function StartPage() {
       {loadErr && (
         <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
           {loadErr}
-          {noSchool && (
-            <button type="button" onClick={leaveSchool} className="ml-2 underline">
-              {t("Негізгі бетке өту", "Перейти на основную страницу")}
-            </button>
-          )}
+
         </p>
       )}
 

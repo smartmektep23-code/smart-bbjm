@@ -1,19 +1,24 @@
 import { NextResponse } from "next/server";
 import { guard } from "@/lib/teacherApi";
 import { formatDate } from "@/lib/attempt";
+import { getBackend } from "@/lib/backend";
 import { LOGIN_RE, MAIN_SCHOOL, SCHOOL_ID_RE, hashPassword, listSchools, saveSchools, toPublicSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
 
 const err = (error: string, status = 400) => NextResponse.json({ error }, { status });
 const PW_MIN = 8;
+/** Vercel-де Google байланысысыз мектептер тізімі уақытша жадта ғана тұрады және сервер даналары арасында ортақ емес */
+const NO_STORAGE =
+  "Google кестесі қосылмаған: мектептер тізімі мен нәтижелер сақталмайды (сервердің уақытша жадында тұрады да, жоғалады). Алдымен Vercel-де APPS_SCRIPT_URL және APPS_SCRIPT_SECRET мәндерін дұрыстаңыз.";
+const noStorage = () => getBackend().kind === "local" && Boolean(process.env.VERCEL);
 
 /** Мектептер тізімі (тек бас әкімші) */
 export async function GET(req: Request) {
   const g = await guard(req, false, true);
   if (g instanceof NextResponse) return g;
   try {
-    return NextResponse.json({ schools: (await listSchools(true)).map(toPublicSchool) });
+    return NextResponse.json({ schools: (await listSchools(true)).map(toPublicSchool), warning: noStorage() ? NO_STORAGE : undefined });
   } catch (e) {
     return err(`Мектептер тізімін оқу мүмкін болмады: ${(e as Error).message}`, 502);
   }
@@ -23,6 +28,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const g = await guard(req, true, true);
   if (g instanceof NextResponse) return g;
+  if (noStorage()) return err(NO_STORAGE, 503);
   const b = await req.json().catch(() => ({}));
   const id = String(b.id ?? "").trim().toLowerCase();
   const name = String(b.name ?? "").trim().slice(0, 120);
