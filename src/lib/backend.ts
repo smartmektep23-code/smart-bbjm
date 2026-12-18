@@ -13,7 +13,16 @@ export interface TabBackend {
   /** dedup берілсе, сол бағанда key бар болса жазбайды */
   append(tab: string, headers: string[], row: string[], dedup?: { col: number; key: string }): Promise<"ok" | "duplicate">;
   overwrite(tab: string, rows: string[][]): Promise<void>;
+  /** Кілт–мән қоймасы (оқушының аралық жауаптары): кілт бойынша бір жазба, null — жоқ */
+  kvGet(key: string): Promise<string | null>;
+  /** value = null — жазбаны өшіру */
+  kvPut(key: string, value: string | null): Promise<void>;
 }
+
+/** Аралық жауаптар сақталатын парақ (Google кестесінде) */
+export const KV_TAB = "Аралық жауаптар";
+/** Apps Script коды ескі (kvGet/kvPut әрекеттері жоқ) — Code.gs жаңарту керек */
+export class KvUnsupportedError extends Error {}
 
 // ---------- процесс ішіндегі құлып (бір сервер данасы ішінде қатар жазуды реттейді) ----------
 const locks = new Map<string, Promise<unknown>>();
@@ -148,6 +157,38 @@ class SheetsApiBackend implements TabBackend {
       return "ok" as const;
     });
   }
+  private async kvRows() {
+    await this.ensureTab(KV_TAB);
+    const data = await this.call(`${this.base()}/values/${this.range(KV_TAB, "A:A")}`);
+    return ((data.values as unknown[][]) || []).map((r) => toStr(r[0]));
+  }
+  async kvGet(key: string) {
+    const keys = await this.kvRows();
+    const i = keys.indexOf(key);
+    if (i < 0) return null;
+    const data = await this.call(`${this.base()}/values/${this.range(KV_TAB, `C${i + 1}`)}`);
+    const v = toStr((data.values as unknown[][])?.[0]?.[0]);
+    return v || null;
+  }
+  async kvPut(key: string, value: string | null) {
+    return withLock(`sheets:${KV_TAB}`, async () => {
+      const keys = await this.kvRows();
+      const i = keys.indexOf(key);
+      const row = [key, new Date().toISOString(), value ?? ""];
+      if (i >= 0) {
+        await this.call(`${this.base()}/values/${this.range(KV_TAB, `A${i + 1}:C${i + 1}`)}?valueInputOption=RAW`, {
+          method: "PUT",
+          body: JSON.stringify({ values: [row] }),
+        });
+      } else if (value !== null) {
+        await this.call(
+          `${this.base()}/values/${this.range(KV_TAB, "A1")}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+          { method: "POST", body: JSON.stringify({ values: [row] }) },
+          false,
+        );
+      }
+    });
+  }
   async overwrite(tab: string, rows: string[][]) {
     return withLock(`sheets:${tab}`, async () => {
       await this.ensureTab(tab);
@@ -209,6 +250,27 @@ class AppsScriptBackend implements TabBackend {
   }
   async overwrite(tab: string, rows: string[][]) {
     await this.call({ action: "overwrite", tab, rows });
+  }
+  /** Ескі Code.gs-те kv әрекеттері жоқ: «unknown action» келсе, біраз уақыт қайта сұрамаймыз */
+  private kvOffUntil = 0;
+  private async kvCall(payload: Record<string, unknown>) {
+    if (Date.now() < this.kvOffUntil) throw new KvUnsupportedError("Code.gs ескі: аралық сақтау қолжетімсіз");
+    try {
+      return await this.call({ ...payload, tab: KV_TAB });
+    } catch (e) {
+      if (/unknown action/i.test((e as Error).message)) {
+        this.kvOffUntil = Date.now() + 5 * 60_000;
+        throw new KvUnsupportedError("Code.gs ескі нұсқа: «Аралық жауаптар» үшін Code.gs-ті жаңартып, қайта жариялаңыз");
+      }
+      throw e;
+    }
+  }
+  async kvGet(key: string) {
+    const d = await this.kvCall({ action: "kvGet", key });
+    return typeof d.value === "string" && d.value ? d.value : null;
+  }
+  async kvPut(key: string, value: string | null) {
+    await this.kvCall({ action: "kvPut", key, value: value ?? "" });
   }
 }
 
@@ -272,6 +334,14 @@ class RedisBackend implements TabBackend {
     cmds.push(["SET", `${k}:init`, "1"]);
     await this.pipeline(cmds);
   }
+  async kvGet(key: string) {
+    const [v] = await this.pipeline([["GET", `sbjm:kv:${key}`]]);
+    return typeof v === "string" && v ? v : null;
+  }
+  async kvPut(key: string, value: string | null) {
+    // Аралық жауаптар 2 тәулік сақталады
+    await this.pipeline([value === null ? ["DEL", `sbjm:kv:${key}`] : ["SET", `sbjm:kv:${key}`, value, "EX", 2 * 86400]]);
+  }
 }
 
 // ====================== Жергілікті JSON файлдар (тек әзірлеу) ======================
@@ -306,6 +376,21 @@ class LocalBackend implements TabBackend {
   }
   async overwrite(tab: string, rows: string[][]) {
     return withLock(`local:${tab}`, () => this.write(tab, rows));
+  }
+  private kvFile(key: string) {
+    return path.join(this.dir, `kv-${Buffer.from(key).toString("hex")}.json`);
+  }
+  async kvGet(key: string) {
+    try {
+      return (await fs.readFile(this.kvFile(key), "utf8")) || null;
+    } catch {
+      return null;
+    }
+  }
+  async kvPut(key: string, value: string | null) {
+    await fs.mkdir(this.dir, { recursive: true });
+    if (value === null) await fs.rm(this.kvFile(key), { force: true });
+    else await fs.writeFile(this.kvFile(key), value, "utf8");
   }
 }
 

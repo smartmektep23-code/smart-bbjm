@@ -2,13 +2,13 @@ import { NextResponse } from "next/server";
 import { safeRoute } from "@/lib/http";
 import { randomUUID } from "crypto";
 import { getRoster, getSettings, listResults } from "@/lib/store";
-import { getBank, passagesFor, pickQuestions, toPublic } from "@/lib/bank";
+import { getBank, pickQuestions } from "@/lib/bank";
 import { signAttempt } from "@/lib/attempt";
-import { viewQuestion } from "@/lib/shuffle";
+import { clientState, findProgress, progressKey } from "@/lib/progress";
 import { CODE_RE, NAME_RE, deriveStudentId, normalizeName } from "@/lib/student";
-import { MODES, MODES_RU, asLang, gradeOfClass, publishKey, storedClassName, type Mode } from "@/lib/types";
+import { MODES, asLang, gradeOfClass, publishKey, storedClassName, type Mode } from "@/lib/types";
 import { BREAK_SECONDS, VARIANT_COUNT, planBlocks, sectionOf } from "@/lib/sections";
-import { displayTitle, storedTitle } from "@/lib/titles";
+import { storedTitle } from "@/lib/titles";
 import { resolveSchool } from "@/lib/schools";
 
 export const dynamic = "force-dynamic";
@@ -67,6 +67,13 @@ export const POST = safeRoute(async (req: Request) => {
     studentId = deriveStudentId(name, className, code);
   }
 
+  // Осы оқушының осы тест бойынша аяқталмаған әрекеті серверде сақталған болса (компьютер өшіп қалды, басқа
+  // компьютерге ауысты) — жаңасын бастамай, сол әрекетті соңғы сақталған жауаптарымен қайтарамыз
+  const resumeFrom = await findProgress(progressKey({ s: school.id, sid: studentId, g: grade, v: variant, m: mode, sc: scope, l: lang }), studentId);
+  if (resumeFrom) {
+    return NextResponse.json({ ...clientState(resumeFrom.att, resumeFrom.token, bank), resumed: true, serverNow: Date.now(), progress: resumeFrom.data });
+  }
+
   // Кестеге жазылатын атау әрқашан қазақша (мұғалім панелі үшін), оқушыға — өз тілінде
   const stored = storedTitle(grade, variant, lang);
   const modeName = MODES.find((m) => m.id === mode)!.name;
@@ -100,25 +107,13 @@ export const POST = safeRoute(async (req: Request) => {
   const breaksSec = Math.max(0, blocks.length - 1) * BREAK_SECONDS;
   const deadline = startedAt + (mode === "practice" ? 4 * 3600 : durationSec + breaksSec) * 1000;
   const attemptId = randomUUID();
-  const token = await signAttempt({
+  const payload = {
     aid: attemptId, sid: studentId, n: name, c: className, g: grade, v: variant, m: mode, sc: scope,
     q: questions.map((q) => q.id), st: startedAt, dl: deadline, l: lang, s: school.id,
     ...(official ? { sh: 1 as const } : {}),
     ...(blocks.length ? { bl: blocks.map((b) => ({ id: b.id, s: b.sections, t: b.seconds })) } : {}),
-  });
-  const sec = (id: string) => {
-    const s = sectionOf(grade, id)!;
-    return lang === "ru" ? s.nameRu : s.name;
   };
-
-  return NextResponse.json({
-    token, attemptId, studentId, name, className, grade, variant, mode, lang,
-    modeName: T(modeName, MODES_RU[mode].name), scope,
-    scopeName: scope === "all" ? T("Толық тест", "Полный тест") : sec(scope),
-    testTitle: displayTitle(grade, variant, lang), startedAt, deadline, durationSec,
-    sections: sectionIds.map((id) => ({ id, name: sec(id) })),
-    blocks, breakSec: BREAK_SECONDS,
-    passages: passagesFor(questions),
-    questions: questions.map((q) => toPublic(official ? viewQuestion(q, attemptId) : q)),
-  });
+  const token = await signAttempt(payload);
+  const state = clientState(payload, token, bank);
+  return NextResponse.json(state);
 });

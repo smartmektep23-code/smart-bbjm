@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { saveAttempt, selectAttempt, unfinishedAttempts, type AttemptState } from "@/lib/client";
+import { restoreProgress, saveAttempt, selectAttempt, unfinishedAttempts, type AttemptState, type ServerProgress } from "@/lib/client";
 import { fetchJson } from "@/lib/fetchJson";
 import { classesOf, type Mode } from "@/lib/types";
 import { useLang } from "@/components/LangProvider";
@@ -117,10 +117,18 @@ export default function StartPage() {
     }
     setBusy(true);
     try {
-      const { ok, data } = await fetchJson<{ startedAt: number }>("/api/test/start", {
+      const { ok, data } = await fetchJson<{ startedAt: number; resumed?: boolean; serverNow?: number; progress?: ServerProgress }>("/api/test/start", {
         json: { name: n, className, code: code.trim(), variant, scope, mode, lang, school },
       });
       if (!ok) throw new Error(data.error || t("Қате", "Ошибка"));
+      // Аяқталмаған тест серверде сақталған (компьютер өшіп қалды немесе басқа компьютер): тоқтаған жерінен жалғасады.
+      if (data.resumed) {
+        const { progress, resumed: _r, serverNow: _n, ...rest } = data;
+        void _r;
+        void _n;
+        restoreProgress({ ...(rest as unknown as AttemptState), clockOffset: (data.serverNow ?? Date.now()) - Date.now(), code: code.trim().toUpperCase(), school: school ?? "" }, progress);
+        return router.push("/test");
+      }
       // Құрылғы сағаты қате болса да таймер сервер уақытымен жүруі үшін айырмашылықты сақтаймыз
       // Тест құрылғыда сақталады: оқушы беттен шығып кетсе де, сол сілтеме арқылы оралып жалғастырады
       saveAttempt({ ...(data as unknown as AttemptState), clockOffset: data.startedAt - Date.now(), code: code.trim().toUpperCase(), school: school ?? "" });
