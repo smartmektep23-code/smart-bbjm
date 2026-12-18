@@ -61,7 +61,8 @@
       "points": 1,
       "passageId": "G4-V07-RU-P-A",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q003",
@@ -84,7 +85,8 @@
       "points": 1,
       "passageId": "G4-V07-RU-P-A",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q004",
@@ -176,7 +178,8 @@
       "points": 1,
       "passageId": "G4-V07-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q008",
@@ -223,7 +226,8 @@
       "points": 1,
       "passageId": "G4-V07-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q010",
@@ -246,7 +250,8 @@
       "points": 1,
       "passageId": "G4-V07-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q011",
@@ -587,7 +592,8 @@
       "explanation": "Это взаимовыгодная связь: пчела получает пищу, а растение опыляется и даёт плоды и семена.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q026",
@@ -697,7 +703,8 @@
       "explanation": "При нагревании солнцем вода испаряется, пар охлаждается и образует облака, из облаков выпадают осадки, вода собирается в реках и почве и снова испаряется.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-RU-Q031",

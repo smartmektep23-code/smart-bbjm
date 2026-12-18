@@ -1,5 +1,6 @@
 "use client";
 import RichText from "@/components/RichText";
+import QuestionImage from "@/components/QuestionImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -338,6 +339,7 @@ export default function TestPage() {
               <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">{q.topic}</span>
             </div>
             <RichText className="mt-4 text-lg font-semibold leading-snug" text={q.question} />
+            <QuestionImage src={q.image} alt={q.imageAlt} />
             <div className="mt-5 grid gap-3">
               {q.options.map((o, i) => {
                 const sel = answers[q.id] === i;

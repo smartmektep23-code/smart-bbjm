@@ -23,6 +23,21 @@ export function evalCalc(expr: string): number | null {
 }
 
 /** Жауап нұсқасындағы бірінші санды алу: "1 250 тг" → 1250, "12,5 м" → 12.5, "3/4" → 0.75 */
+/** Сурет мекенжайы: public/img ішіндегі файл немесе мұғалім жүктеген сығылған сурет (Google кестесінің ұяшығына сыюы керек) */
+export const MAX_IMAGE_DATA = 40_000;
+export function imageError(src: string): string | null {
+  if (/^\/img\/[\w\-./]+\.(svg|png|jpe?g|webp)$/i.test(src) && !src.includes("..")) return null;
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) {
+    return src.length <= MAX_IMAGE_DATA ? null : `Сурет тым үлкен (${Math.round(src.length / 1000)} мың таңба, шегі ${MAX_IMAGE_DATA / 1000} мың).`;
+  }
+  return "Сурет мекенжайы қате: /img/... файлы немесе PNG/JPEG/WebP сурет болуы керек.";
+}
+
+/** Барлық нұсқасы сан болса (өсу ретімен тұрады), реті өзгертілмейді */
+export function numericOptions(options: string[]): boolean {
+  return options.every((o) => optionNumber(o) !== null) && options.every((o) => /^[\s\d.,:\/−+-]*[^\d]{0,12}$/.test(o));
+}
+
 export function optionNumber(opt: string): number | null {
   if (/[√π]/.test(opt)) return null;
   const t = opt.replace(/(\d)[\s ](?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2").replace(/−/g, "-");
@@ -70,6 +85,11 @@ export function validateQuestion(q: Question, passages?: Map<string, Passage>): 
   if (!(q.points > 0)) err("Ұпай оң сан болуы керек.");
   if (q.source === "official" && !q.sourceRef) err("Ресми/жинақ тапсырмасының дереккөзі көрсетілмеген.");
   if (q.passageId && passages && !passages.has(q.passageId)) err(`Мәтін/контекст табылмады: ${q.passageId}`);
+  if (q.image !== undefined) {
+    const e = imageError(q.image);
+    if (e) err(e);
+    else if (!q.imageAlt?.trim()) warn("Суреттің қысқа сипаттамасы (alt) жоқ.");
+  }
 
   const mixed = /[а-яёәғқңөұүһі][a-z]|[a-z][а-яёәғқңөұүһі]/i;
   if ([q.question, ...(q.options || []), q.explanation].some((t) => mixed.test(String(t || "")))) {

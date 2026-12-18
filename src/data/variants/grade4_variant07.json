@@ -58,7 +58,8 @@
       "explanation": "Мәтінде: «Бауыржан мәреге жетінші болып келді».",
       "points": 1,
       "passageId": "G4-V07-P-A",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-Q003",
@@ -168,7 +169,8 @@
       "explanation": "Кестеде ең кіші жыл – 1926, Ақсу-Жабағылы. Мәтінде де ол «ең алғашқы қорық» делінген.",
       "points": 1,
       "passageId": "G4-V07-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-Q008",
@@ -213,7 +215,8 @@
       "explanation": "Кестеде Қорғалжын – «қызғылт қоқиқаз (фламинго)».",
       "points": 1,
       "passageId": "G4-V07-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-Q010",
@@ -666,7 +669,8 @@
       "correctAnswer": 1,
       "explanation": "Күн жылытқанда су буланады, бу салқындап бұлт түзеді, бұлттан жауын жауады, су өзендер мен топыраққа жиналып, қайтадан буланады.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V07-Q031",

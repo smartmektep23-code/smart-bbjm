@@ -101,6 +101,7 @@ export const POST = safeRoute(async (req: Request) => {
     review.push({
       id: q.id, index: index + 1, section: q.section, topic: q.topic, question: q.question, options: q.options,
       chosen, correctAnswer: q.correctAnswer, correct: ok, explanation: q.explanation,
+      ...(q.image ? { image: q.image, imageAlt: q.imageAlt || "" } : {}),
     });
   });
 

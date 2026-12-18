@@ -102,7 +102,8 @@
       "explanation": "Мәтіндегі ретпен: ит үрді, Нұрдәулет оянды, әкесін оятты, әкесі қоңырау шалды, ал таңертең құтқарушылар келді.",
       "points": 1,
       "passageId": "G4-V09-P-A",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-Q005",
@@ -146,7 +147,8 @@
       "explanation": "Мәтінде: «Марстың беті қызғылт түсті болғандықтан, оны \"Қызыл ғаламшар\" дейді».",
       "points": 1,
       "passageId": "G4-V09-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-Q007",
@@ -168,7 +170,8 @@
       "explanation": "Ең кіші диаметр – 4 880 км, Меркурий.",
       "points": 1,
       "passageId": "G4-V09-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-Q008",
@@ -213,7 +216,8 @@
       "explanation": "Мәтін бойынша жер тобындағы ғаламшарлар – Меркурий, Шолпан, Жер және Марс. Юпитер бұл тізімде жоқ.",
       "points": 1,
       "passageId": "G4-V09-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-Q010",

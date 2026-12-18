@@ -515,7 +515,8 @@
       "explanation": "180° = π рад, поэтому 90° = π/2 рад.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-RU-Q020",
@@ -933,7 +934,8 @@
       "points": 1,
       "passageId": "G9-V06-RU-P-CH1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-RU-Q038",
@@ -1003,7 +1005,8 @@
       "points": 1,
       "passageId": "G9-V06-RU-P-CH1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-RU-Q041",
@@ -1119,7 +1122,8 @@
       "points": 1,
       "passageId": "G9-V06-RU-P-BI1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-RU-Q046",
@@ -1306,7 +1310,8 @@
       "points": 1,
       "passageId": "G9-V06-RU-P-GE1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-RU-Q054",

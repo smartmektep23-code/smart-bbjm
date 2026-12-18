@@ -78,7 +78,11 @@ export const POST = safeRoute(async (req: Request) => {
     passageId: body.passageId || existing?.passageId || undefined,
     disabled: Boolean(body.disabled),
     ...(lang === "ru" ? { lang } : {}),
+    // Сурет: бос жол — суретті алып тастау
+    image: body.image === undefined ? existing?.image : String(body.image || "").trim() || undefined,
+    imageAlt: body.imageAlt === undefined ? existing?.imageAlt : String(body.imageAlt || "").trim().slice(0, 300) || undefined,
   };
+  if (!q.image) delete q.imageAlt;
   const errors = validateQuestion(q, new Map(allPassages().map((p) => [p.id, p]))).filter((i) => i.level === "error");
   if (errors.length && !q.disabled) return NextResponse.json({ error: errors.map((e) => e.message).join(" ") }, { status: 400 });
   const custom = (await getCustomQuestions(school)).filter((x) => x.id !== q.id);

@@ -478,7 +478,8 @@
       "correctAnswer": 0,
       "explanation": "Тікбұрышты үшбұрышта 30° бұрышқа қарсы жатқан катет гипотенузаның жартысына тең, сондықтан sin 30° = 1/2.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V07-Q019",
@@ -1238,7 +1239,8 @@
       "explanation": "Кестеде Ертіс Обқа, ал Об Қара теңізге (Солтүстік Мұзды мұхит) құяды.",
       "points": 1,
       "passageId": "G9-V07-P-GE1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V07-Q053",

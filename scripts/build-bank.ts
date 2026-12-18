@@ -17,6 +17,8 @@
  *   > түсіндірме
  *   = 250+175           ← (міндетті емес) математикалық тексеру өрнегі
  *   ! source: official | дереккөзі   ← (міндетті емес)
+ *   @img /img/g9/v01-q12.svg | сурет сипаттамасы   ← (міндетті емес) сурет/сызба, файл public/img ішінде
+ *   ~fixed              ← (міндетті емес) нұсқалардың реті өзгермейді (тестте де араластырылмайды)
  *
  * Орыс сыныптарына арналған нұсқалар: content/gradeX/ru/vNN.txt (сол пішім, тек орысша).
  * Әр тілдің оқу сауаттылығы бөлімі өз файлында жазылады (9-сынып: 15 сұрақ, A–E нұсқалары).
@@ -25,7 +27,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { sectionOf, VARIANT_TITLES } from "../src/lib/sections";
 import type { Difficulty, Grade, Lang, Passage, Question, VariantFile } from "../src/lib/types";
-import { optionNumber } from "../src/lib/validate";
+import { numericOptions, optionNumber } from "../src/lib/validate";
 
 /**
  * Дұрыс жауаптың орны (A–D) біркелкі таралуы үшін нұсқалар детерминделген түрде араластырылады.
@@ -35,7 +37,7 @@ import { optionNumber } from "../src/lib/validate";
 function arrange(id: string, options: string[], correct: number): { options: string[]; correct: number } {
   const tagged = options.map((o, i) => ({ o, ok: i === correct }));
   const nums = options.map(optionNumber);
-  const allNumeric = nums.every((n) => n !== null) && options.every((o) => /^[\s\d.,:\/−+-]*[^\d]{0,12}$/.test(o));
+  const allNumeric = numericOptions(options);
   if (allNumeric) {
     const sorted = tagged.map((t, i) => ({ ...t, n: nums[i]! })).sort((a, b) => a.n - b.n);
     return { options: sorted.map((t) => t.o), correct: sorted.findIndex((t) => t.ok) };
@@ -99,6 +101,8 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
       let source: Question["source"] = "authored";
       let sourceRef: string | undefined;
       let fixed = false;
+      let image: string | undefined;
+      let imageAlt = "";
       while (i < lines.length && !lines[i].startsWith("@q") && !lines[i].startsWith("@passage")) {
         const l = lines[i];
         const opt = /^([A-E])\)\s*(.*)$/.exec(l);
@@ -107,6 +111,7 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
         else if (l.startsWith(">")) explanation += (explanation ? " " : "") + l.slice(1).trim();
         else if (l.startsWith("=")) calc = l.slice(1).trim();
         else if (l.trim() === "~fixed") fixed = true;
+        else if (l.startsWith("@img")) [image, imageAlt = ""] = l.slice(4).split("|").map((s) => s.trim());
         else if (l.startsWith("//")) { /* түсініктеме */ }
         else if (l.startsWith("! source:")) {
           const [s, ref] = l.slice(9).split("|").map((x) => x.trim());
@@ -127,6 +132,8 @@ function parse(grade: Grade, variant: number, src: string, file: string, lang: L
         ...(pcode ? { passageId: `${pfx}-P-${pcode}` } : {}),
         source, ...(sourceRef ? { sourceRef } : {}), ...(calc ? { calc } : {}),
         ...(lang === "ru" ? { lang } : {}),
+        ...(image ? { image, imageAlt } : {}),
+        ...(fixed ? { fixedOrder: true } : {}),
       });
       continue;
     }

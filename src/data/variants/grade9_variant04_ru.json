@@ -1214,7 +1214,8 @@
       "points": 1,
       "passageId": "G9-V04-RU-P-BI2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V04-RU-Q050",

@@ -901,7 +901,8 @@
       "explanation": "Карбонаттар қышқылмен әрекеттесіп, көмірқышқыл газын бөледі. Газ көпіршіктері тек 2-пробиркада байқалды.",
       "points": 1,
       "passageId": "G9-V05-P-CH1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-Q038",
@@ -1167,7 +1168,8 @@
       "explanation": "Ер адамда бір X және бір Y хромосома болады, ал әйелде – екі X.",
       "points": 1,
       "passageId": "G9-V05-P-BI2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-Q050",
@@ -1234,7 +1236,8 @@
       "explanation": "Мәтінде зоналар солтүстіктен оңтүстікке қарай берілген: орманды дала – бірінші.",
       "points": 1,
       "passageId": "G9-V05-P-GE1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-Q053",
@@ -1300,7 +1303,8 @@
       "explanation": "Биіктеген сайын температура төмендейді, сондықтан белдеулер жазықтағы зоналарға ұқсас ауысады: етекте дала, жоғарыда орман, альпі шалғыны, шыңда мұздықтар.",
       "points": 1,
       "passageId": "G9-V05-P-GE1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-Q056",

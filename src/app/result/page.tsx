@@ -1,5 +1,6 @@
 "use client";
 import RichText from "@/components/RichText";
+import QuestionImage from "@/components/QuestionImage";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RESULT_KEY, fmtTime, load } from "@/lib/client";
@@ -104,6 +105,7 @@ export default function ResultPage() {
             <div key={x.id} className={`rounded-xl border p-4 ${x.correct ? "border-emerald-200 dark:border-emerald-500/30" : "border-rose-200 dark:border-rose-500/30"}`}>
               <div className="text-xs text-slate-500">{t(`${x.index}-сұрақ`, `Вопрос ${x.index}`)} · {x.topic}</div>
               <RichText className="mt-1 font-medium" text={x.question} />
+              <QuestionImage src={x.image} alt={x.imageAlt} />
               <div className="mt-2 grid gap-1 text-sm">
                 {x.options.map((o, i) => (
                   <div key={i} className={`rounded-lg px-2 py-1 ${i === x.correctAnswer ? "bg-emerald-50 font-semibold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" : i === x.chosen ? "bg-rose-50 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300" : ""}`}>

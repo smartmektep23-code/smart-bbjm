@@ -501,7 +501,8 @@
       "correctAnswer": 2,
       "explanation": "180° = π рад, сондықтан 90° = π/2 рад.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-Q020",
@@ -901,7 +902,8 @@
       "explanation": "Озон молекуласы үш оттек атомынан тұрады: O₃. O₂ – кәдімгі оттек.",
       "points": 1,
       "passageId": "G9-V06-P-CH1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-Q038",
@@ -968,7 +970,8 @@
       "explanation": "1 моль O₃-те 6,02 · 10²³ молекула, әр молекулада 3 атом: 3 · 6,02 · 10²³ = 1,806 · 10²⁴ атом.",
       "points": 1,
       "passageId": "G9-V06-P-CH1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-Q041",
@@ -1079,7 +1082,8 @@
       "explanation": "Кестеде ең үлкен сан – 120, жуылмаған қол.",
       "points": 1,
       "passageId": "G9-V06-P-BI1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-Q046",
@@ -1258,7 +1262,8 @@
       "explanation": "Оңтүстік-шығыстағы жас таулар (Тянь-Шань) аймағы ең сейсмикалық белсенді.",
       "points": 1,
       "passageId": "G9-V06-P-GE1",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V06-Q054",

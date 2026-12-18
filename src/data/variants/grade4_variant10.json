@@ -212,7 +212,8 @@
       "explanation": "Мәтінде Елтаңбада шаңырақ бейнеленгені айтылады, ал кестеде оның қызметі көрсетілген.",
       "points": 1,
       "passageId": "G4-V10-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V10-Q010",

@@ -1398,7 +1398,8 @@
       "points": 1,
       "passageId": "G9-V10-RU-P-GE2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V10-RU-Q058",

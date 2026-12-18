@@ -169,7 +169,8 @@
       "explanation": "Кестеде шырша – «жасыл (қылқанын түсірмейді)».",
       "points": 1,
       "passageId": "G4-V06-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-Q008",
@@ -561,7 +562,8 @@
       "correctAnswer": 1,
       "explanation": "Тұқымнан өскін шығады, ол ересек өсімдікке айналып гүлдейді, гүлден жеміс пен жаңа тұқым пайда болады.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-Q026",
@@ -582,7 +584,8 @@
       "correctAnswer": 2,
       "explanation": "Бақа суға уылдырық шашады, уылдырықтан итшабақ шығады, ол біртіндеп құйрығын жоғалтып, бақаға айналады.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-Q027",

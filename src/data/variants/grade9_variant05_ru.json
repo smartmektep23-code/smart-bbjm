@@ -933,7 +933,8 @@
       "points": 1,
       "passageId": "G9-V05-RU-P-CH1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-RU-Q038",
@@ -1211,7 +1212,8 @@
       "points": 1,
       "passageId": "G9-V05-RU-P-BI2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-RU-Q050",
@@ -1281,7 +1283,8 @@
       "points": 1,
       "passageId": "G9-V05-RU-P-GE1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-RU-Q053",
@@ -1350,7 +1353,8 @@
       "points": 1,
       "passageId": "G9-V05-RU-P-GE1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V05-RU-Q056",

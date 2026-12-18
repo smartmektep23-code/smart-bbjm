@@ -125,7 +125,10 @@ function drawBalanced(pool: Question[], count: number): Question[] {
 }
 
 export function toPublic(q: Question): PublicQuestion {
-  return { id: q.id, section: q.section, topic: q.topic, question: q.question, options: q.options, points: q.points ?? 1, passageId: q.passageId };
+  return {
+    id: q.id, section: q.section, topic: q.topic, question: q.question, options: q.options, points: q.points ?? 1, passageId: q.passageId,
+    ...(q.image ? { image: q.image, imageAlt: q.imageAlt || "" } : {}),
+  };
 }
 
 export function passagesFor(questions: Question[]): Passage[] {
