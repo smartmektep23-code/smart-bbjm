@@ -415,7 +415,8 @@
       "explanation": "Би малдан гөрі бауырлардың бірлігі маңызды екенін айтады. «Ырыс алды – ынтымақ» – береке бірліктен басталады деген ой. «Ағайынның аты озғанша...» мақалы, керісінше, ағайын арасындағы қызғаныш туралы.",
       "points": 1,
       "passageId": "G9-V04-P-R3",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V04-Q016",
@@ -1170,7 +1171,8 @@
       "explanation": "Кестеде: D дәрумені жетіспегенде – рахит.",
       "points": 1,
       "passageId": "G9-V04-P-BI2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V04-Q050",

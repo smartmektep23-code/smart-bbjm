@@ -80,7 +80,8 @@
       "explanation": "Мұғалім: алдымен шұңқыр қазу, сосын көшетті тік қойып, тамырын көму, «соңында міндетті түрде мол су құю».",
       "points": 1,
       "passageId": "G4-V08-P-A",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-Q004",
@@ -147,7 +148,8 @@
       "explanation": "Кестеде жексенбі – «демалыс».",
       "points": 1,
       "passageId": "G4-V08-P-B",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-Q007",
@@ -455,7 +457,8 @@
       "correctAnswer": 1,
       "explanation": "1-дүкен: 2 · 400 + 200 = 1 000 тг. 2-дүкен: 2 · 350 + 250 = 950 тг. 2-дүкенде 50 тг-ге арзан.",
       "points": 1,
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-Q021",

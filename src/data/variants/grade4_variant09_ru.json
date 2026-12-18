@@ -107,7 +107,8 @@
       "points": 1,
       "passageId": "G4-V09-RU-P-A",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q005",
@@ -130,7 +131,8 @@
       "points": 1,
       "passageId": "G4-V09-RU-P-A",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q006",
@@ -153,7 +155,8 @@
       "points": 1,
       "passageId": "G4-V09-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q007",
@@ -176,7 +179,8 @@
       "points": 1,
       "passageId": "G4-V09-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q008",
@@ -223,7 +227,8 @@
       "points": 1,
       "passageId": "G4-V09-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q010",
@@ -542,7 +547,8 @@
       "explanation": "Белый цвет – защитная окраска: среди снега и льда белого медведя не видно, и он может подкрасться к добыче.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q024",
@@ -696,7 +702,8 @@
       "explanation": "Разноимённые полюса магнита притягиваются, а одноимённые (одинаковые) – отталкиваются.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V09-RU-Q031",

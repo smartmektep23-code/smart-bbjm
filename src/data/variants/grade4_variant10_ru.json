@@ -222,7 +222,8 @@
       "points": 1,
       "passageId": "G4-V10-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V10-RU-Q010",

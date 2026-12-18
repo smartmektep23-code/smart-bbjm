@@ -75,6 +75,11 @@ export interface Question {
   custom?: boolean;
   /** Тест тілі (жоқ болса — kk) */
   lang?: Lang;
+  /** Сурет/сызба: /img/... (авторлық банк) немесе data:image/... (мұғалім жүктеген, сығылған) */
+  image?: string;
+  imageAlt?: string;
+  /** Жауап нұсқаларының реті өзгермейді (бақылау/қорытындыда да араластырылмайды) */
+  fixedOrder?: boolean;
 }
 
 export interface VariantFile {
@@ -95,6 +100,8 @@ export interface PublicQuestion {
   options: string[];
   points: number;
   passageId?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface SectionSettings {
@@ -148,6 +155,8 @@ export interface ReviewItem {
   correctAnswer: number | null;
   correct: boolean;
   explanation: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface TestResult {

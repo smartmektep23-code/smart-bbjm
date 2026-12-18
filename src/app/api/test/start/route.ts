@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { getRoster, getSettings, listResults } from "@/lib/store";
 import { getBank, passagesFor, pickQuestions, toPublic } from "@/lib/bank";
 import { signAttempt } from "@/lib/attempt";
+import { viewQuestion } from "@/lib/shuffle";
 import { CODE_RE, NAME_RE, deriveStudentId, normalizeName } from "@/lib/student";
 import { MODES, MODES_RU, asLang, gradeOfClass, publishKey, storedClassName, type Mode } from "@/lib/types";
 import { BREAK_SECONDS, VARIANT_COUNT, planBlocks, sectionOf } from "@/lib/sections";
@@ -102,6 +103,7 @@ export const POST = safeRoute(async (req: Request) => {
   const token = await signAttempt({
     aid: attemptId, sid: studentId, n: name, c: className, g: grade, v: variant, m: mode, sc: scope,
     q: questions.map((q) => q.id), st: startedAt, dl: deadline, l: lang, s: school.id,
+    ...(official ? { sh: 1 as const } : {}),
     ...(blocks.length ? { bl: blocks.map((b) => ({ id: b.id, s: b.sections, t: b.seconds })) } : {}),
   });
   const sec = (id: string) => {
@@ -117,6 +119,6 @@ export const POST = safeRoute(async (req: Request) => {
     sections: sectionIds.map((id) => ({ id, name: sec(id) })),
     blocks, breakSec: BREAK_SECONDS,
     passages: passagesFor(questions),
-    questions: questions.map(toPublic),
+    questions: questions.map((q) => toPublic(official ? viewQuestion(q, attemptId) : q)),
   });
 });

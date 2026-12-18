@@ -1,6 +1,7 @@
 "use client";
 import { fetchJson } from "@/lib/fetchJson";
 import RichText from "@/components/RichText";
+import QuestionImage from "@/components/QuestionImage";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LETTERS, publishKey, type Lang, type Passage, type Question } from "@/lib/types";
 import { SECTIONS, VARIANT_TITLES } from "@/lib/sections";
@@ -132,6 +133,7 @@ export default function QuestionsPage() {
                   {q.calc && <span className="chip bg-emerald-100 text-emerald-700" title={q.calc}>бағдарламалық тексерілген</span>}
                 </div>
                 <RichText className="mt-2 font-medium" text={q.question} />
+                <QuestionImage src={q.image} alt={q.imageAlt} />
                 <div className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
                   {q.options.map((o, i) => (
                     <div key={i} className={`rounded-lg px-2 py-1 ${showAnswers && i === q.correctAnswer ? "bg-emerald-50 font-semibold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300" : ""}`}>{LETTERS[i]}) {o}</div>
@@ -190,6 +192,7 @@ function Editor({ q, passages, onClose, onSave }: { q: Partial<Q>; passages: Pas
             <input className="input" value={o} onChange={(e) => { const opts = [...f.options!]; opts[i] = e.target.value; set("options", opts); }} />
           </div>
         ))}
+        <ImageField image={f.image} alt={f.imageAlt} onChange={(image, alt) => setF((x) => ({ ...x, image, imageAlt: alt }))} />
         <div><label className="label">Дұрыс жауаптың негіздемесі</label><textarea className="input min-h-20" value={f.explanation || ""} onChange={(e) => set("explanation", e.target.value)} /></div>
         <div className="grid gap-3 sm:grid-cols-3">
           <div><label className="label">Ұпай</label><input type="number" min={1} className="input" value={f.points || 1} onChange={(e) => set("points", Number(e.target.value))} /></div>
@@ -202,6 +205,82 @@ function Editor({ q, passages, onClose, onSave }: { q: Partial<Q>; passages: Pas
         {err && <p className="text-sm text-rose-600">{err}</p>}
         <div className="flex justify-end gap-2"><button type="button" className="btn-ghost" onClick={onClose}>Болдырмау</button><button className="btn-primary" disabled={busy}>{busy ? "Сақталуда…" : "Сақтау"}</button></div>
       </form>
+    </div>
+  );
+}
+
+/** Суретті браузерде кішірейтіп, WebP/JPEG пішімінде сығады: Google кестесінің бір ұяшығына сыюы керек (≈40 мың таңба). */
+async function compressImage(file: File, limit = 38_000): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error("Суретті ашу мүмкін болмады."));
+      i.src = url;
+    });
+    const webp = document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp");
+    for (const width of [900, 760, 640, 520, 420, 340]) {
+      const scale = Math.min(1, width / (img.naturalWidth || width));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round((img.naturalWidth || width) * scale));
+      c.height = Math.max(1, Math.round((img.naturalHeight || width * 0.75) * scale));
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = "#fff"; // мөлдір фон ақ болады
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      for (const quality of [0.85, 0.7, 0.55, 0.4]) {
+        const data = c.toDataURL(webp ? "image/webp" : "image/jpeg", quality);
+        if (data.length <= limit) return data;
+      }
+    }
+    throw new Error("Сурет тым күрделі: кішірек немесе қарапайым сурет таңдаңыз.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function ImageField({ image, alt, onChange }: { image?: string; alt?: string; onChange: (image: string, alt: string) => void }) {
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="rounded-xl border border-dashed border-slate-300 p-3 dark:border-slate-700">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="label mb-0">Сурет / сызба (міндетті емес)</span>
+        <div className="flex gap-2">
+          <label className="btn-ghost cursor-pointer py-1.5">
+            {busy ? "Өңделуде…" : image ? "Ауыстыру" : "Сурет жүктеу"}
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"
+              className="hidden"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (!file) return;
+                setErr("");
+                setBusy(true);
+                try {
+                  onChange(await compressImage(file), alt || "");
+                } catch (x) {
+                  setErr((x as Error).message);
+                } finally {
+                  setBusy(false);
+                }
+              }}
+            />
+          </label>
+          {image && <button type="button" className="btn-ghost py-1.5 text-rose-600" onClick={() => onChange("", "")}>Алып тастау</button>}
+        </div>
+      </div>
+      {image && (
+        <>
+          <QuestionImage src={image} alt={alt} />
+          <input className="input" placeholder="Суреттің қысқа сипаттамасы (мысалы: ABCD тіктөртбұрышы, AB = 6 см)" value={alt || ""} onChange={(e) => onChange(image, e.target.value)} />
+        </>
+      )}
+      {!image && <p className="mt-1 text-xs text-slate-500">Сурет автоматты түрде кішірейтіледі. Сызба, график, карта, фигура суреттерін қосуға болады.</p>}
+      {err && <p className="mt-1 text-sm text-rose-600">{err}</p>}
     </div>
   );
 }

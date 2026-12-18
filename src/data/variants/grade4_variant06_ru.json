@@ -177,7 +177,8 @@
       "points": 1,
       "passageId": "G4-V06-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-RU-Q008",
@@ -587,7 +588,8 @@
       "explanation": "Из семени появляется росток, он превращается во взрослое растение и цветёт, из цветка образуются плод и новые семена.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-RU-Q026",
@@ -609,7 +611,8 @@
       "explanation": "Лягушка откладывает икру в воду, из икры выходит головастик, он постепенно теряет хвост и превращается в лягушку.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V06-RU-Q027",

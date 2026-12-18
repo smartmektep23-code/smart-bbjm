@@ -17,6 +17,15 @@ async function main() {
   const questions = VARIANTS.flatMap((v) => v.questions);
   const passages = VARIANTS.flatMap((v) => v.passages);
   const rep = validateBank(questions, passages);
+  // Авторлық банктегі суреттер public/img ішінде болуы керек
+  for (const q of questions) {
+    if (!q.image?.startsWith("/img/")) continue;
+    try {
+      await fs.access(path.join(__dirname, "..", "public", q.image));
+    } catch {
+      rep.issues.push({ id: q.id, level: "error", message: `Сурет файлы табылмады: public${q.image}` });
+    }
+  }
   const ruCount = questions.filter((q) => q.lang === "ru").length;
   const lines: string[] = [
     "# Сұрақтар базасын тексеру есебі", "",

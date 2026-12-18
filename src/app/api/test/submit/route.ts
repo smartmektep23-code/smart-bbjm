@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { safeRoute } from "@/lib/http";
 import { getBackend } from "@/lib/backend";
-import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration } from "@/lib/attempt";
+import { verifyAttempt, verifyBlockOpen, formatDate, formatDuration, shuffleSeed } from "@/lib/attempt";
+import { viewQuestion } from "@/lib/shuffle";
 import { getBank } from "@/lib/bank";
 import { MAIN_SCHOOL } from "@/lib/schools";
 import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, savedAnswers, verifiedLocks } from "@/lib/blocks";
@@ -69,9 +70,12 @@ export const POST = safeRoute(async (req: Request) => {
   let correct = 0, wrong = 0, unanswered = 0, score = 0, maxScore = 0;
   const wrongIds: string[] = [];
 
+  const seed = shuffleSeed(att);
   att.q.forEach((qid, index) => {
-    const q = bank.get(qid);
-    if (!q) return;
+    const q0 = bank.get(qid);
+    if (!q0) return;
+    // Оқушы көрген ретпен бағаланады (жауаптар да сол ретпен келеді)
+    const q = viewQuestion(q0, seed);
     const pts = q.points ?? 1;
     maxScore += pts;
     const raw = answers[qid];
@@ -97,6 +101,7 @@ export const POST = safeRoute(async (req: Request) => {
     review.push({
       id: q.id, index: index + 1, section: q.section, topic: q.topic, question: q.question, options: q.options,
       chosen, correctAnswer: q.correctAnswer, correct: ok, explanation: q.explanation,
+      ...(q.image ? { image: q.image, imageAlt: q.imageAlt || "" } : {}),
     });
   });
 

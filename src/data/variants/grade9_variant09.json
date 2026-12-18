@@ -989,7 +989,8 @@
       "explanation": "Мәтінде: «Құмның негізгі құрамдас бөлігі – кремний (IV) оксиді SiO₂».",
       "points": 1,
       "passageId": "G9-V09-P-CH2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-Q042",
@@ -1011,7 +1012,8 @@
       "explanation": "Оттек II валентті, екі оттек атомы 4 валенттілік бірлігін береді, демек кремний IV валентті. Атауында да «(IV)» көрсетілген.",
       "points": 1,
       "passageId": "G9-V09-P-CH2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-Q043",
@@ -1189,7 +1191,8 @@
       "explanation": "Импульс рецептордан сезгіш нейрон арқылы орталық жүйке жүйесіне, одан қозғалтқыш нейрон арқылы бұлшықетке барады.",
       "points": 1,
       "passageId": "G9-V09-P-BI2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-Q051",

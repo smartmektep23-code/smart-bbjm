@@ -84,7 +84,8 @@
       "points": 1,
       "passageId": "G4-V08-RU-P-A",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-RU-Q004",
@@ -154,7 +155,8 @@
       "points": 1,
       "passageId": "G4-V08-RU-P-B",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-RU-Q007",
@@ -476,7 +478,8 @@
       "explanation": "Магазин 1: 2 · 400 + 200 = 1 000 тг. Магазин 2: 2 · 350 + 250 = 950 тг. В магазине 2 дешевле на 50 тг.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G4-V08-RU-Q021",

@@ -211,3 +211,11 @@ export async function getRoster(school: string): Promise<RosterEntry[]> {
       .map((r) => ({ code: r[0].trim(), name: r[1].trim(), className: r[2].trim() }));
   });
 }
+
+export const ROSTER_HEADERS = ["Код", "Аты-жөні", "Сыныбы"];
+
+/** Мұғалім панелінен оқушылар тізімін толық қайта жазу */
+export async function saveRoster(school: string, list: RosterEntry[]) {
+  await getBackend().overwrite(schoolTab(TABS.students, school), [ROSTER_HEADERS, ...list.map((r) => [r.code, r.name, r.className])]);
+  rCache.set(school, { at: Date.now(), data: list });
+}

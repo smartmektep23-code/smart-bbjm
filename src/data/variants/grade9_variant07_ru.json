@@ -491,7 +491,8 @@
       "explanation": "В прямоугольном треугольнике катет, лежащий против угла 30°, равен половине гипотенузы, поэтому sin 30° = 1/2.",
       "points": 1,
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V07-RU-Q019",
@@ -1285,7 +1286,8 @@
       "points": 1,
       "passageId": "G9-V07-RU-P-GE1",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V07-RU-Q053",

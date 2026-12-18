@@ -1025,7 +1025,8 @@
       "points": 1,
       "passageId": "G9-V09-RU-P-CH2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-RU-Q042",
@@ -1048,7 +1049,8 @@
       "points": 1,
       "passageId": "G9-V09-RU-P-CH2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-RU-Q043",
@@ -1234,7 +1236,8 @@
       "points": 1,
       "passageId": "G9-V09-RU-P-BI2",
       "source": "authored",
-      "lang": "ru"
+      "lang": "ru",
+      "fixedOrder": true
     },
     {
       "id": "G9-V09-RU-Q051",

@@ -1346,7 +1346,8 @@
       "explanation": "Кестеде Түркістан – «мақта, көкөніс». Мақтаға жылы климат пен суару қажет.",
       "points": 1,
       "passageId": "G9-V10-P-GE2",
-      "source": "authored"
+      "source": "authored",
+      "fixedOrder": true
     },
     {
       "id": "G9-V10-Q058",
