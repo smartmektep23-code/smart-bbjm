@@ -87,5 +87,6 @@ export function Stat({ label, value, hint }: { label: string; value: React.React
 export const BACKEND_NAMES: Record<string, string> = {
   sheets: "Google Sheets API",
   "apps-script": "Google Apps Script",
+  redis: "Vercel Redis (Upstash)",
   local: "Жергілікті файл (тек әзірлеу)",
 };

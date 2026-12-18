@@ -13,7 +13,7 @@ const err = (error: string, status = 400) => NextResponse.json({ error }, { stat
 const PW_MIN = 8;
 /** Vercel-де Google байланысысыз мектептер тізімі уақытша жадта ғана тұрады және сервер даналары арасында ортақ емес */
 const NO_STORAGE =
-  "Google кестесі қосылмаған: мектептер тізімі мен нәтижелер сақталмайды (сервердің уақытша жадында тұрады да, жоғалады). Алдымен Vercel-де APPS_SCRIPT_URL және APPS_SCRIPT_SECRET мәндерін дұрыстаңыз.";
+  "Деректер қоймасы қосылмаған: мектептер тізімі мен нәтижелер сақталмайды (сервердің уақытша жадында тұрады да, жоғалады). Vercel → Storage → Create Database → Upstash (Redis) қосып, Redeploy жасаңыз.";
 const noStorage = () => getBackend().kind === "local" && Boolean(process.env.VERCEL);
 
 /** Мектептер тізімі (тек бас әкімші) */
