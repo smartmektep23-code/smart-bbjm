@@ -8,7 +8,7 @@ import { JWT } from "google-auth-library";
  * Google Sheets API, Google Apps Script және жергілікті файл — үшеуі де осыны іске асырады.
  */
 export interface TabBackend {
-  kind: "sheets" | "apps-script" | "local";
+  kind: "sheets" | "apps-script" | "redis" | "local";
   read(tab: string): Promise<string[][]>;
   /** dedup берілсе, сол бағанда key бар болса жазбайды */
   append(tab: string, headers: string[], row: string[], dedup?: { col: number; key: string }): Promise<"ok" | "duplicate">;
@@ -212,6 +212,68 @@ class AppsScriptBackend implements TabBackend {
   }
 }
 
+// ====================== Redis (Vercel Storage → Upstash, REST API) ======================
+/**
+ * Әр парақ — Redis тізімі (list): бір элемент = бір жол (JSON массив). Бірінші элемент — тақырып жолы.
+ * Жаңа жол RPUSH арқылы атомды түрде қосылады, сондықтан бірнеше сервер данасы қатар жазса да жоғалмайды.
+ * Қайталанбау (dedup) «<кілт>:dedup» жиынында SADD арқылы тексеріледі.
+ */
+class RedisBackend implements TabBackend {
+  kind = "redis" as const;
+  constructor(private url: string, private token: string) {}
+  private key(tab: string) {
+    return `sbjm:tab:${tab}`;
+  }
+  private async pipeline(cmds: (string | number)[][]): Promise<unknown[]> {
+    const res = await fetch(`${this.url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${this.token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(cmds),
+      cache: "no-store",
+    });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`Redis қатесі ${res.status}: ${text.slice(0, 200)}`);
+    const data = JSON.parse(text) as { result?: unknown; error?: string }[];
+    const err = data.find((d) => d.error);
+    if (err) throw new Error(`Redis қатесі: ${err.error}`);
+    return data.map((d) => d.result);
+  }
+  async read(tab: string) {
+    const [rows] = await this.pipeline([["LRANGE", this.key(tab), 0, -1]]);
+    return ((rows as string[]) || []).map((r) => {
+      try {
+        return (JSON.parse(r) as unknown[]).map(toStr);
+      } catch {
+        return [];
+      }
+    });
+  }
+  async append(tab: string, headers: string[], row: string[], dedup?: { col: number; key: string }) {
+    const k = this.key(tab);
+    if (dedup && dedup.key) {
+      const [added] = await this.pipeline([["SADD", `${k}:dedup`, dedup.key]]);
+      if (Number(added) === 0) return "duplicate" as const;
+    }
+    // Тақырып жолын бір рет қана қосамыз (SET NX — атомды)
+    const [first] = await this.pipeline([["SET", `${k}:init`, "1", "NX"]]);
+    const cmds: (string | number)[][] = [];
+    if (first === "OK") {
+      const [len] = await this.pipeline([["LLEN", k]]);
+      if (Number(len) === 0) cmds.push(["LPUSH", k, JSON.stringify(headers)]);
+    }
+    cmds.push(["RPUSH", k, JSON.stringify(row)]);
+    await this.pipeline(cmds);
+    return "ok" as const;
+  }
+  async overwrite(tab: string, rows: string[][]) {
+    const k = this.key(tab);
+    const cmds: (string | number)[][] = [["DEL", k]];
+    if (rows.length) cmds.push(["RPUSH", k, ...rows.map((r) => JSON.stringify(r))]);
+    cmds.push(["SET", `${k}:init`, "1"]);
+    await this.pipeline(cmds);
+  }
+}
+
 // ====================== Жергілікті JSON файлдар (тек әзірлеу) ======================
 class LocalBackend implements TabBackend {
   kind = "local" as const;
@@ -251,8 +313,13 @@ let cached: TabBackend | null = null;
 export function getBackend(): TabBackend {
   if (cached) return cached;
   const { GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY, APPS_SCRIPT_URL, APPS_SCRIPT_SECRET } = process.env;
+  // Vercel → Storage → Upstash Redis қосылғанда осы айнымалылар автоматты түрде жазылады
+  const redisUrl = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (GOOGLE_SHEET_ID && GOOGLE_SERVICE_ACCOUNT_EMAIL && GOOGLE_PRIVATE_KEY) {
     cached = new SheetsApiBackend(GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY.replace(/\\n/g, "\n"));
+  } else if (redisUrl && redisToken) {
+    cached = new RedisBackend(redisUrl.trim(), redisToken.trim());
   } else if (APPS_SCRIPT_URL && APPS_SCRIPT_SECRET) {
     cached = new AppsScriptBackend(APPS_SCRIPT_URL.trim(), APPS_SCRIPT_SECRET.trim());
   } else {
