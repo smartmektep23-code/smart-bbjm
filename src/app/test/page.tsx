@@ -1,10 +1,11 @@
 "use client";
 import RichText from "@/components/RichText";
 import QuestionImage from "@/components/QuestionImage";
+import ExamGuard from "@/components/ExamGuard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { RESULT_KEY, answersKey, blocksKey, checksKey, clearAttempt, fmtTime, load, loadCurrentAttempt, saveKey, type AttemptState, type BlockState } from "@/lib/client";
+import { RESUMED_KEY, RESULT_KEY, answersKey, blocksKey, checksKey, clearAttempt, fmtTime, load, loadCurrentAttempt, saveKey, type AttemptState, type BlockState } from "@/lib/client";
 import { LETTERS, type TestResult } from "@/lib/types";
 import { fetchJson } from "@/lib/fetchJson";
 import { useLang } from "@/components/LangProvider";
@@ -34,6 +35,14 @@ export default function TestPage() {
   const saveTok = useRef<{ i: number; token: string } | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const answersRef = useRef<Record<string, number>>({});
+  const checksRef = useRef<Record<string, Check>>({});
+  const bsRef = useRef<BlockState | null>(null);
+  /** Серверге сақталмаған өзгеріс бар */
+  const dirty = useRef(false);
+  const pushing = useRef(false);
+  /** Жауаптар серверге соңғы рет сақталған уақыт (0 — әлі жоқ, -1 — сервер аралық сақтауды қолдамайды) */
+  const [cloudAt, setCloudAt] = useState(0);
+  const [resumedNote, setResumedNote] = useState<{ n: number } | null>(null);
 
   useEffect(() => {
     const a = loadCurrentAttempt();
@@ -45,10 +54,16 @@ export default function TestPage() {
     answersRef.current = saved;
     setAnswers(saved);
     saveTok.current = load(localStorage, saveKey(a.attemptId));
-    setChecks(load(localStorage, checksKey(a.attemptId)) || {});
+    const ch = load<Record<string, Check>>(localStorage, checksKey(a.attemptId)) || {};
+    checksRef.current = ch;
+    setChecks(ch);
+    const r = load<{ id: string; n: number }>(sessionStorage, RESUMED_KEY);
+    if (r?.id === a.attemptId) setResumedNote({ n: r.n });
+    sessionStorage.removeItem(RESUMED_KEY);
     if (a.blocks?.length) {
       const savedBs = load<BlockState>(localStorage, blocksKey(a.attemptId));
       const st = savedBs || { index: 0, phase: "run", open: "", openedAt: a.startedAt, locks: [] };
+      bsRef.current = st;
       setBs(st);
       const inB = (x: { section: string }) => a.blocks![st.index].sections.includes(x.section);
       // Оралғанда ағымдағы блоктың алғашқы жауапсыз сұрағынан жалғасады
@@ -60,10 +75,74 @@ export default function TestPage() {
     }
   }, []);
 
+  /**
+   * Аралық жауаптарды серверге сақтау: компьютер өшіп қалса немесе оқушы басқа компьютерге ауысса,
+   * бастау бетіне сол аты-жөні, сыныбы және кодымен кірсе, тест осы жерден жалғасады.
+   * beacon=true — бет жабылып жатқанда (sendBeacon жауап күтпейді).
+   */
+  const pushProgress = useCallback(async (beacon = false) => {
+    if (!att || submitted.current || (!beacon && pushing.current)) return;
+    const body = JSON.stringify({
+      token: att.token, answers: answersRef.current, checks: att.mode === "practice" ? checksRef.current : undefined,
+      blocks: bsRef.current ?? undefined, save: saveTok.current ?? undefined,
+    });
+    dirty.current = false;
+    if (beacon) {
+      try {
+        if (navigator.sendBeacon?.("/api/test/progress", new Blob([body], { type: "text/plain" }))) return;
+      } catch {
+        // жалғастырамыз
+      }
+    }
+    pushing.current = true;
+    try {
+      const res = await fetch("/api/test/progress", { method: "POST", body, keepalive: body.length < 60_000, headers: { "Content-Type": "text/plain" } });
+      const data = (await res.json().catch(() => ({}))) as { stored?: string };
+      if (data.stored === "ok") setCloudAt(Date.now());
+      else if (data.stored === "unsupported") setCloudAt(-1);
+      else dirty.current = true;
+    } catch {
+      // Интернет жоқ: жауаптар құрылғыда сақталған, кейін қайта жіберіледі
+      dirty.current = true;
+    } finally {
+      pushing.current = false;
+    }
+  }, [att]);
+
+  // Өзгеріс болса, 40 секунд сайын серверге жібереміз (Google кестесіне артық жүктеме түспеуі үшін)
+  useEffect(() => {
+    if (!att) return;
+    void pushProgress();
+    const t = setInterval(() => {
+      if (dirty.current) void pushProgress();
+    }, 40_000);
+    return () => clearInterval(t);
+  }, [att, pushProgress]);
+
+  // Бет жасырылғанда немесе жабылғанда — бірден
+  useEffect(() => {
+    const hidden = () => {
+      if (document.visibilityState === "hidden" && dirty.current) void pushProgress(true);
+    };
+    const hide = () => {
+      if (dirty.current) void pushProgress(true);
+    };
+    document.addEventListener("visibilitychange", hidden);
+    window.addEventListener("pagehide", hide);
+    return () => {
+      document.removeEventListener("visibilitychange", hidden);
+      window.removeEventListener("pagehide", hide);
+    };
+  }, [pushProgress]);
+
   const saveBs = useCallback((next: BlockState) => {
+    bsRef.current = next;
     setBs(next);
     if (att) localStorage.setItem(blocksKey(att.attemptId), JSON.stringify(next));
-  }, [att]);
+    // Блок жабылды/ашылды — бұл маңызды күй, бірден сақтаймыз
+    dirty.current = true;
+    void pushProgress();
+  }, [att, pushProgress]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now() + offset.current), 1000);
@@ -169,6 +248,7 @@ export default function TestPage() {
       if (!ok || !data.save) return;
       saveTok.current = { i: index, token: data.save };
       localStorage.setItem(saveKey(att.attemptId), JSON.stringify(saveTok.current));
+      dirty.current = true;
     } catch {
       // Интернет жоқ: жауаптар құрылғыда сақталған, келесі жауапта қайта жіберіледі
     }
@@ -271,6 +351,7 @@ export default function TestPage() {
     answersRef.current = next;
     setAnswers(next);
     localStorage.setItem(answersKey(att!.attemptId), JSON.stringify(next));
+    dirty.current = true;
     if (bs) scheduleSave();
   }
 
@@ -287,6 +368,8 @@ export default function TestPage() {
     const { error: _e, ...check } = data;
     void _e;
     const next = { ...checks, [q.id]: check as Check };
+    checksRef.current = next;
+    dirty.current = true;
     setChecks(next);
     localStorage.setItem(checksKey(att!.attemptId), JSON.stringify(next));
   }
@@ -317,13 +400,26 @@ export default function TestPage() {
           </div>
         )}
         <div className="w-full">
-          <div className="flex justify-between text-xs text-slate-500"><span>{t("Орындалуы", "Выполнено")}</span><span>{answered}/{att.questions.length} · {progress}%</span></div>
+          <div className="flex justify-between gap-2 text-xs text-slate-500">
+            <span>{t("Орындалуы", "Выполнено")}</span>
+            <span className="ml-auto" title={t("Компьютер өшіп қалса, басқа компьютерден сол аты-жөні, сынып және кодпен кірсеңіз, тест осы жерден жалғасады", "Если компьютер выключится, войдите с другого компьютера с теми же ФИО, классом и кодом — тест продолжится")}>
+              {cloudAt > 0 ? `☁ ${t("Серверге сақталды", "Сохранено на сервере")} ${new Date(cloudAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}` : cloudAt < 0 ? `💾 ${t("Осы құрылғыда сақталды", "Сохранено на этом устройстве")}` : ""}
+            </span>
+            <span>{answered}/{att.questions.length} · {progress}%</span>
+          </div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
             <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all" style={{ width: `${progress}%` }} />
           </div>
         </div>
       </div>
 
+      {resumedNote && (
+        <div className="flex items-start gap-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">
+          <span>✅ {t(`Тест тоқтаған жерінен жалғасты. Сақталған жауаптар: ${resumedNote.n}.`, `Тест продолжен с места остановки. Сохранённых ответов: ${resumedNote.n}.`)}</span>
+          <button className="ml-auto text-xs underline" onClick={() => setResumedNote(null)}>{t("Жабу", "Закрыть")}</button>
+        </div>
+      )}
+      <ExamGuard strict={timed} mark={`${att.name} · ${att.className}`}>
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         <div className="space-y-4">
           {passage && (
@@ -415,6 +511,7 @@ export default function TestPage() {
           </div>
         </aside>
       </div>
+      </ExamGuard>
 
       {confirm && blocks && !lastBlock && curBlock && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">

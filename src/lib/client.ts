@@ -96,6 +96,33 @@ export function clearAttempt(aid: string) {
   sessionStorage.removeItem(ATTEMPT_KEY);
 }
 
+/** Серверде сақталған аралық күй (басқа компьютерден жалғастырғанда) */
+export interface ServerProgress {
+  answers?: Record<string, number>;
+  checks?: unknown;
+  blocks?: unknown;
+  save?: unknown;
+  at?: number;
+}
+/** Тест серверден жалғастырылғанын тест бетінде бір рет хабарлау үшін */
+export const RESUMED_KEY = "sbjm_resumed";
+
+/**
+ * Серверден келген аралық күйді құрылғыға жазады. Осы құрылғыда сол әрекеттің жауаптары бұрыннан бар болса,
+ * олар жаңарақ болғандықтан өзгертілмейді.
+ */
+export function restoreProgress(a: AttemptState, p: ServerProgress | undefined) {
+  const id = a.attemptId;
+  const has = localStorage.getItem(answersKey(id)) !== null;
+  saveAttempt(a);
+  if (has || !p) return;
+  if (p.answers) localStorage.setItem(answersKey(id), JSON.stringify(p.answers));
+  if (p.checks) localStorage.setItem(checksKey(id), JSON.stringify(p.checks));
+  if (p.blocks) localStorage.setItem(blocksKey(id), JSON.stringify(p.blocks));
+  if (p.save) localStorage.setItem(saveKey(id), JSON.stringify(p.save));
+  sessionStorage.setItem(RESUMED_KEY, JSON.stringify({ id, n: Object.keys(p.answers || {}).length, at: p.at || 0 }));
+}
+
 /** Осы құрылғыдағы аяқталмаған әрекеттер (мерзімі өткендері өшіріледі) */
 export function unfinishedAttempts(): AttemptState[] {
   const out: AttemptState[] = [];

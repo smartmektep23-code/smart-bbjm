@@ -34,3 +34,17 @@ body {
   body { background: white !important; color: black !important; }
   .card { box-shadow: none !important; border-color: #ddd !important; background: white !important; }
 }
+
+/* Тест беті: тапсырмаларды белгілеп көшіруге, ұзақ басып мәзір ашуға болмайды */
+body.exam-guard,
+body.exam-guard * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+body.exam-guard img { -webkit-user-drag: none; pointer-events: none; }
+/* Тест бетін басып шығаруға (PDF-ке сақтауға) болмайды */
+@media print {
+  body.exam-guard * { display: none !important; }
+  body.exam-guard::after { content: "Тест тапсырмаларын басып шығаруға болмайды / Печать заданий теста запрещена"; display: block; padding: 2rem; font: 16px sans-serif; }
+}

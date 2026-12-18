@@ -9,6 +9,9 @@
  * 4. «Deploy → New deployment → Web app»: Execute as = Me, Who has access = Anyone. URL-ді көшіріп,
  *    сайттың APPS_SCRIPT_URL айнымалысына жазыңыз.
  * Кесте тек құпия кілтті білетін сервер арқылы ғана оқылады/жазылады.
+ *
+ * Кодты жаңарту (URL өзгермейді): кодты толық ауыстырып сақтаңыз → «Deploy → Manage deployments» →
+ * қарындаш белгісі → Version: «New version» → Deploy.
  */
 
 function doPost(e) {
@@ -46,12 +49,32 @@ function values_(sh) {
   return sh.getRange(1, 1, last, Math.max(sh.getLastColumn(), 1)).getDisplayValues();
 }
 
+function kvFind_(sh, key) {
+  if (!key || sh.getLastRow() === 0) return null;
+  return sh.getRange(1, 1, sh.getLastRow(), 1).createTextFinder(key).matchEntireCell(true).findNext();
+}
+
+function kvCleanup_(sh) {
+  var last = sh.getLastRow();
+  if (last === 0) return;
+  var times = sh.getRange(1, 2, last, 1).getValues();
+  var limit = Date.now() - 2 * 86400000;
+  for (var i = last; i >= 1; i--) {
+    var t = Date.parse(String(times[i - 1][0]));
+    if (t && t < limit) sh.deleteRow(i);
+  }
+}
+
 function handle_(req) {
   var tab = String(req.tab || '');
   if (!tab) throw new Error('tab required');
   var sh = sheet_(tab);
 
   if (req.action === 'read') return { rows: values_(sh) };
+  if (req.action === 'kvGet') {
+    var cell = kvFind_(sh, String(req.key || ''));
+    return { value: cell ? String(sh.getRange(cell.getRow(), 3).getValue() || '') : '' };
+  }
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -69,6 +92,22 @@ function handle_(req) {
       }
       sh.appendRow(req.row);
       return { duplicate: false };
+    }
+    // Оқушының аралық жауаптары: бір кілт — бір жол (A: кілт, B: уақыт, C: мән). Бос мән — жазбаны өшіру.
+    if (req.action === 'kvPut') {
+      var key = String(req.key || '');
+      if (!key) throw new Error('key required');
+      var val = String(req.value || '');
+      var found = kvFind_(sh, key);
+      if (found) {
+        if (val) sh.getRange(found.getRow(), 1, 1, 3).setValues([[key, new Date().toISOString(), val]]);
+        else sh.deleteRow(found.getRow());
+      } else if (val) {
+        sh.appendRow([key, new Date().toISOString(), val]);
+      }
+      // Анда-санда 2 тәуліктен ескі жазбаларды тазалаймыз
+      if (Math.random() < 0.02) kvCleanup_(sh);
+      return {};
     }
     if (req.action === 'overwrite') {
       sh.clearContents();

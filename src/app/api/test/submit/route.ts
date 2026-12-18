@@ -9,6 +9,7 @@ import { blockExpired, blockOpenedAt, blockQuestionIds, pickAnswers, savedAnswer
 import { sectionOf, sectionsOf } from "@/lib/sections";
 import { displayTitle, storedTitle } from "@/lib/titles";
 import { appendResult, getSettings } from "@/lib/store";
+import { clearProgress } from "@/lib/progress";
 import { MODES, MODES_RU, type ReviewItem, type SectionScore, type TestResult, type TopicScore } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -152,6 +153,8 @@ export const POST = safeRoute(async (req: Request) => {
     });
     // Vercel-де Google байланысы жоқ болса, жазба /tmp ішінде ғана қалады және жоғалады — оқушыға «сақталды» деп көрсетпейміз
     if (saved === "ok" && getBackend().kind === "local" && process.env.VERCEL) saved = "temporary";
+    // Нәтиже жазылды: аралық жауаптар енді керек емес (оқушы қайта кірсе, жаңа тест басталады)
+    await clearProgress(att);
   } catch (e) {
     saved = "error";
     saveError = T("Нәтиже кестеге сақталмады. Мұғаліміңізге хабарлаңыз.", "Результат не сохранился в таблицу. Сообщите учителю.");
